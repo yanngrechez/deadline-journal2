@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 // A changed transform policy gets a new URL even when the CMS original is unchanged.
-const POLICY = Object.freeze({ widths: [480, 800, 1200, 1600], quality: 82, format: 'webp', autoOrient: true, version: 1 });
+const POLICY = Object.freeze({ widths: [240, 320, 480, 800, 1200, 1600], quality: 82, format: 'webp', autoOrient: true, version: 2 });
 const ORIGIN = 'https://deadlinejournal.org';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 

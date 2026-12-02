@@ -11,11 +11,13 @@ const countryAliases={
   ivorycoast:'CI',czechia:'CZ',democraticrepublicofthecongo:'CD',drc:'CD',congokinshasa:'CD',congobrazzaville:'CG',
   palestinianterritories:'PS',easttimor:'TL',capeverde:'CV',vatican:'VA',macedonia:'MK',burma:'MM'
 };
-function countryByCode(code){return countries.find(country=>country.code===String(code||'').toUpperCase())}
+const countriesByCode=new Map(countries.map(country=>[country.code,country]));
+const countriesByName=new Map(countries.map(country=>[normalizeCountryName(country.name),country]));
+function countryByCode(code){return countriesByCode.get(String(code||'').toUpperCase())}
 function countryForName(name){
   const normalized=normalizeCountryName(name);
   const alias=countryAliases[normalized];
-  return alias?countryByCode(alias):countries.find(country=>normalizeCountryName(country.name)===normalized);
+  return alias?countryByCode(alias):countriesByName.get(normalized);
 }
 function countryForArticle(article){return countryByCode(article.country_code)||countryForName(article.country)}
 function isRealArticle(article){return !article.is_placeholder}
@@ -121,9 +123,10 @@ function startPageTransition(event,link,transition){
   const navigate=()=>{
     if(activePageTransition!==active||active.navigated)return;
     active.navigated=true;
+    clearTimeout(active.timer);
     navigationUrl.hash=`deadline-transition=${encodeURIComponent(savePageTransition(transition))}`;
-    location.assign(navigationUrl.href);
     active.timer=setTimeout(()=>clearPageTransition(active),5000);
+    try{location.assign(navigationUrl.href)}catch{clearPageTransition(active)}
   };
   const timing={duration:440,easing:'cubic-bezier(.22,.7,.22,1)',fill:'forwards'};
   try{
@@ -151,20 +154,30 @@ function startPageTransition(event,link,transition){
     active.timer=setTimeout(navigate,800);
   }catch{navigate();}
 }
-function showArrivalTransition(){
+async function showArrivalTransition(){
   const saved=takePageTransition();
   if(transitionMotion.matches||!Element.prototype.animate){clearPageTransition();return;}
   const route=DeadlineRoutes.resolve(new URL(location.href),articles);
-  const destinationName=saved?.kind==='region'?route.name:countryByCode(route.code)?.name;
-  if(!window.validDeadlineTransition(saved)||route.kind!==saved.kind||(window.journalTranslate?.(destinationName)||destinationName)!==saved.name){clearPageTransition();return;}
+  if(!window.validDeadlineTransition?.(saved)||route.kind!==saved.kind){clearPageTransition();return;}
+  const active=activePageTransition={phase:'waiting',animations:[],timer:null};
+  // Saved languages load on demand. Measure the final translated heading rather
+  // than the English placeholder, but never hold navigation behind a slow fetch.
+  if(window.journalLanguageReady){
+    let waiting;
+    await Promise.race([Promise.resolve(window.journalLanguageReady).catch(()=>{}),new Promise(resolve=>{waiting=setTimeout(resolve,750)})]);
+    clearTimeout(waiting);
+    if(activePageTransition!==active)return;
+  }
+  const destinationName=saved.kind==='region'?route.name:countryByCode(route.code)?.name;
+  if((window.journalTranslate?.(destinationName)||destinationName)!==saved.name){clearPageTransition(active);return;}
   const target=saved.kind==='region'?document.getElementById('regionName'):document.querySelector('.country-page-head h1');
-  if(!target){clearPageTransition();return;}
-  const layer=document.querySelector('[data-transition-boot]')||window.createDeadlineTitle(saved.name,saved.kind==='region'?saved.flags:[]).layer;
-  const word=layer.querySelector('.page-transition-word'),backdrop=layer.querySelector('.page-transition-backdrop'),frame=layer.querySelector('.page-transition-flag-frame');
-  const active=activePageTransition={phase:'arrival',animations:[],timer:null};
+  if(!target){clearPageTransition(active);return;}
+  active.phase='arrival';
   clearTimeout(window.__DEADLINE_TRANSITION_TIMER);
   active.timer=setTimeout(()=>clearPageTransition(active),1200);
   try{
+    const layer=document.querySelector('[data-transition-boot]')||window.createDeadlineTitle(saved.name,saved.kind==='region'?saved.flags:[]).layer;
+    const word=layer.querySelector('.page-transition-word'),backdrop=layer.querySelector('.page-transition-backdrop'),frame=layer.querySelector('.page-transition-flag-frame');
     const style=getComputedStyle(target),wordStyle=getComputedStyle(word);
     const heroFont=parseFloat(wordStyle.fontSize),scale=parseFloat(style.fontSize)/heroFont;
     const color=wordStyle.color;
@@ -212,35 +225,59 @@ function showArrivalTransition(){
     Promise.all(active.animations.map(animation=>animation.finished)).then(()=>clearPageTransition(active),()=>clearPageTransition(active));
   }catch{clearPageTransition(active);}
 }
-for(const type of ['pointerover','focusin','touchstart'])document.addEventListener(type,event=>{
-  const link=event.target.closest?.('a[href]');if(link)preparePageTransition(link);
+let transitionIntent=null;
+document.addEventListener('pointerover',event=>{
+  const link=event.target.closest?.('a[href]');
+  if(event.pointerType!=='mouse'||!link||(event.relatedTarget instanceof Node&&link.contains(event.relatedTarget)))return;
+  clearTimeout(transitionIntent);
+  // Brief intent delay avoids downloading country pages while crossing the map.
+  transitionIntent=setTimeout(()=>preparePageTransition(link),120);
+},{passive:true});
+document.addEventListener('pointerout',event=>{
+  const link=event.target.closest?.('a[href]');
+  if(link&&!(event.relatedTarget instanceof Node&&link.contains(event.relatedTarget)))clearTimeout(transitionIntent);
+},{passive:true});
+for(const type of ['focusin','touchstart'])document.addEventListener(type,event=>{
+  const link=event.target.closest?.('a[href]');
+  if(link&&(type==='focusin'||!link.closest('svg')))preparePageTransition(link);
 },{passive:true});
 // Geometry changes invalidate the measured destination; reveal the real heading.
-window.addEventListener('resize',()=>{if(activePageTransition?.phase==='arrival')clearPageTransition();},{passive:true});
+for(const type of ['resize','scroll','journal:languagechange'])window.addEventListener(type,()=>{if(activePageTransition?.phase==='arrival')clearPageTransition();},{passive:true});
 transitionMotion.addEventListener('change',()=>{if(activePageTransition?.phase==='arrival')clearPageTransition();});
 
 function initializeReadingProgress(){
   const bar=document.getElementById('readingProgressBar');
   const article=document.getElementById('articlePage');
   if(!bar||!article)return;
-  let scheduled=false;
+  if(bar.dataset.initialized)return;
+  bar.dataset.initialized='true';
+  let scheduled=false,geometryDirty=true,articleStart=0,distance=1,lastProgress=-1;
   const update=()=>{
-    const articleStart=article.getBoundingClientRect().top+window.scrollY;
-    const articleEnd=articleStart+article.offsetHeight-window.innerHeight;
-    const distance=Math.max(1,articleEnd-articleStart);
-    const progress=Math.max(0,Math.min(1,(window.scrollY-articleStart)/distance));
-    bar.style.transform=`scaleX(${progress})`;
-    bar.parentElement.dataset.progress=Math.round(progress*100);
     scheduled=false;
+    // Scrolling only writes a composited transform. Re-measure after content,
+    // viewport or header changes, not on every scroll frame.
+    if(geometryDirty){
+      articleStart=article.getBoundingClientRect().top+window.scrollY;
+      distance=Math.max(1,article.offsetHeight-window.innerHeight);
+      geometryDirty=false;
+    }
+    const progress=Math.max(0,Math.min(1,(window.scrollY-articleStart)/distance));
+    if(progress===lastProgress)return;
+    lastProgress=progress;bar.style.transform=`scaleX(${progress})`;
+    const percentage=String(Math.round(progress*100));
+    if(bar.parentElement.dataset.progress!==percentage)bar.parentElement.dataset.progress=percentage;
   };
   const requestUpdate=()=>{
     if(!scheduled){scheduled=true;requestAnimationFrame(update)}
   };
+  const invalidate=()=>{geometryDirty=true;requestUpdate()};
   update();
   window.addEventListener('scroll',requestUpdate,{passive:true});
-  window.addEventListener('resize',requestUpdate);
-  window.addEventListener('load',requestUpdate,{once:true});
-  if('ResizeObserver' in window)new ResizeObserver(requestUpdate).observe(article);
+  for(const type of ['resize','load','pageshow','journal:languagechange'])window.addEventListener(type,invalidate,{passive:true});
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(invalidate);
+    for(const element of [article,document.querySelector('.brand'),document.querySelector('.utility'),document.querySelector('.nav-wrap')])if(element)observer.observe(element);
+  }
 }
 
 let searchReturnFocus=null,searchScrollY=0,searchBodyStyle=null,searchBackground=[];
@@ -260,6 +297,7 @@ function openSearch(){
   }
   const overlay=document.getElementById('searchOverlay');
   overlay?.classList.add('open');
+  document.documentElement.classList.add('search-is-open');
   searchBackground=[...document.body.children].filter(el=>!el.contains(overlay)&&!['SCRIPT','STYLE'].includes(el.tagName)).map(el=>[el,el.inert]);
   searchBackground.forEach(([el])=>el.inert=true);
   fitSearchViewport();
@@ -272,6 +310,7 @@ function closeSearch(){
   const overlay=document.getElementById('searchOverlay');
   if(!overlay?.classList.contains('open'))return;
   overlay.classList.remove('open');
+  document.documentElement.classList.remove('search-is-open');
   searchBackground.forEach(([el,inert])=>el.inert=inert);searchBackground=[];
   window.visualViewport?.removeEventListener('resize',fitSearchViewport);
   window.visualViewport?.removeEventListener('scroll',fitSearchViewport);
@@ -481,4 +520,32 @@ function initializeMapZoom(){
   mobile.addEventListener('change',()=>setZoom(1));
   touchControls.addEventListener('change',()=>{endDrag();setPanMode(false);panButton.hidden=zoom===1||!touchControls.matches;});
   setZoom(1);
+}
+
+
+// One delegated tooltip and one animation-frame update replace hundreds of
+// per-country handlers. Text changes only when the hovered country changes.
+function initializeMapTooltips(svg,tooltip,shell){
+ let active=null,point=null,frame=null;
+ const hide=()=>{active=null;point=null;if(frame!==null)cancelAnimationFrame(frame);frame=null;tooltip.setAttribute('aria-hidden','true');};
+ const update=()=>{
+  frame=null;if(!active||!point||shell.classList.contains('is-dragging'))return;
+  const bounds=shell.getBoundingClientRect();
+  const label=window.journalTranslate?.(active.dataset.tooltip)||active.dataset.tooltip;
+  if(tooltip.textContent!==label)tooltip.textContent=label;
+  tooltip.style.left=`${shell.scrollLeft+Math.max(8,Math.min(bounds.width-tooltip.offsetWidth-8,point.x-bounds.left+12))}px`;
+  tooltip.style.top=`${shell.scrollTop+Math.max(8,point.y-bounds.top-38)}px`;
+  tooltip.setAttribute('aria-hidden','false');
+ };
+ const show=(link,x,y)=>{active=link;point={x,y};if(frame===null)frame=requestAnimationFrame(update);};
+ svg.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse'||shell.classList.contains('is-dragging')){hide();return;}
+  const link=event.target.closest('.map-country-link');if(link)show(link,event.clientX,event.clientY);else hide();
+ });
+ svg.addEventListener('pointerleave',hide);
+ svg.addEventListener('focusin',event=>{
+  const link=event.target.closest('.map-country-link');if(!link)return;
+  const bounds=link.getBoundingClientRect();show(link,bounds.left+bounds.width/2,bounds.top);
+ });
+ svg.addEventListener('focusout',hide);shell.addEventListener('scroll',hide,{passive:true});
 }

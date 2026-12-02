@@ -27,7 +27,7 @@
 </main>
 <footer class="footer container"><div class="footer-top"><div class="footer-brand">Deadline Journal</div><div class="footer-note">A student-led international journal told by people with a direct connection to the topics they cover.</div></div></footer>
 <div class="search-overlay" id="searchOverlay"><div class="search-box"><div class="search-top"><input id="searchInput" type="search" autocomplete="off" spellcheck="false" aria-label="Search Deadline Journal" placeholder="Search Deadline Journal"><button class="close-search" onclick="closeSearch()">×</button></div><div id="searchResults"></div></div></div>
-<script src="/cover.js"></script><script src="/front-cover.js"></script><script src="/data.js"></script><script src="/world-map-data.js"></script><script src="/script.js"></script>
+<script src="/cover.js"></script><script src="/front-cover.js"></script><script src="/data.js"></script><script type="application/json" id="worldMapSource" data-src="/world-map-data.js"></script><script src="/script.js"></script>
 <script>
 const all = window.DEADLINE_ARTICLES || [];
 const byDate = [...all].sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
@@ -59,6 +59,7 @@ realArticles.forEach(article=>{
 const coveredCountryCount=countsByCountry.size;
 document.getElementById('mapTitle').textContent=`Voices from ${coveredCountryCount} ${coveredCountryCount===1?'country':'countries'}, and counting.`;
 
+function renderWorldMap(){
 const map=window.DEADLINE_MAP;
 const mapSvg=document.getElementById('worldMap');
 const mapTooltip=document.getElementById('mapTooltip');
@@ -109,25 +110,40 @@ if(map&&mapSvg){
   link.setAttribute('data-selected','true');preview.hidden=false;mapTooltip.setAttribute('aria-hidden','true');
   preview.scrollIntoView({block:'nearest',behavior:'instant'});
  },true);
- mapSvg.querySelectorAll('.map-country-link').forEach(link=>{
-   const show=(clientX,clientY)=>{
-     const bounds=document.getElementById('worldMapShell').getBoundingClientRect();
-     mapTooltip.textContent=link.dataset.tooltip;
-     mapTooltip.style.left=`${document.getElementById('worldMapShell').scrollLeft+Math.max(8,Math.min(bounds.width-170,clientX-bounds.left+12))}px`;
-     mapTooltip.style.top=`${document.getElementById('worldMapShell').scrollTop+Math.max(8,clientY-bounds.top-38)}px`;
-     mapTooltip.setAttribute('aria-hidden','false');
-   };
-   link.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show(event.clientX,event.clientY)});
-   link.addEventListener('pointermove',event=>{if(event.pointerType==='mouse')show(event.clientX,event.clientY)});
-   link.addEventListener('pointerleave',()=>mapTooltip.setAttribute('aria-hidden','true'));
-   link.addEventListener('focus',()=>{
-     const bounds=document.getElementById('worldMapShell').getBoundingClientRect();
-     show(bounds.left+bounds.width/2,bounds.top+54);
-   });
-   link.addEventListener('blur',()=>mapTooltip.setAttribute('aria-hidden','true'));
- });
+ initializeMapTooltips(mapSvg,mapTooltip,shell);
+
 }
 
 initializeMapZoom();
+}
+
+// The map sits below the cover. Fetch its geometry when it is nearly visible,
+// reserving the existing frame so loading never moves the editions below it.
+const mapShell=document.getElementById('worldMapShell');
+let mapLoad=null;
+function loadWorldMap(){
+ if(mapLoad)return mapLoad;
+ mapShell.setAttribute('aria-busy','true');
+ mapLoad=new Promise((resolve,reject)=>{
+  if(window.DEADLINE_MAP){resolve();return;}
+  const source=document.getElementById('worldMapSource');
+  const script=document.createElement('script');script.async=true;script.src=source.dataset.src;
+  script.onload=()=>window.DEADLINE_MAP?resolve():reject(new Error('Map unavailable'));
+  script.onerror=()=>{script.remove();reject(new Error('Map unavailable'));};
+  document.head.append(script);
+ }).then(()=>{mapShell.querySelector('.map-retry')?.remove();renderWorldMap();}).catch(()=>{
+  mapLoad=null;
+  if(!mapShell.querySelector('.map-retry')){
+   const retry=document.createElement('button');retry.type='button';retry.className='map-retry';
+   retry.textContent='Load world map';retry.addEventListener('click',loadWorldMap);mapShell.append(retry);
+  }
+ }).finally(()=>mapShell.removeAttribute('aria-busy'));
+ return mapLoad;
+}
+if('IntersectionObserver' in window){
+ const mapObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){mapObserver.disconnect();loadWorldMap();}
+ },{rootMargin:'500px 0px'});mapObserver.observe(mapShell);
+}else loadWorldMap();
 
 </script></body></html>

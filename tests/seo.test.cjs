@@ -9,7 +9,7 @@ test('editorial content exists without JavaScript, with one H1 and accurate stru
  }
 });
 test('thin archives are excluded while covered desks remain indexable; sources and verification survive',()=>{
- const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8');const real=articles.filter(a=>!a.is_placeholder);
+ const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8');const real=JSON.parse(fs.readFileSync(path.join(dist,'data.js'),'utf8').replace(/^window.DEADLINE_ARTICLES=/,'').replace(/;\s*$/,'')).filter(a=>!a.is_placeholder);
  for(const c of countries){const covered=real.some(a=>a.country_code===c.code||String(a.country).toLowerCase()===c.name.toLowerCase());const source=html(c.slug);assert.equal(/content="noindex/.test(source),!covered,c.name);assert.equal(sitemap.includes('https://deadlinejournal.org/'+c.slug+'</loc>'),covered,c.name)}
  for(const [region,slug] of Object.entries(routes.regions)){assert.equal(/content="noindex/.test(html(slug)),!real.some(a=>a.region===region),region)}
  assert(fs.readFileSync(path.join(dist,'googlef859bf9f1619f912.html')).equals(fs.readFileSync(path.join(root,'googlef859bf9f1619f912.html'))));
@@ -74,7 +74,7 @@ test('lead image preload matches responsive markup and enhancements do not block
   assert.equal(attr(preload,'href'),attr(lead,'src'));
   assert.equal(attr(preload,'imagesrcset'),attr(lead,'srcset'));
   assert.equal(attr(preload,'imagesizes'),attr(lead,'sizes'));
-  const scripts=[...source.matchAll(/<script\b([^>]*)>/g)].map(m=>m[1]).filter(a=>a.includes('src='));
+  const scripts=[...source.matchAll(/<script\b([^>]*)>/g)].map(m=>m[1]).filter(a=>/\ssrc=/.test(a));
   assert.equal(scripts.filter(s=>!s.includes('defer')).length,route==='/'?2:1);
   assert(scripts.find(s=>!s.includes('defer')).includes('transition-boot.'));
   assert(scripts.findIndex(s=>s.includes('/data.'))<scripts.findIndex(s=>s.includes('/script.')));

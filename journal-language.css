@@ -46,3 +46,8 @@ html[lang="ko"] .body,html[lang="ko"] .headline,html[lang="ko"] .article-page h1
  .language-panel-note{font-size:12px;margin-top:10px;padding-top:10px}
  .language-toggle{max-width:94px}
 }
+
+.language-panel-status{margin:12px 0 0;font:12px/1.45 Arial,sans-serif;color:var(--purple)}
+.language-panel-status[hidden]{display:none}
+.language-options button[data-loading]{background:#f2edf5}
+.language-options button[data-loading] .language-check{opacity:.45}

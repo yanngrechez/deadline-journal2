@@ -90,6 +90,11 @@ const coveredCountries=countries.filter(c=>real.some(a=>a.region!=='Actors'&&cou
 const coveredRegions=Object.keys(routes.regions).filter(name=>real.some(a=>a.region===name));
 const image=await prepareImages({root,dist,articles:[...articles,...editions.filter(e=>e.cover).map(e=>({hero_image:e.cover}))]});
 const render=createRenderer({articles,countries,routes,image,frontCover,editions,worthReading});
+const languageResources=require('./build-translations.cjs').writeLanguageAssets({root,dist,compiled:translations});
+function withLanguageResources(html,slug){
+ const manifest=JSON.stringify(languageResources(slug)).replace(/</g,'\\u003c');
+ return html.replace('</body>','<script type="application/json" id="journal-language-resources">'+manifest+'</script></body>');
+}
 fs.appendFileSync(path.join(dist,'journal-language-data.js'),'\nwindow.JOURNAL_LANGUAGE_CATALOG.push(...'+JSON.stringify(translations.globalRows)+');\nwindow.JOURNAL_ARTICLE_LANGUAGES='+JSON.stringify(translations.coverage)+';\n');
 for(const [slug,rows] of Object.entries(translations.articleRows))fs.writeFileSync(path.join(dist,'article-translations-'+slug+'.js'),'window.JOURNAL_LANGUAGE_CATALOG.push(...'+JSON.stringify(rows)+');\n');
 fs.writeFileSync(path.join(dist,'translation-coverage.json'),JSON.stringify({languages:require('./build-translations.cjs').locales,articles:translations.coverage,issues:translations.issues},null,2));
@@ -118,7 +123,7 @@ for(const name of htmlFiles){
  // synchronous so an incoming transition cannot flash the underlying page.
  let init=0;const deferred=[];
  html=html.replace(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi,(tag,attrs='',code)=>{
-  if(/type=["']application\/ld\+json/.test(attrs)||/transition-boot/.test(attrs))return tag;
+  if(/type=["']application\/(?:ld\+)?json/.test(attrs)||/transition-boot/.test(attrs))return tag;
   const src=attrs.match(/src="([^"]+)"/);
   if(src)deferred.push(`<script defer src="${src[1]}"></script>`);
   else if(code.trim()){
@@ -128,7 +133,7 @@ for(const name of htmlFiles){
   }
   return '';
  });
- deferred.push('<script defer src="/analytics.js"></script><script defer src="/journal-language-data.js"></script><script defer src="/journal-language.js"></script>');
+ deferred.push('<script defer src="/analytics.js"></script><script defer src="/journal-language.js"></script>');
  if(emailSignup.button)deferred.push('<script defer src="/newsletter.js"></script>');
  html=html.replace('</body>',deferred.join('')+'</body>');
  templates[name]=html;
@@ -139,7 +144,7 @@ function fill(html,id,content){
  return html.replace(pattern,(_,open,old,close)=>open+content+close);
 }
 function writeRoute(route,template,options){
- if(options.article)template=template.replace('<script defer src="/journal-language.js">','<script defer src="/article-translations-'+options.article.slug+'.js"></script><script defer src="/journal-language.js">');
+ template=withLanguageResources(template,options.article?.slug);
  // Discover the same responsive lead image before parsing the article body.
  const lead=template.match(/<img\b[^>]*fetchpriority="high"[^>]*>/);
  if(lead){
@@ -179,7 +184,7 @@ for(const edition of editions.filter(require('./editions.cjs').hasEditionPage)){
  writeRoute(routes.editionUrl(edition),fill(templates['edition.html'],'editionPage',render.edition(edition)),{index:edition.status==='published',title:edition.title+' — Edition '+edition.number+' | Deadline Journal',description:edition.status==='coming-soon'?`${edition.title}, edition ${edition.number} of Deadline Journal. Coming soon.`:`Explore ${edition.title}, edition ${edition.number} of Deadline Journal. Read the complete collection of articles from this issue.`,type:'CollectionPage',items:items.map(a=>({name:a.title,route:routes.articleUrl(a)}))});
 }
 // Old URLs are handled by the Worker, never indexed as duplicate entry points.
-for(const name of ['article.html','region.html','country.html'])fs.writeFileSync(path.join(dist,name),templates[name].replace(' data-prerendered','').replace('</head>','<meta name="robots" content="noindex,follow,max-image-preview:none"></head>'));
+for(const name of ['article.html','region.html','country.html'])fs.writeFileSync(path.join(dist,name),withLanguageResources(templates[name]).replace(' data-prerendered','').replace('</head>','<meta name="robots" content="noindex,follow,max-image-preview:none"></head>'));
 // Interactions/search/analytics need article metadata, not every story's full text.
 const summaries=articles.map(({body,sections,sources,...metadata})=>metadata);
 fs.writeFileSync(path.join(dist,'front-cover.js'),'window.DEADLINE_FRONT_COVER='+JSON.stringify(frontCover)+';\n');

@@ -62,4 +62,29 @@ function compile({root,articles,strict=false}){
  if(strict&&issues.length)throw Error('Incomplete translations:\n'+issues.join('\n'));
  return {globalRows:[...globalRows.values()],articleRows,coverage,issues};
 }
-module.exports={compile,sourceHash,contentHash,checkHTML,blocks,locales};
+// Deliver only the reader's chosen language. English HTML remains useful before
+// JavaScript runs; translated search metadata is shared across every page.
+function writeLanguageAssets({root,dist,compiled}){
+ const context={window:{}};
+ require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'journal-language-data.js'),'utf8'),context,{timeout:1000});
+ const sharedRows=[...(context.window.JOURNAL_LANGUAGE_CATALOG||[]),...compiled.globalRows];
+ const output=path.join(dist,'static');fs.mkdirSync(output,{recursive:true});
+ const write=(name,rows)=>{
+  const body=JSON.stringify(rows),hash=crypto.createHash('sha256').update(body).digest('hex').slice(0,12);
+  const filename=name+'.'+hash+'.json';fs.writeFileSync(path.join(output,filename),body);
+  return '/static/'+filename;
+ };
+ // Keep the existing language-column indices so lazy and legacy catalogs use
+ // the same translation lookup. Unselected languages never leave the server.
+ const select=(rows,index)=>rows.filter(row=>typeof row[index]==='string'&&row[index].trim()).map(row=>{
+  const selected=[row[0]];selected[index]=row[index];return selected;
+ });
+ const shared={},article={};
+ locales.forEach((locale,i)=>{shared[locale]=write('language-'+locale,select(sharedRows,i+1));});
+ for(const [slug,rows] of Object.entries(compiled.articleRows)){
+  article[slug]={};
+  for(const locale of compiled.coverage[slug]||[])article[slug][locale]=write('article-language-'+slug+'-'+locale,select(rows,locales.indexOf(locale)+1));
+ }
+ return slug=>({shared,article:article[slug]||{},coverage:compiled.coverage[slug]||[]});
+}
+module.exports={compile,sourceHash,contentHash,checkHTML,blocks,locales,writeLanguageAssets};

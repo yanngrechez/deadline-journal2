@@ -528,3 +528,16 @@ img{height:auto}
  .map-zoom-icon,.map-zoom-label{display:inline-block}
  .map-zoom-icon{flex-shrink:0}
 }
+
+
+/* Stable frames and restrained, accessible interaction feedback. */
+.map-controls{min-height:44px;margin-top:14px}
+.map-controls[hidden]{display:flex;visibility:hidden}
+.map-retry{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);padding:12px 18px;border:1px solid var(--purple);background:var(--paper);color:var(--purple);font:13px Arial,sans-serif;cursor:pointer}
+.search-overlay{overflow-y:auto;overscroll-behavior:contain}
+.article-page h1,.region-card h2,.country-story-card h2{overflow-wrap:break-word}
+:where(a,button,summary):focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+html{scrollbar-gutter:stable}
+html.search-is-open,html.newsletter-is-open{overflow:hidden}
