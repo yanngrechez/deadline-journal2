@@ -187,3 +187,25 @@ test('a quota failure preserves completed languages and a retry skips them', asy
   assert.deepEqual(requests.map(r => r.locale), locales.slice(2));
   assert.deepEqual(compile({root, articles:[article], strict:true}).coverage[article.slug], locales);
 });
+
+
+test('a zero or exhausted per-key limit blocks billing even with unused account capacity', async t => {
+  const root=fixture(t);
+  for(const [count,limit] of [[0,0],[100,100]]) {
+    const logs=[];
+    await assert.rejects(run({root,log:line=>logs.push(line),api:{
+      usage:async()=>({character_count:0,character_limit:1000000,api_key_character_count:count,api_key_character_limit:limit}),
+      translate:()=>assert.fail('Blocked key must not send translation requests')
+    }}),/individual API key limit/);
+    assert.ok(logs.some(line=>line.includes(`API key usage: ${count} of ${limit}`)));
+  }
+});
+
+test('a missing key limit does not prevent translation and exhausted account capacity stops requests', async t => {
+  const root=fixture(t);
+  await assert.rejects(run({root,log:()=>{},api:{
+    usage:async()=>({character_count:1000,character_limit:1000}),
+    translate:()=>assert.fail('Exhausted account must not send translation requests')
+  }}),/account character quota/);
+  assert.equal((await run({root,api:mockAPI(),log:()=>{}})).written,locales.length);
+});

@@ -74,7 +74,7 @@ function client({key, fetchImpl = fetch, sleep = ms => new Promise(resolve => se
       }
       if (response.ok) return response.json();
       if (response.status === 403) throw Error('DeepL rejected the API key. Check the DEEPL_API_KEY secret and API subscription.');
-      if (response.status === 456) throw Error('DeepL character quota or spending limit reached. Increase the limit or wait for renewal, then rerun.');
+      if (response.status === 456) throw Error('DeepL rejected translation with HTTP 456 (quota exceeded). Check BOTH the account cost-control limit and the individual API key character limit under API Keys & Limits, even if account usage is zero. No limits or plan settings were changed.');
       if ((response.status === 429 || response.status >= 500) && attempt < 3) {
         await sleep(1000 * 2 ** attempt);
         continue;
@@ -179,6 +179,17 @@ async function run({root = path.resolve(__dirname, '..'), key = process.env.DEEP
   const usage = await api.usage();
   if (typeof usage.character_count === 'number' && typeof usage.character_limit === 'number') {
     log(`DeepL account usage: ${usage.character_count} of ${usage.character_limit} characters.`);
+  }
+  // A developer key can be blocked even while the account still has capacity.
+  // In particular, zero is a real key limit, not an absent/unlimited value.
+  if (typeof usage.api_key_character_count === 'number' && typeof usage.api_key_character_limit === 'number') {
+    log(`DeepL API key usage: ${usage.api_key_character_count} of ${usage.api_key_character_limit} characters.`);
+    if (usage.api_key_character_count >= usage.api_key_character_limit) {
+      throw Error('DeepL API key character limit reached. Check the individual API key limit under API Keys & Limits; account capacity alone does not enable this key. No translation requests were sent.');
+    }
+  }
+  if (typeof usage.character_count === 'number' && typeof usage.character_limit === 'number' && usage.character_count >= usage.character_limit) {
+    throw Error('DeepL account character quota or cost-control limit reached. No translation requests were sent.');
   }
   if (verify) for (const locale of locales) {
     const sample = '<p>Read independent reporting from <strong>local writers</strong>.</p>';
