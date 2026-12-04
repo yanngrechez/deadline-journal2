@@ -19,22 +19,46 @@ function formatter(kind,locale=language){
  formatters.set(id,value);return value;
 }
 const localeLoads=new Map();
+let resourceRefresh;
+async function refreshLanguageResources(signal){
+ // Deployments replace hashed files. An already-open page may still hold their
+ // old URLs; recover from fresh HTML without executing it or mixing article versions.
+ if(!resourceRefresh)resourceRefresh=(async()=>{
+  const response=await fetch(location.href.split('#')[0],{cache:'no-store',credentials:'same-origin',signal});
+  if(!response.ok)throw new Error('Translation resources could not refresh');
+  const page=new DOMParser().parseFromString(await response.text(),'text/html');
+  const manifest=page.getElementById('journal-language-resources');
+  const latest=manifest&&JSON.parse(manifest.textContent);
+  if(!latest?.shared||!latest?.article||!Array.isArray(latest.coverage))throw new Error('Invalid translation resources');
+  if(document.getElementById('articlePage')&&(!resources.sourceHash||resources.sourceHash!==latest.sourceHash))throw new Error('Article updated; reload this page');
+  resources=latest;
+ })();
+ try{await resourceRefresh}finally{resourceRefresh=null}
+}
 async function loadLocale(locale){
  if(locale==='en'||!resources)return;
  if(localeLoads.has(locale))return localeLoads.get(locale);
  const task=(async()=>{
-  const paths=[resources.shared?.[locale],resources.article?.[locale]].filter(Boolean);
-  if(!paths.length)throw new Error('Translation is unavailable');
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
-  try{
-   const groups=await Promise.all(paths.map(async path=>{
+  async function readGroups(){
+   const paths=[resources.shared?.[locale],resources.article?.[locale]].filter(Boolean);
+   if(!paths.length)throw new Error('Translation is unavailable');
+   return Promise.all(paths.map(async path=>{
     const url=new URL(path,location.href);if(url.origin!==location.origin)throw new Error('Invalid translation resource');
     const response=await fetch(url.href,{signal:controller.signal,credentials:'same-origin'});
-    if(!response.ok)throw new Error('Translation could not load');
+    if(!response.ok){const error=new Error('Translation could not load');error.resourceMissing=response.status===404;throw error}
     const rows=await response.json(),index=languages.indexOf(locale);
     if(!Array.isArray(rows)||rows.some(row=>!Array.isArray(row)||typeof row[0]!=='string'||typeof row[index]!=='string'))throw new Error('Invalid translation data');
     return rows;
    }));
+  }
+  try{
+   let groups;
+   try{groups=await readGroups()}catch(error){
+    if(!error.resourceMissing)throw error;
+    await refreshLanguageResources(controller.signal);
+    groups=await readGroups();
+   }
    for(const rows of groups)for(const row of rows){
     const id=norm(row[0]).toLowerCase(),merged=[...(catalog.get(id)||[])];
     row.forEach((value,index)=>{if(typeof value==='string'&&value)merged[index]=value});catalog.set(id,merged);

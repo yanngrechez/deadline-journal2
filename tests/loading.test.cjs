@@ -67,6 +67,7 @@ test('built pages keep translation catalogs out of the initial English load and 
   assert(raw,name+' translation manifest');
   const manifest=JSON.parse(raw);
   assert.deepEqual(Object.keys(manifest.shared),locales,name);
+  if(articles.some(article=>name===article.slug+'/index.html'))assert.match(manifest.sourceHash,/^[a-f0-9]{64}$/,name+' source identity for safe deployment recovery');
   for(const url of [...Object.values(manifest.shared),...Object.values(manifest.article)]){
    assert.match(url,/^\/static\/[\w.-]+\.[a-f0-9]{12}\.json$/);
    assert(fs.existsSync(path.join(dist,url)),name+' '+url);

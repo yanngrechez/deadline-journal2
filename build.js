@@ -92,7 +92,9 @@ const image=await prepareImages({root,dist,articles:[...articles,...editions.fil
 const render=createRenderer({articles,countries,routes,image,frontCover,editions,worthReading});
 const languageResources=require('./build-translations.cjs').writeLanguageAssets({root,dist,compiled:translations});
 function withLanguageResources(html,slug){
- const manifest=JSON.stringify(languageResources(slug)).replace(/</g,'\\u003c');
+ const data=languageResources(slug);
+ if(slug){const source=translationSource.find(article=>article.slug===slug);if(source)data.sourceHash=require('./build-translations.cjs').sourceHash(source)}
+ const manifest=JSON.stringify(data).replace(/</g,'\\u003c');
  return html.replace('</body>','<script type="application/json" id="journal-language-resources">'+manifest+'</script></body>');
 }
 fs.appendFileSync(path.join(dist,'journal-language-data.js'),'\nwindow.JOURNAL_LANGUAGE_CATALOG.push(...'+JSON.stringify(translations.globalRows)+');\nwindow.JOURNAL_ARTICLE_LANGUAGES='+JSON.stringify(translations.coverage)+';\n');
