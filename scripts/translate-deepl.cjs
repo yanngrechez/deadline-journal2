@@ -74,7 +74,7 @@ function client({key, fetchImpl = fetch, sleep = ms => new Promise(resolve => se
       }
       if (response.ok) return response.json();
       if (response.status === 403) throw Error('DeepL rejected the API key. Check the DEEPL_API_KEY secret and API subscription.');
-      if (response.status === 456) throw Error('DeepL rejected translation with HTTP 456 (quota exceeded). Check BOTH the account cost-control limit and the individual API key character limit under API Keys & Limits, even if account usage is zero. No limits or plan settings were changed.');
+      if (response.status === 456) throw Error('DeepL rejected translation with HTTP 456 (quota exceeded). Check the plan lifetime allowance in API Usage, the account cost-control limit, and the individual API key limit under API Keys & Limits. A current-period usage of zero does not mean the lifetime allowance has renewed. No limits or plan settings were changed.');
       if ((response.status === 429 || response.status >= 500) && attempt < 3) {
         await sleep(1000 * 2 ** attempt);
         continue;
