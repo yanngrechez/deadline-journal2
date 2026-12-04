@@ -25,6 +25,10 @@ function checkHTML(source,target,label){
  const hrefs=s=>[...String(s||'').matchAll(/\b(?:href|src)\s*=\s*(["'])(.*?)\1/gi)].map(m=>m[2]);
  if(JSON.stringify(hrefs(source))!==JSON.stringify(hrefs(target)))throw Error('Translation links changed: '+label);
  if(/<\s*(script|iframe|object)\b|\bon\w+\s*=/i.test(target||''))throw Error('Unsafe translation HTML: '+label);
+ const text=value=>String(value||'').replace(/<[^>]*>/g,'').replace(/&nbsp;|&#160;|&#xA0;|\u00a0/gi,' ').trim();
+ const translatedBlocks=blocks(target);
+ blocks(source).forEach((value,index)=>{if(text(value)&&!text(translatedBlocks[index]))throw Error('Empty translated paragraph: '+label)});
+
 }
 function compile({root,articles,strict=false}){
  const globalRows=new Map(),articleRows={},coverage={},issues=[];

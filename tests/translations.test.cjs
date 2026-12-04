@@ -40,3 +40,10 @@ test('shared interface copy covers every supported language without obsolete art
  const context={window:{}};require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'journal-language-data.js'),'utf8'),context);
  for(const row of context.window.JOURNAL_LANGUAGE_CATALOG){assert.equal(row.length,locales.length+1,row[0]);assert.ok(row.every(value=>typeof value==='string'&&value.trim()),row[0]);}
 });
+
+
+test('structurally intact translations cannot silently drop paragraph text',()=>{
+ assert.throws(()=>checkHTML('<p>A complete paragraph.</p><p>More reporting.</p>','<p></p><p>Další zprávy.</p>','missing text'),/Empty translated paragraph/);
+ assert.throws(()=>checkHTML('<p>A complete paragraph.</p>','<p>&nbsp;</p>','blank text'),/Empty translated paragraph/);
+ checkHTML('<p>&nbsp;</p><p>A complete paragraph.</p>','<p>&nbsp;</p><p>Celý odstavec.</p>','intentional spacing');
+});

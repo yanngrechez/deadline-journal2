@@ -30,7 +30,7 @@ async function refreshLanguageResources(signal){
   const manifest=page.getElementById('journal-language-resources');
   const latest=manifest&&JSON.parse(manifest.textContent);
   if(!latest?.shared||!latest?.article||!Array.isArray(latest.coverage))throw new Error('Invalid translation resources');
-  if(document.getElementById('articlePage')&&(!resources.sourceHash||resources.sourceHash!==latest.sourceHash))throw new Error('Article updated; reload this page');
+  if(document.getElementById('articlePage')&&(!resources.sourceHash||resources.sourceHash!==latest.sourceHash)){const error=new Error('Article updated; reload this page');error.reloadRequired=true;throw error}
   resources=latest;
  })();
  try{await resourceRefresh}finally{resourceRefresh=null}
@@ -212,17 +212,18 @@ document.addEventListener('click',e=>{if(!chooser.contains(e.target))close()});
 chooser.addEventListener('focusout',event=>{if(event.relatedTarget&&!chooser.contains(event.relatedTarget))close()});
 const loadingMessages={en:'Loading translation…',es:'Cargando traducción…',fr:'Chargement de la traduction…',de:'Übersetzung wird geladen…',nl:'Vertaling laden…',hu:'Fordítás betöltése…','pt-BR':'Carregando tradução…',cs:'Načítání překladu…',ko:'번역을 불러오는 중…',uk:'Завантаження перекладу…',sr:'Учитавање превода…',bg:'Зареждане на превода…',tr:'Çeviri yükleniyor…'};
 const failureMessages={en:'The translation could not load. Please try again.',es:'No se pudo cargar la traducción. Inténtalo de nuevo.',fr:'La traduction n’a pas pu être chargée. Réessayez.',de:'Die Übersetzung konnte nicht geladen werden. Bitte erneut versuchen.',nl:'De vertaling kon niet worden geladen. Probeer het opnieuw.',hu:'A fordítást nem sikerült betölteni. Próbálja újra.','pt-BR':'Não foi possível carregar a tradução. Tente novamente.',cs:'Překlad se nepodařilo načíst. Zkuste to znovu.',ko:'번역을 불러오지 못했습니다. 다시 시도해 주세요.',uk:'Не вдалося завантажити переклад. Спробуйте ще раз.',sr:'Превод није могао да се учита. Покушајте поново.',bg:'Преводът не можа да се зареди. Опитайте отново.',tr:'Çeviri yüklenemedi. Lütfen tekrar deneyin.'};
+const reloadMessages={en:'This article was updated. Reload the page to translate the latest version.',es:'Este artículo se ha actualizado. Recarga la página para traducir la última versión.',fr:'Cet article a été mis à jour. Rechargez la page pour traduire la dernière version.',de:'Dieser Artikel wurde aktualisiert. Laden Sie die Seite neu, um die aktuelle Fassung zu übersetzen.',nl:'Dit artikel is bijgewerkt. Herlaad de pagina om de nieuwste versie te vertalen.',hu:'Ez a cikk frissült. A legújabb változat fordításához töltse újra az oldalt.','pt-BR':'Este artigo foi atualizado. Recarregue a página para traduzir a versão mais recente.',cs:'Tento článek byl aktualizován. Pro překlad nejnovější verze znovu načtěte stránku.',ko:'이 기사가 업데이트되었습니다. 최신 버전을 번역하려면 페이지를 새로고침해 주세요.',uk:'Цю статтю оновлено. Перезавантажте сторінку, щоб перекласти останню версію.',sr:'Овај чланак је ажуриран. Поново учитајте страницу да бисте превели најновију верзију.',bg:'Тази статия е обновена. Презаредете страницата, за да преведете последната версия.',tr:'Bu makale güncellendi. Son sürümü çevirmek için sayfayı yeniden yükleyin.'};
 const loadingStatus=chooser.querySelector('.language-panel-status');let selectionRequest=0;
 async function selectLanguage(next,{announce=true,persist=true}={}){
  if(!availableLanguages.includes(next))return false;
  const request=++selectionRequest;
  loadingStatus.hidden=next==='en'||!resources;loadingStatus.textContent=loadingMessages[next];
  chooser.querySelectorAll('[data-choice]').forEach(button=>button.toggleAttribute('data-loading',next!=='en'&&!!resources&&button.dataset.choice===next));
- try{await loadLocale(next)}catch{
+ try{await loadLocale(next)}catch(error){
   if(request!==selectionRequest)return false;
   chooser.querySelectorAll('[data-choice]').forEach(button=>button.removeAttribute('data-loading'));
-  loadingStatus.textContent=failureMessages[next];loadingStatus.hidden=false;
-  if(announce)live.textContent=failureMessages[next];return false;
+  loadingStatus.textContent=error.reloadRequired?reloadMessages[next]:failureMessages[next];loadingStatus.hidden=false;
+  if(announce)live.textContent=loadingStatus.textContent;return false;
  }
  if(request!==selectionRequest)return false;
  chooser.querySelectorAll('[data-choice]').forEach(button=>button.removeAttribute('data-loading'));
