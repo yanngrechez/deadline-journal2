@@ -2,11 +2,10 @@
   "main-story": "spain-elections",
   "bottom-story": "iran-sanctions",
   "side-story-up": "ukraine-land-swap",
-  "side-story-down": "china-west",
+  "side-story-down": "south-korea-nuclear-weapons",
   "side-story-right": "syria-refugees",
   "column-story-1": "afghanistan-hazara",
-  "column-story-2": "south-korea-nuclear-weapons",
+  "column-story-2": "china-west",
   "column-story-3": "human-rights",
-  "column-story-4": "hungary-roma",
-  "column-story-5": ""
+  "column-story-4": "hungary-roma"
 }
