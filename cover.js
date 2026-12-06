@@ -4,7 +4,7 @@
   else root.DeadlineCover=cover;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   const positions=['main-story','bottom-story','side-story-up','side-story-down','side-story-right'];
-  const columnPositions=['column-story-1','column-story-2','column-story-3','column-story-4'];
+  const columnPositions=['column-story-1','column-story-2','column-story-3','column-story-4','column-story-5'];
   function select(articles,layout={}){
     const published=articles.filter(a=>!a.status||a.status==='published');
     const selected=positions.map(position=>published.find(a=>a.slug===layout[position]));

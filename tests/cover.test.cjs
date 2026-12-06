@@ -9,8 +9,8 @@ test('new publications and date edits never move pinned image stories',()=>{
   assert(p.rails.every(a=>!Object.values(layout).includes(a.slug)));
  }
  assert.deepEqual(select(articles,layout).rails,[]);
- const pinned={...layout,'column-story-1':'column-2','column-story-2':'column-0'};
- for(const list of [articles,[story('new',25),...articles],articles.slice().reverse()])assert.deepEqual(select(list,pinned).rails.map(a=>a.slug),['column-2','column-0']);
+ const pinned={...layout,'column-story-1':'column-2','column-story-2':'column-0','column-story-5':'column-4'};
+ for(const list of [articles,[story('new',25),...articles],articles.slice().reverse()])assert.deepEqual(select(list,pinned).rails.map(a=>a.slug),['column-2','column-0','column-4']);
 });
 test('empty slots never steal column stories; old per-article positions are ignored',()=>{
  const p=select([story('one'),{...story('two',2),homepage_position:'bottom-story'}],{});
@@ -33,4 +33,6 @@ test('column selections validate drafts and duplicate image or column stories',(
  assert.throws(()=>validate(featured,{...layout,'column-story-1':'main'}),/selected twice/);
  assert.throws(()=>validate([story('a')],{'column-story-1':'a','column-story-2':'a'}),/selected twice/);
  assert.throws(()=>validate([story('draft',1,'draft')],{'column-story-1':'draft'}),/missing or unpublished/);
+ assert.throws(()=>validate([story('draft',1,'draft')],{'column-story-5':'draft'}),/missing or unpublished/);
+ assert.throws(()=>validate([story('a')],{'column-story-1':'a','column-story-5':'a'}),/selected twice/);
 });
