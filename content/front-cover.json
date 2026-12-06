@@ -1,11 +1,11 @@
 {
-  "main-story": "serbia-elections",
-  "bottom-story": "turkey-corruption",
-  "side-story-up": "us-midterms",
-  "side-story-down": "switzerland-democracy",
-  "side-story-right": "france-protests",
-  "column-story-1": "france-macron",
-  "column-story-2": "portugal-populism",
-  "column-story-3": "bulgaria-black-sea",
-  "column-story-4": "france-burning"
+  "main-story": "spain-elections",
+  "bottom-story": "iran-sanctions",
+  "side-story-up": "ukraine-land-swap",
+  "side-story-down": "china-west",
+  "side-story-right": "syria-refugees",
+  "column-story-1": "afghanistan-hazara",
+  "column-story-2": "south-korea-nuclear-weapons",
+  "column-story-3": "human-rights",
+  "column-story-4": "hungary-roma"
 }
