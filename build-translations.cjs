@@ -1,6 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const locales=['es','fr','de','nl','hu','pt-BR','cs','ko','uk','sr','bg','tr'];
+const articleLocales=['zh-CN','fa','fa-AF','ar'];
+const allLocales=[...locales,...articleLocales];
 const fields=['title','dek','body','sections','hero_alt','hero_caption'];
 function sorted(value){if(Array.isArray(value))return value.map(sorted);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,sorted(value[k])]));return value;}
 function sourceHash(article){return crypto.createHash('sha256').update(JSON.stringify(sorted(Object.fromEntries(fields.map(k=>[k,article[k]??null]))))).digest('hex');}
@@ -32,10 +34,10 @@ function checkHTML(source,target,label){
 }
 function compile({root,articles,strict=false}){
  const globalRows=new Map(),articleRows={},coverage={},issues=[];
- function add(map,source,target,locale){if(!source||!String(source).trim())return;const row=map.get(source)||[source];row[locales.indexOf(locale)+1]=target;map.set(source,row);}
+ function add(map,source,target,locale){if(!source||!String(source).trim())return;const row=map.get(source)||[source];row[allLocales.indexOf(locale)+1]=target;map.set(source,row);}
  for(const a of articles){
   const rows=new Map();coverage[a.slug]=[];
-  for(const locale of locales){
+  for(const locale of [...locales,...articleLocales.filter(locale=>fs.existsSync(path.join(root,'content/translations',locale,a.slug+'.json')))]){
    const file=path.join(root,'content/translations',locale,a.slug+'.json');
    if(!fs.existsSync(file)){issues.push(`${a.slug}/${locale}: missing`);continue;}
    const t=JSON.parse(fs.readFileSync(file,'utf8'));
@@ -72,6 +74,8 @@ function writeLanguageAssets({root,dist,compiled}){
  const context={window:{}};
  require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'journal-language-data.js'),'utf8'),context,{timeout:1000});
  const sharedRows=[...(context.window.JOURNAL_LANGUAGE_CATALOG||[]),...compiled.globalRows];
+ const additions=require('./article-language-ui.cjs');
+ for(const [source,values] of Object.entries(additions)){const row=[source];articleLocales.forEach((locale,i)=>{row[allLocales.indexOf(locale)+1]=values[i]});sharedRows.push(row);}
  const output=path.join(dist,'static');fs.mkdirSync(output,{recursive:true});
  const write=(name,rows)=>{
   const body=JSON.stringify(rows),hash=crypto.createHash('sha256').update(body).digest('hex').slice(0,12);
@@ -84,11 +88,11 @@ function writeLanguageAssets({root,dist,compiled}){
   const selected=[row[0]];selected[index]=row[index];return selected;
  });
  const shared={},article={};
- locales.forEach((locale,i)=>{shared[locale]=write('language-'+locale,select(sharedRows,i+1));});
+ allLocales.forEach((locale,i)=>{shared[locale]=write('language-'+locale,select(sharedRows,i+1));});
  for(const [slug,rows] of Object.entries(compiled.articleRows)){
   article[slug]={};
-  for(const locale of compiled.coverage[slug]||[])article[slug][locale]=write('article-language-'+slug+'-'+locale,select(rows,locales.indexOf(locale)+1));
+  for(const locale of compiled.coverage[slug]||[])article[slug][locale]=write('article-language-'+slug+'-'+locale,select(rows,allLocales.indexOf(locale)+1));
  }
  return slug=>({shared,article:article[slug]||{},coverage:compiled.coverage[slug]||[]});
 }
-module.exports={compile,sourceHash,contentHash,checkHTML,blocks,locales,writeLanguageAssets};
+module.exports={compile,sourceHash,contentHash,checkHTML,blocks,locales,articleLocales,allLocales,writeLanguageAssets};

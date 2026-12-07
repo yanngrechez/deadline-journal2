@@ -51,3 +51,16 @@ html[lang="ko"] .body,html[lang="ko"] .headline,html[lang="ko"] .article-page h1
 .language-panel-status[hidden]{display:none}
 .language-options button[data-loading]{background:#f2edf5}
 .language-options button[data-loading] .language-check{opacity:.45}
+
+.language-options button[hidden]{display:none}
+/* Keep the masthead/navigation stable; apply RTL only to translated articles. */
+.article-page[dir="rtl"]{text-align:start;font-family:Tahoma,Arial,sans-serif}
+.article-page[dir="rtl"] .body,.article-page[dir="rtl"] h1,.article-page[dir="rtl"] .article-dek{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal;hyphens:none}
+.article-page[dir="rtl"] .body{line-height:2;text-align:start}
+.article-page[dir="rtl"] .body>p:first-child::first-letter{float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
+.article-page[dir="rtl"] figcaption{direction:rtl;text-align:start}
+.article-page[dir="rtl"] :is(cite,.article-meta,.article-sources-content){direction:ltr;unicode-bidi:isolate;text-align:left}
+.article-page[dir="rtl"] :is(ul,ol){padding-inline-start:1.5em;padding-inline-end:0}
+.article-page:lang(zh-CN) .body,.article-page:lang(zh-CN) h1{hyphens:none;line-break:strict;word-break:normal;letter-spacing:normal}
+
+.article-page[dir="rtl"] h1{line-height:1.35!important}

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const os=require('node:os');
-const {writeLanguageAssets,locales}=require('../build-translations.cjs');
+const {writeLanguageAssets,allLocales:locales}=require('../build-translations.cjs');
 const {prepareImages}=require('../build-images.cjs');
 const root=path.resolve(__dirname,'..');
 const dist=path.join(root,'dist');
@@ -23,8 +23,10 @@ test('language bundles contain only the selected locale and retain stable, conte
  for(const locale of locales){
   const index=locales.indexOf(locale)+1;
   const rows=read(manifest.shared[locale]);
-  assert.equal(rows.length,2);
-  for(const entry of rows){assert.equal(entry[index],locale+': '+entry[0]);assert.equal(entry.filter(Boolean).length,2);}
+  const examples=rows.filter(entry=>['About','Example headline'].includes(entry[0]));
+  assert.equal(examples.length,2);
+  for(const entry of examples)assert.equal(entry[index],locale+': '+entry[0]);
+  for(const entry of rows)assert.equal(entry.filter(Boolean).length,2);
   assert.match(manifest.shared[locale],/^\/static\/language-[\w-]+\.[a-f0-9]{12}\.json$/);
  }
  assert.equal(read(manifest.article.es)[0][1],'es: A translated paragraph.');
