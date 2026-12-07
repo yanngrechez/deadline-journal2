@@ -366,7 +366,12 @@ img{height:auto}
    panning still uses scroll offsets; touch panning is explicitly enabled. */
 .world-map-shell{overflow:hidden;overscroll-behavior:auto;touch-action:pan-y pinch-zoom}
 .world-map-shell.is-zoomed{cursor:grab}
-.world-map-shell.is-pan-enabled{touch-action:none}
+/* Native touch scrolling keeps map gestures off the JS drag loop. Contain
+   overscroll only while deliberately exploring; Done restores page scrolling. */
+.world-map-shell.is-pan-enabled{overflow:auto;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.world-map-shell.is-pan-enabled::-webkit-scrollbar{display:none}
+.world-map-shell{contain:paint;scroll-behavior:auto}
+.world-map-shell.is-dragging .world-map{pointer-events:none}
 .world-map-shell.is-dragging,.world-map-shell.is-dragging *{cursor:grabbing!important;user-select:none}
 .world-map-shell:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 .map-controls [data-map-pan][hidden]{display:none}
@@ -541,3 +546,12 @@ img{height:auto}
 
 html{scrollbar-gutter:stable}
 html.search-is-open,html.newsletter-is-open{overflow:hidden}
+
+@media(hover:none),(pointer:coarse){
+  .map-country,.map-marker{transition:none}
+  .map-country-link:hover .map-country{fill:var(--paper);stroke:#6f6872;stroke-width:.7}
+  .map-country-link:hover .map-country.is-covered{fill:var(--purple);stroke:var(--purple-dark)}
+  .map-country-link:focus .map-country,.map-country-link:focus .map-marker{filter:none}
+  .map-country-link[data-selected] .map-country{fill:var(--purple);stroke:var(--purple-dark)}
+  .map-country-link:focus-visible .map-country{stroke:var(--purple);stroke-width:2}
+}

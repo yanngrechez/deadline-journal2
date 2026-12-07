@@ -453,7 +453,9 @@ function initializeMapZoom(){
   controls.hidden=false;
   const mobile=matchMedia('(max-width:700px)');
   const touchControls=matchMedia('(hover: none), (pointer: coarse)');
-  let zoom=1,panMode=false,drag=null,suppressClick=false;
+  let zoom=1,panMode=false,drag=null,suppressClick=false,dragFrame=null;
+  const tooltip=document.getElementById('mapTooltip');
+  const hideTooltip=()=>{if(tooltip?.getAttribute('aria-hidden')!=='true')tooltip?.setAttribute('aria-hidden','true')};
   const panButton=document.createElement('button');
   panButton.type='button';panButton.dataset.mapPan='';panButton.textContent='Enable map dragging';
   panButton.setAttribute('aria-pressed','false');panButton.setAttribute('aria-controls','worldMapShell');
@@ -466,28 +468,44 @@ function initializeMapZoom(){
     panMode=active&&zoom>1;shell.classList.toggle('is-pan-enabled',panMode);
     panButton.textContent=panMode?'Done':'Enable map dragging';panButton.setAttribute('aria-pressed',String(panMode));updateNote();
   };
-  const endDrag=()=>{
-    if(drag&&shell.hasPointerCapture(drag.id))shell.releasePointerCapture(drag.id);
-    drag=null;shell.classList.remove('is-dragging');
+  // Touch panning is native: the browser owns momentum, coalescing and scrolling.
+  // Only mouse dragging needs JS, with at most one scroll write per frame.
+  const paintDrag=()=>{
+    dragFrame=null;if(!drag||drag.touch||!drag.moved)return;
+    shell.scrollLeft=drag.left-drag.dx;shell.scrollTop=drag.top-drag.dy;
   };
-  panButton.addEventListener('click',()=>setPanMode(!panMode));
+  const endDrag=()=>{
+    if(dragFrame!==null){cancelAnimationFrame(dragFrame);paintDrag();}
+    const previous=drag;drag=null;
+    if(previous&&shell.hasPointerCapture(previous.id))shell.releasePointerCapture(previous.id);
+    shell.classList.remove('is-dragging');
+  };
+  panButton.addEventListener('click',()=>{endDrag();setPanMode(!panMode)});
   shell.addEventListener('pointerdown',event=>{
     suppressClick=false;
-    if(zoom===1||event.button!==0||(event.pointerType!=='mouse'&&!panMode))return;
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:shell.scrollLeft,top:shell.scrollTop,moved:false};
-  });
+    if(!event.isPrimary||zoom===1||event.button!==0||(event.pointerType!=='mouse'&&!panMode))return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:shell.scrollLeft,top:shell.scrollTop,dx:0,dy:0,moved:false,touch:event.pointerType!=='mouse'};
+  },{passive:true});
   shell.addEventListener('pointermove',event=>{
     if(!drag||event.pointerId!==drag.id)return;
-    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-    if(!drag.moved&&Math.hypot(dx,dy)<6)return;
-    drag.moved=true;suppressClick=true;shell.setPointerCapture(event.pointerId);
-    shell.classList.add('is-dragging');event.preventDefault();
-    shell.scrollLeft=drag.left-dx;shell.scrollTop=drag.top-dy;
-  });
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])shell.addEventListener(type,endDrag);
+    drag.dx=event.clientX-drag.x;drag.dy=event.clientY-drag.y;
+    if(!drag.moved&&Math.hypot(drag.dx,drag.dy)<6)return;
+    suppressClick=true;
+    if(drag.touch)return;
+    if(!drag.moved){
+      drag.moved=true;shell.setPointerCapture(event.pointerId);
+      shell.classList.add('is-dragging');hideTooltip();
+    }
+    if(dragFrame===null)dragFrame=requestAnimationFrame(paintDrag);
+  },{passive:true});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])shell.addEventListener(type,event=>{
+    if(event.pointerId!==drag?.id)return;
+    if(event.type==='pointercancel')suppressClick=true;
+    endDrag();
+  },{passive:true});
   shell.addEventListener('dragstart',event=>event.preventDefault());
   shell.addEventListener('click',event=>{
-    if(suppressClick){suppressClick=false;event.preventDefault();event.stopImmediatePropagation()}
+    if(suppressClick&&event.detail!==0){suppressClick=false;event.preventDefault();event.stopImmediatePropagation()}
   },true);
   shell.addEventListener('keydown',event=>{
     if(event.key==='Escape'){endDrag();setPanMode(false);(panButton.hidden?shell:panButton).focus();return;}
@@ -501,6 +519,7 @@ function initializeMapZoom(){
   });
   window.addEventListener('blur',()=>{endDrag();setPanMode(false)});
   const setZoom=next=>{
+    endDrag();
     const x=(shell.scrollLeft+shell.clientWidth/2)/(shell.clientWidth*zoom);
     const y=(shell.scrollTop+shell.clientHeight/2)/(shell.clientHeight*zoom);
     zoom=Math.max(1,Math.min(4,next));
@@ -511,12 +530,12 @@ function initializeMapZoom(){
     controls.querySelector('[data-map-zoom="out"]').disabled=zoom===1;
     controls.querySelector('[data-map-zoom="reset"]').hidden=zoom===1;
     controls.querySelector('[data-map-zoom="in"]').disabled=zoom===4;
-    endDrag();setPanMode(false);panButton.hidden=zoom===1||!touchControls.matches;
+    setPanMode(false);panButton.hidden=zoom===1||!touchControls.matches;
     shell.tabIndex=zoom>1?0:-1;
-    document.getElementById('mapTooltip')?.setAttribute('aria-hidden','true');
+    hideTooltip();
   };
   controls.addEventListener('click',event=>{const button=event.target.closest('[data-map-zoom]');if(!button)return;setZoom(button.dataset.mapZoom==='reset'?1:zoom+(button.dataset.mapZoom==='in'?1:-1))});
-  shell.addEventListener('scroll',()=>document.getElementById('mapTooltip')?.setAttribute('aria-hidden','true'),{passive:true});
+  shell.addEventListener('scroll',hideTooltip,{passive:true});
   mobile.addEventListener('change',()=>setZoom(1));
   touchControls.addEventListener('change',()=>{endDrag();setPanMode(false);panButton.hidden=zoom===1||!touchControls.matches;});
   setZoom(1);
@@ -527,7 +546,7 @@ function initializeMapZoom(){
 // per-country handlers. Text changes only when the hovered country changes.
 function initializeMapTooltips(svg,tooltip,shell){
  let active=null,point=null,frame=null;
- const hide=()=>{active=null;point=null;if(frame!==null)cancelAnimationFrame(frame);frame=null;tooltip.setAttribute('aria-hidden','true');};
+ const hide=()=>{active=null;point=null;if(frame!==null)cancelAnimationFrame(frame);frame=null;if(tooltip.getAttribute('aria-hidden')!=='true')tooltip.setAttribute('aria-hidden','true');};
  const update=()=>{
   frame=null;if(!active||!point||shell.classList.contains('is-dragging'))return;
   const bounds=shell.getBoundingClientRect();
