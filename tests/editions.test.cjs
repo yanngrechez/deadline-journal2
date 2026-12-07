@@ -27,15 +27,21 @@ test('edition pages contain exactly their assigned articles, with canonical URLs
   assert(html.includes('href="#editionPage"'));
   assert.equal(routes.resolve(new URL('https://deadlinejournal.org'+url)).kind,'edition');
  }
- assert(home.includes('href="/editions/nuance"'));
- assert(home.includes('edition-soon-badge'));
- const preview=fs.readFileSync(path.join(root,'dist/editions/nuance/index.html'),'utf8');
- assert(preview.includes('Politics is rarely black and white.'));
- assert(preview.includes('Coming soon'));
- assert(preview.includes('noindex'));
- assert(!preview.includes('Invalid Date'));
- assert(!preview.includes('class="region-card"'));
- assert(!sitemap.includes('/editions/nuance'));
+ for(const e of editions.filter(e=>e.status==='coming-soon'&&e.cover&&e.title)){
+  const url=routes.editionUrl(e);
+  const preview=fs.readFileSync(path.join(root,'dist',url,'index.html'),'utf8');
+  assert(home.includes('edition-soon-badge'));
+  assert(preview.includes('Coming soon'));
+  assert(preview.includes('noindex'));
+  assert(!preview.includes('Invalid Date'));
+  assert(!preview.includes('class="region-card"'));
+  assert(!sitemap.includes('https://deadlinejournal.org'+url+'</loc>'));
+ }
+ for(const e of editions.filter(e=>e.status==='published')){
+  const html=fs.readFileSync(path.join(root,'dist',routes.editionUrl(e),'index.html'),'utf8');
+  assert(!html.includes('edition-soon-label'));
+  assert(!html.includes('noindex'));
+ }
 
  assert(routes.reserved.includes('editions'));
 });
@@ -50,6 +56,12 @@ test('new CMS editions and article membership work without adding route-specific
   const renderer=createRenderer({articles:[a],routes,editions:loaded});
   assert(renderer.home().editionsGallery.includes('/editions/future-issue'));
   assert(renderer.edition(e).includes('href="/future-article"'));
+  const upcoming={...e,status:'coming-soon',published_at:undefined};
+  const preview=createRenderer({articles:[a],routes,editions:[upcoming]});
+  assert(preview.home().editionsGallery.includes('edition-soon-badge'));
+  assert(preview.edition(upcoming).includes('Coming soon'));
+  assert(!preview.edition(upcoming).includes('class="region-card"'));
+  assert(!preview.edition(upcoming).includes('Invalid Date'));
   assert.throws(()=>loadEditions(root,[{...a,edition:'typo'}]),/Unknown edition/);
   fs.writeFileSync(path.join(root,'content/editions/duplicate.json'),JSON.stringify(e));
   assert.throws(()=>loadEditions(root,[a]),/duplicate edition/);

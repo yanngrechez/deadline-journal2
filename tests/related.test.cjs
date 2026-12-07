@@ -1,7 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {selectRelated}=require('../related-articles.cjs');
 const read=d=>fs.readdirSync(d).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(d+'/'+f)));
-const articles=read('content/articles'),editions=read('content/editions');
+// Compare against the same normalized country/region metadata used by the build.
+const articles=JSON.parse(fs.readFileSync('dist/data.js','utf8').replace(/^window\.DEADLINE_ARTICLES=/,'').replace(/;\s*$/,'')),editions=read('content/editions');
 test('all current recommendations are three unique cross-edition published stories above signup',()=>{
  for(const a of articles.filter(a=>a.status==='published')){
  const picks=selectRelated(a,articles,editions);assert.equal(picks.length,3);assert.equal(new Set(picks.map(x=>x.slug)).size,3);

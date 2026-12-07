@@ -555,3 +555,8 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
   .map-country-link[data-selected] .map-country{fill:var(--purple);stroke:var(--purple-dark)}
   .map-country-link:focus-visible .map-country{stroke:var(--purple);stroke-width:2}
 }
+
+/* CMS rich-text links must remain identifiable inside article copy. */
+.article-page .body a,.article-sources-content a{color:#1456b8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;overflow-wrap:anywhere}
+.article-page .body a:hover,.article-sources-content a:hover{color:#0b3a80}
+.article-page .body a:focus-visible,.article-sources-content a:focus-visible{outline:2px solid #1456b8;outline-offset:3px}
