@@ -8,7 +8,7 @@ const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/
 const topicNames = {politics:'Politics', economics:'Economics', history:'History', philosophy:'Philosophy',psychology:'Psychology'};
 const regionLabels = {
   Europe:'EUROPE', Americas:'AMERICAS', 'Middle East & North Africa':'MENA',
-  'Sub-Saharan Africa':'SUB-SAHARAN AFRICA', 'Asia-Pacific':'ASIA-PACIFIC', Actors:'ACTORS'
+  'Sub-Saharan Africa':'SUB-SAHARAN AFRICA', 'Asia-Pacific':'ASIA-PACIFIC', 'Beyond Borders':'BEYOND BORDERS'
 };
 const countryAliases = {
   usa:'US', unitedstatesofamerica:'US', uk:'GB', greatbritain:'GB', russia:'RU', southkorea:'KR', northkorea:'KP',
@@ -35,9 +35,9 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
   const byName = new Map(countries.map(country => [normalizeCountryName(country.name), country]));
   const countryForArticle = article => byCode.get(String(article.country_code || '').toUpperCase()) ||
     byCode.get(countryAliases[normalizeCountryName(article.country)]) || byName.get(normalizeCountryName(article.country));
-  const articleRegion = article => article.region === 'Actors' ? 'Actors' : countryForArticle(article)?.region || article.region;
+  const articleRegion = article => article.region === 'Beyond Borders' ? 'Beyond Borders' : countryForArticle(article)?.region || article.region;
   const articleUrl = article => routes ? routes.articleUrl(article) : '/' + encodeURIComponent(article.slug);
-  const regionUrl = name => routes ? routes.regionUrl(name) : '/' + ({Europe:'europe', Americas:'americas', 'Middle East & North Africa':'middle-east-north-africa', 'Sub-Saharan Africa':'sub-saharan-africa', 'Asia-Pacific':'asia-pacific', Actors:'actors'}[name] || '');
+  const regionUrl = name => routes ? routes.regionUrl(name) : '/' + ({Europe:'europe', Americas:'americas', 'Middle East & North Africa':'middle-east-north-africa', 'Sub-Saharan Africa':'sub-saharan-africa', 'Asia-Pacific':'asia-pacific', 'Beyond Borders':'beyond-borders'}[name] || '');
   const countryUrl = country => routes ? routes.countryUrl(country) : '/' + country.slug;
   const realArticlesForCountry = country => articles.filter(article => !article.is_placeholder && countryForArticle(article)?.code === country.code);
   const renderImage = (src, options = {}, className = '') => {
@@ -50,7 +50,7 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     return topics.map((topic, index) => `${index || withLeadingSeparator ? '<span class="topic-separator"> · </span>' : ''}<span class="topic-label topic-${topic}">${topicNames[topic]}</span>`).join('');
   };
   const articleMeta = (article, linkCountry = false) => {
-    const country = article.region === 'Actors' ? null : countryForArticle(article);
+    const country = article.region === 'Beyond Borders' ? null : countryForArticle(article);
     const label = escapeHtml(country ? country.name.toUpperCase() : article.country);
     const markup = country && linkCountry
       ? `<a class="country-label country-transition-link" href="${escapeHtml(countryUrl(country))}" aria-label="View ${escapeHtml(country.name)} stories">${label}</a>`
@@ -96,13 +96,13 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     const directory = countries.filter(country => country.region === name).sort((a, b) => a.name.localeCompare(b.name, 'en'));
     return {
       regionName:escapeHtml(name),
-      deskLabel:name === 'Actors' ? 'GLOBAL ACTORS' : 'REGIONAL DESK',
+      deskLabel:name === 'Beyond Borders' ? 'GLOBAL AFFAIRS' : 'REGIONAL DESK',
       regionList:items.length ? cards(items) : '<p style="padding:30px 0">No published stories in this region yet.</p>',
       countryDirectory:directory.map(country => {
         const count = realArticlesForCountry(country).length;
         return `<a class="country-directory-link ${count ? 'has-stories' : ''}" href="${escapeHtml(countryUrl(country))}"><span><strong>${escapeHtml(country.name)}</strong><small>${count ? `${count} ${count === 1 ? 'story' : 'stories'}` : 'No stories yet'}</small></span>${renderImage(country.flag, {alt:country.name + ' flag', lazy:true, sizes:'30px'}, 'country-flag')}</a>`;
       }).join(''),
-      hideCountryDirectory:name === 'Actors'
+      hideCountryDirectory:name === 'Beyond Borders'
     };
   }
   function country(value) {

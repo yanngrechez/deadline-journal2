@@ -154,7 +154,7 @@ async function translateInterface(root, api, log) {
     for (let offset=0;offset<missing.length;offset+=40) {
       const batch=missing.slice(offset,offset+40);
       const translated=await api.translate(batch.map(row=>row[0]),locale,
-        'Interface for Deadline Journal, an independent student-led international affairs publication. Preserve the publication name Deadline Journal. Actors means international political actors, including the United Nations and NGOs.');
+        'Interface for Deadline Journal, an independent student-led international affairs publication. Preserve the publication name Deadline Journal. Beyond Borders is a section for cross-border issues, including international institutions, social media and human rights.');
       batch.forEach((row,i)=>checkHTML(row[0],translated[i],'Interface/'+locale));
       batch.forEach((row,i)=>{row[index+1]=translated[i]});
       // Save each validated batch so a retry does not repeat successful requests.

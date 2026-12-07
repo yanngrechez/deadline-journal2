@@ -62,6 +62,15 @@ test('legacy URLs permanently redirect once; clean paths serve static directory 
     }
     assert.deepEqual(routes.resolve(new URL(origin+'/'+slug)),{kind:'region',name});
   }
+  for(const source of ['/actors','/actors/','/actors.html','/region?region=Actors','/region.html?region=Actors']){
+    const response=await worker.fetch(new Request(origin+source+(source.includes('?')?'&':'?')+'utm_source=legacy'),env);
+    assert.equal(response.status,301,source);
+    assert.equal(response.headers.get('location'),origin+'/beyond-borders?utm_source=legacy');
+    const next=await worker.fetch(new Request(response.headers.get('location')),env);
+    assert.equal(next.status,200);assert.equal(await next.text(),'/beyond-borders');
+  }
+  assert.equal(routes.regionUrl('Actors'),'/beyond-borders');
+  assert(routes.reserved.includes('actors'));assert(routes.reserved.includes('beyond-borders'));
   for(const source of ['/article?slug=missing','/article.html?slug=../../about','/region?region=unknown']){
     assert.equal((await worker.fetch(new Request(origin+source),env)).status,404);
   }

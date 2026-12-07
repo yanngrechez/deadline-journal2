@@ -20,7 +20,7 @@ const articles=fs.readdirSync(path.join(root,'content/articles'))
     const source=Array.isArray(article.topics)?article.topics:(article.type?['politics']:[]);
     const topics=[...new Set(source.map(topic=>String(topic).toLowerCase()).filter(topic=>allowed.includes(topic)))];
     const {type,homepage_position,...rest}=article;
-    return {...rest,country:String(article.country||'').toUpperCase(),topics:topics.length?topics:['politics']};
+    return {...rest,region:routes.regionName(article.region)||article.region,country:String(article.country||'').toUpperCase(),topics:topics.length?topics:['politics']};
   }).sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
 
 require('./build-media.cjs').validateVideos(root,articles);
@@ -84,9 +84,9 @@ const escapeHtml=seo.escape;
 const norm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
 const aliases={usa:'US',unitedstatesofamerica:'US',uk:'GB',greatbritain:'GB',russia:'RU',southkorea:'KR',northkorea:'KP',ivorycoast:'CI',czechia:'CZ',drc:'CD',drcongo:'CD',turkiye:'TR',turkey:'TR',easttimor:'TL',capeverde:'CV',vatican:'VA',macedonia:'MK',burma:'MM'};
 function countryOf(a){return countries.find(c=>c.code===a.country_code||c.code===aliases[norm(a.country)]||norm(c.name)===norm(a.country)||c.code===a.country)}
-articles.forEach(a=>{const country=countryOf(a);if(country&&a.region!=='Actors'){a.region=country.region;a.country_code=country.code}});
+articles.forEach(a=>{const country=countryOf(a);if(country&&a.region!=='Beyond Borders'){a.region=country.region;a.country_code=country.code}});
 const real=articles.filter(a=>!a.is_placeholder);
-const coveredCountries=countries.filter(c=>real.some(a=>a.region!=='Actors'&&countryOf(a)?.code===c.code));
+const coveredCountries=countries.filter(c=>real.some(a=>a.region!=='Beyond Borders'&&countryOf(a)?.code===c.code));
 const coveredRegions=Object.keys(routes.regions).filter(name=>real.some(a=>a.region===name));
 const image=await prepareImages({root,dist,articles:[...articles,...editions.filter(e=>e.cover).map(e=>({hero_image:e.cover}))]});
 const render=createRenderer({articles,countries,routes,image,frontCover,editions,worthReading});
@@ -166,10 +166,10 @@ writeRoute('/about',templates['about.html'],{title:'About | Deadline Journal',ty
 writeRoute('/write',templates['write.html'],{title:'Write for Us | Deadline Journal',description:'Your local perspective deserves a global audience. Something happening in your community that the world should know about? Bring it into the spotlight.'});
 for(const country of countries){
  const covered=coveredCountries.includes(country);
- writeRoute(routes.countryUrl(country),fill(templates['country.html'],'countryPage',render.country(country)),{title:country.name+' | Deadline Journal',description:covered?`Read reporting and political perspectives from ${country.name}, written by contributors with a direct connection to the country.`:`Deadline Journal's ${country.name} desk. No stories yet. Know this place? Submit your article proposal.`,index:covered,type:'CollectionPage',items:real.filter(a=>a.region!=='Actors'&&countryOf(a)?.code===country.code).map(a=>({name:a.title,route:routes.articleUrl(a)})),breadcrumbs:[{name:country.region,route:routes.regionUrl(country.region)}]});
+ writeRoute(routes.countryUrl(country),fill(templates['country.html'],'countryPage',render.country(country)),{title:country.name+' | Deadline Journal',description:covered?`Read reporting and political perspectives from ${country.name}, written by contributors with a direct connection to the country.`:`Deadline Journal's ${country.name} desk. No stories yet. Know this place? Submit your article proposal.`,index:covered,type:'CollectionPage',items:real.filter(a=>a.region!=='Beyond Borders'&&countryOf(a)?.code===country.code).map(a=>({name:a.title,route:routes.articleUrl(a)})),breadcrumbs:[{name:country.region,route:routes.regionUrl(country.region)}]});
 }
 for(const article of articles){
- const country=article.region==='Actors'?null:countryOf(article);
+ const country=article.region==='Beyond Borders'?null:countryOf(article);
  const breadcrumbs=[];
  if(routes.regionUrl(article.region))breadcrumbs.push({name:article.region,route:routes.regionUrl(article.region)});
  if(country)breadcrumbs.push({name:country.name,route:routes.countryUrl(country)});
@@ -179,7 +179,7 @@ for(const name of Object.keys(routes.regions)){
  const content=render.region(name);let html=templates['region.html'];
  for(const id of ['regionName','deskLabel','regionList','countryDirectory'])html=fill(html,id,content[id]);
  if(content.hideCountryDirectory)html=html.replace('id="countryDirectorySection"','id="countryDirectorySection" hidden');
- writeRoute(routes.regionUrl(name),html,{title:name+' | Deadline Journal',description:name==='Actors'?'Explore Deadline Journal articles on international institutions, organizations and other actors shaping global politics.':`Explore Deadline Journal reporting on ${name}: local political perspectives, history and economics from young contributors connected to the region.`,index:coveredRegions.includes(name),type:'CollectionPage',items:real.filter(a=>a.region===name).map(a=>({name:a.title,route:routes.articleUrl(a)}))});
+ writeRoute(routes.regionUrl(name),html,{title:name+' | Deadline Journal',description:name==='Beyond Borders'?'Explore Deadline Journal articles on international institutions, social media, human rights and issues that cross borders.':`Explore Deadline Journal reporting on ${name}: local political perspectives, history and economics from young contributors connected to the region.`,index:coveredRegions.includes(name),type:'CollectionPage',items:real.filter(a=>a.region===name).map(a=>({name:a.title,route:routes.articleUrl(a)}))});
 }
 for(const edition of editions.filter(require('./editions.cjs').hasEditionPage)){
  const items=edition.status==='published'?articles.filter(a=>a.edition===edition.slug):[];

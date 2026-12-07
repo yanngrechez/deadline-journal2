@@ -54,10 +54,10 @@ content:
         type: string
         required: true
       - name: country
-        label: Country or actor
+        label: Country or subject
         type: string
         required: true
-        description: "Use a country name, or an institution or organization name for Actors articles."
+        description: "Use a country name, or an institution, organization or subject for Beyond Borders articles."
       - name: region
         label: Region
         type: select
@@ -69,7 +69,7 @@ content:
             - Middle East & North Africa
             - Sub-Saharan Africa
             - Asia-Pacific
-            - Actors
+            - Beyond Borders
       - name: topics
         label: Subjects
         type: select

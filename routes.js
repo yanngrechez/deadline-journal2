@@ -7,13 +7,14 @@
     'Middle East & North Africa':'middle-east-north-africa',
     'Sub-Saharan Africa':'sub-saharan-africa',
     'Asia-Pacific':'asia-pacific',
-    'Actors':'actors'
+    'Beyond Borders':'beyond-borders'
   });
-  const reserved=Object.freeze(['editions','edition','feed','newsletter','index','about','write','article','region','country','search','latest','404','api','admin','assets','media','flags','content','functions','dist','node_modules','robots','sitemap','favicon','data','script','styles','analytics','routes','transition-boot','countries-data','world-map-data',...Object.values(regions),...countries.map(country=>country.slug)]);
+  const reserved=Object.freeze(['actors','editions','edition','feed','newsletter','index','about','write','article','region','country','search','latest','404','api','admin','assets','media','flags','content','functions','dist','node_modules','robots','sitemap','favicon','data','script','styles','analytics','routes','transition-boot','countries-data','world-map-data',...Object.values(regions),...countries.map(country=>country.slug)]);
   function pathKey(pathname){
     try{return decodeURIComponent(pathname).replace(/\/index\.html$/,'').replace(/\/$/,'').replace(/\.html$/,'')}catch(error){return pathname}
   }
   function regionName(name){
+    if(name==='Actors')return 'Beyond Borders';
     if(name==='North America'||name==='Latin America')return 'Americas';
     return Object.hasOwn(regions,name)?name:null;
   }
@@ -31,6 +32,7 @@
     const country=countries.find(c=>key==='/'+c.slug);
     if(country)return {kind:'country',code:country.code};
     if(key==='/about'||key==='/write')return {kind:key.slice(1)};
+    if(key==='/actors')return {kind:'region',name:'Beyond Borders'};
     const name=Object.keys(regions).find(name=>key==='/'+regions[name]);
     if(name)return {kind:'region',name};
     const article=articles.find(article=>key==='/'+article.slug);
