@@ -116,6 +116,7 @@ function translate(value){
  const entry=catalog.get(trimmed.toLowerCase());
  if(entry?.[languages.indexOf(language)])return plain(entry[languages.indexOf(language)]);
  if(language==='es'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, edición':'Edición'} ${edition[3]}`;}
+ if(language==='fr'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, édition':'Édition'} ${edition[3]}`;}
  const code=countryNames.get(trimmed.toLowerCase());
  if(code)return formatter('country').of(code);
  let m;

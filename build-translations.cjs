@@ -75,6 +75,7 @@ function writeLanguageAssets({root,dist,compiled}){
  require('node:vm').runInNewContext(fs.readFileSync(path.join(root,'journal-language-data.js'),'utf8'),context,{timeout:1000});
  const sharedRows=[...(context.window.JOURNAL_LANGUAGE_CATALOG||[]),...compiled.globalRows];
  for(const [source,spanish] of Object.entries(require('./spanish-ui.cjs')))sharedRows.push([source,spanish]);
+ for(const [source,french] of Object.entries(require('./french-ui.cjs')))sharedRows.push([source,null,french]);
  const additions=require('./article-language-ui.cjs');
  for(const [source,values] of Object.entries(additions)){const row=[source];articleLocales.forEach((locale,i)=>{row[allLocales.indexOf(locale)+1]=values[i]});sharedRows.push(row);}
  const output=path.join(dist,'static');fs.mkdirSync(output,{recursive:true});
