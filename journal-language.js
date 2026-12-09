@@ -210,7 +210,7 @@ function apply(announce=false){
  trigger.setAttribute('aria-label',labels[language].Languages+': '+selectedName);
  chooser.querySelector('.language-panel-title').textContent=translate('Languages');
  chooser.querySelector('.language-panel-note').textContent=notices[language];
- chooser.querySelector('.english-origin').textContent=language==='fr'?'Original':'Original';
+ chooser.querySelector('.english-origin').textContent=language==='nl'?'Origineel':'Original';
  chooser.querySelector('.language-options').setAttribute('aria-label',labels[language].Languages);
  chooser.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===language)));
  if(announce)live.textContent=labels[language].Languages+': '+chooser.querySelector('[data-choice="'+language+'"] span').textContent;
