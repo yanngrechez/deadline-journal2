@@ -118,6 +118,7 @@ function translate(value){
  if(language==='es'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, edición':'Edición'} ${edition[3]}`;}
  if(language==='fr'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, édition':'Édition'} ${edition[3]}`;}
  if(language==='de'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, Ausgabe':'Ausgabe'} ${edition[3]}`;}
+ if(language==='nl'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, editie':'Editie'} ${edition[3]}`;}
  const code=countryNames.get(trimmed.toLowerCase());
  if(code)return formatter('country').of(code);
  let m;

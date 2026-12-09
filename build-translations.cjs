@@ -77,6 +77,7 @@ function writeLanguageAssets({root,dist,compiled}){
  for(const [source,spanish] of Object.entries(require('./spanish-ui.cjs')))sharedRows.push([source,spanish]);
  for(const [source,french] of Object.entries(require('./french-ui.cjs')))sharedRows.push([source,null,french]);
  for(const [source,german] of Object.entries(require('./german-ui.cjs')))sharedRows.push([source,null,null,german]);
+ for(const [source,dutch] of Object.entries(require('./dutch-ui.cjs')))sharedRows.push([source,null,null,null,dutch]);
  const additions=require('./article-language-ui.cjs');
  for(const [source,values] of Object.entries(additions)){const row=[source];articleLocales.forEach((locale,i)=>{row[allLocales.indexOf(locale)+1]=values[i]});sharedRows.push(row);}
  const output=path.join(dist,'static');fs.mkdirSync(output,{recursive:true});
