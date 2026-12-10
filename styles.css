@@ -582,3 +582,19 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
   .region-page-head, .country-page-head { padding-block: 16px; }
   .article-page[dir="rtl"] .body p { text-align: start; }
 }
+
+.archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.archive-links > span { align-self: center; font: 13px Georgia, serif; }
+.archive-links a {
+  display: inline-block;
+  padding-block: 14px;
+  color: var(--purple);
+  font: 600 13px/1.35 Arial, sans-serif;
+}
+.archive-links a:hover { text-decoration: underline; }

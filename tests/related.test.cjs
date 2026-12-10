@@ -20,3 +20,11 @@ test('new stories prioritize two geographic matches and one subject match; draft
  assert.deepEqual(selectRelated({...current,edition:'soon'},pool,issues),[]);
  assert.equal(selectRelated(current,[pool[0]],issues).length,1);
 });
+
+test('fallbacks leave later editorial choices in their assigned slots',()=>{
+ const base={status:'published',published_at:'2025-01-01',region:'Europe',country:'Spain',topics:['politics']};
+ const current={...base,slug:'spain-housing',edition:'current'};
+ const pool=['spain-populism','another-story','argentina-milei'].map(slug=>({...base,edition:'archive',slug}));
+ const issues=['current','archive'].map(slug=>({slug,status:'published'}));
+ assert.deepEqual(selectRelated(current,pool,issues).map(a=>a.slug),['another-story','spain-populism','argentina-milei']);
+});

@@ -80,7 +80,7 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     const mediumStory = article => `<article class="medium-story"><a href="${escapeHtml(articleUrl(article))}">${heroImage(article, {alt:article.hero_alt || article.hero_caption || article.title, lazy:true, sizes:'(max-width: 700px) calc(100vw - 36px), (max-width: 1320px) calc(24.69vw - 27.66px), 299px'})}</a><div class="kicker">${articleMeta(article)}</div><a href="${escapeHtml(articleUrl(article))}"><h3 class="headline">${escapeHtml(article.title)}</h3></a><p class="dek">${escapeHtml(article.dek)}</p><div class="byline">${escapeHtml(article.author)}</div></article>`;
     const middleColumn = mids.map(mediumStory).join('');
     const railColumn = (extra ? mediumStory(extra) : '') + '<div class="headlines-under">' + rails.map(article => `<a class="rail-story" href="${escapeHtml(articleUrl(article))}"><h3 class="headline">${escapeHtml(article.title)}</h3><div class="meta">${articleMeta(article)} | ${escapeHtml(article.author)}</div></a>`).join('') + '</div>';
-    return {heroColumn, middleColumn, railColumn, editionsGallery:editionGallery(), worthReadingSection:worthReading.length?`<div class="container section"><h2 class="section-title"><span>Worth reading</span></h2><div class="worth-reading-grid">${worthReading.map(a=>`<a class="reading-card" href="${articleUrl(a)}">${heroImage(a,{lazy:true,sizes:"(max-width:700px) 112px, (max-width:1000px) 30vw, 18vw"})}<div class="reading-card-copy"><div class="kicker">${articleMeta(a)}</div><h3>${escapeHtml(a.title)}</h3><p class="reading-card-author">${escapeHtml(a.author)}</p></div></a>`).join('')}</div></div>`:''};
+    return {heroColumn, middleColumn, railColumn, editionsGallery:editionGallery(), worthReadingSection:worthReading.length?`<div class="container section"><h2 class="section-title"><span>Worth reading</span></h2><div class="worth-reading-grid">${worthReading.map(a=>`<a class="reading-card" href="${articleUrl(a)}">${heroImage(a,{lazy:true,sizes:"(max-width:700px) 112px, (max-width:1000px) 30vw, 18vw"})}<div class="reading-card-copy"><div class="kicker">${articleMeta(a)}</div><h3>${escapeHtml(a.title)}</h3><p class="reading-card-author">${escapeHtml(a.author)}</p></div></a>`).join('')}</div>${editionLinks(editions.filter(e=>e.status==='published'&&worthReading.some(a=>a.edition===e.slug)))}</div>`:''};
   }
   function article(value) {
     if (!value) return '<h1>Article not found</h1><p>This article may be a draft or may have been removed.</p>';
@@ -118,6 +118,12 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     // attribute; duplicate attributes made the browser discard one of them.
     return markup.includes('style="')?markup.replace('style="',`style="view-transition-name:edition-cover-${e.slug};`):markup.replace('<img ',`<img style="view-transition-name:edition-cover-${e.slug}" `);
   }
+  function editionLinks(issues, label) {
+    const links = issues.filter(Boolean).map(issue =>
+      `<a href="${routes.editionUrl(issue)}"><span>Edition</span> ${escapeHtml(issue.number)} · <span translate="no">${escapeHtml(issue.title)}</span></a>`
+    );
+    return links.length ? `<div class="archive-links">${label ? `<span>${label}</span>` : ''}${links.join('')}<a href="/#editions">All editions</a></div>` : '';
+  }
   function editionGallery(){
     return editions.filter(e=>e.status!=='draft').map(e=>{
       const published=e.status==='published',openable=hasEditionPage(e);
@@ -130,15 +136,16 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     const upcoming=e.status==='coming-soon';
     const items=upcoming?[]:articles.filter(a=>a.edition===e.slug).sort(newestFirst);
     const description=String(e.description||'').split(/\n\s*\n/).filter(p=>p.trim()).map(p=>`<p>${escapeHtml(p.trim())}</p>`).join('');
-    return `<section class="edition-page-head container"><a class="edition-back" href="/#editions">← <span>All editions</span></a><div class="edition-page-cover">${editionCover(e,false)}</div><div class="edition-page-intro"><div class="edition-issue-line"><div class="kicker"><span>Edition</span> <span>${String(e.number).padStart(2,'0')}</span></div>${upcoming?'<span class="edition-soon-label">Coming soon</span>':`<time datetime="${escapeHtml(e.published_at)}">${new Date(e.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>`}</div><h1 translate="no">${escapeHtml(e.title)}</h1></div>${description?`<div class="edition-description">${description}</div>`:''}</section>${upcoming?'':`<section class="container edition-contents"><h2 class="section-title"><span>In this edition</span><small><span>${items.length}</span> <span>articles</span></small></h2><div class="region-list edition-articles" id="editionArticles">${cards(items)}</div></section>`}`;
+    return `<section class="edition-page-head container"><a class="edition-back" href="/#editions">← <span>All editions</span></a><div class="edition-page-cover">${editionCover(e,false)}</div><div class="edition-page-intro"><div class="edition-issue-line"><div class="kicker"><span>Edition</span> <span>${String(e.number).padStart(2,'0')}</span></div>${upcoming?'<span class="edition-soon-label">Coming soon</span>':`<time datetime="${escapeHtml(e.published_at)}">${new Date(e.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>`}</div><h1 translate="no">${escapeHtml(e.title)}</h1></div>${description?`<div class="edition-description">${description}</div>`:''}</section>${upcoming?'':`<section class="container edition-contents"><h2 class="section-title"><span>In this edition</span><small><span>${items.length}</span> <span>articles</span></small></h2><div class="region-list edition-articles" id="editionArticles">${cards(items)}</div>${editionLinks(editions.filter(other=>other.status==='published'&&other.slug!==e.slug))}</section>`}`;
   }
   function continueReading(current){
     const stories=require('./related-articles.cjs').selectRelated(current,articles,editions);
-    if(!stories.length)return '';
+    const issueLinks=editionLinks([editions.find(e=>e.slug===current.edition&&e.status==='published')], 'In this edition');
+    if(!stories.length)return issueLinks;
     return `<section class="continue-reading" aria-labelledby="continueReadingTitle"><div class="continue-reading-head"><h2 id="continueReadingTitle">Continue reading</h2><p>From other editions</p></div><div class="continue-reading-grid">${stories.map(a=>{
       const issue=editions.find(e=>e.slug===a.edition);
       return `<a class="reading-card" href="${articleUrl(a)}">${heroImage(a,{sizes:'(max-width:389px) 96px, (max-width:700px) 112px, 220px',lazy:true})}<div class="reading-card-copy"><div class="reading-card-edition"><span>Edition</span> ${escapeHtml(issue.number)} · <span translate="no">${escapeHtml(issue.title)}</span></div><div class="kicker">${articleMeta(a)}</div><h3>${escapeHtml(a.title)}</h3><p class="reading-card-author">${escapeHtml(a.author)}</p></div></a>`;
-    }).join('')}</div></section>`;
+    }).join('')}</div>${issueLinks}</section>`;
   }
   return {home, article, region, country, edition, continueReading};
 }

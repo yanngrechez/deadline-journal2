@@ -19,14 +19,14 @@ function renderSignup(config={}, {preview=false}={}){
 <div class="newsletter-eyebrow">DEADLINE JOURNAL</div><h2 id="newsletterTitle">Stay close to the story.</h2>
 <p id="newsletterDescription">New articles, new editions, and occasional announcements. Delivered to your inbox.</p>
 <form class="newsletter-form"${active.enabled&&!preview?` action="${escape(active.action)}" method="post"`: ' method="dialog" data-preview="true"'}>
-<label for="newsletterEmail">Email address</label><input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required autofocus>
+<label for="newsletterEmail">Email address</label><input id="newsletterEmail" aria-describedby="newsletterConfirmation" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required autofocus>
 <input type="hidden" name="embed" value="1">
 <label class="newsletter-consent"><input type="checkbox" name="metadata__email-consent" value="articles-editions-announcements" required><span>I agree to receive emails from Deadline Journal.</span></label>
 <button class="newsletter-submit" type="submit">Keep me updated</button>
-<p class="newsletter-note">Confirm your subscription by email. Unsubscribe at any time.</p>
+<p class="newsletter-note" id="newsletterConfirmation">Confirm your subscription by email. Unsubscribe at any time.</p>
 <p class="newsletter-provider">Email subscriptions are managed by <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener noreferrer">Buttondown</a>.</p>
 ${preview?'<p class="newsletter-preview" role="status">Preview only. No email address will be saved or sent.</p>':''}</form></dialog>`;
-  const inlineForm=dialog.match(/<form[\s\S]*?<\/form>/)[0].replaceAll('newsletterEmail','articleNewsletterEmail').replace(' required autofocus',' required');
+  const inlineForm=dialog.match(/<form[\s\S]*?<\/form>/)[0].replaceAll('newsletterEmail','articleNewsletterEmail').replaceAll('newsletterConfirmation','articleNewsletterConfirmation').replace(' required autofocus',' required');
   const inline=`<section class="article-newsletter" aria-labelledby="articleNewsletterTitle"><div class="newsletter-eyebrow">DEADLINE JOURNAL</div><h2 id="articleNewsletterTitle">Get the next edition.</h2><p>New articles, new editions, and occasional announcements. Delivered to your inbox.</p>${inlineForm}</section>`;
   return {button,dialog,inline};
 }
