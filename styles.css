@@ -560,3 +560,25 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
 .article-page .body a,.article-sources-content a{color:#1456b8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;overflow-wrap:anywhere}
 .article-page .body a:hover,.article-sources-content a:hover{color:#0b3a80}
 .article-page .body a:focus-visible,.article-sources-content a:focus-visible{outline:2px solid #1456b8;outline-offset:3px}
+
+/* Reading and touch controls on phones and small tablets. */
+@media (max-width: 768px) {
+  .form :is(input:not([type="hidden"]):not(.form-honey), textarea),
+  .newsletter-form input[type="email"] { font-size: 16px; min-height: 48px; }
+  .form button[type="submit"], .map-controls button, .nav a { min-height: 44px; }
+  .search-overlay.open { z-index: 200; }
+}
+@media (min-width: 701px) and (max-width: 768px) {
+  .utility-links :is(a, button), .newsletter-bell { min-height: 44px; }
+  .nav a { display: inline-flex; align-items: center; padding-inline: 8px; }
+  .about-grid:has(.form) { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 640px; padding-block: 28px; }
+  .about-grid:has(.form) h1 { font-size: 42px; }
+}
+@media (max-width: 700px) {
+  .utility .language-panel { padding: 12px; }
+  .utility .language-options { gap: 2px 6px; }
+  .utility .language-options button { min-height: 44px; padding-block: 6px; }
+  .article-page { margin-top: 12px; }
+  .region-page-head, .country-page-head { padding-block: 16px; }
+  .article-page[dir="rtl"] .body p { text-align: start; }
+}
