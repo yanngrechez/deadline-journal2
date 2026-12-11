@@ -1,0 +1,34 @@
+name: Preview saved article
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Saved entry context from Pages CMS
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Render saved article
+        env:
+          CMS_PAYLOAD: ${{ inputs.payload }}
+        run: node scripts/preview-article.cjs
+      - name: Package preview
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: article-preview
+          path: article-preview.html
+          retention-days: 1
+          if-no-files-found: error
+      - name: Link to preview
+        env:
+          DOWNLOAD: ${{ steps.artifact.outputs.artifact-url }}
+        run: echo "[Download the article preview]($DOWNLOAD), unzip it and open article-preview.html in your browser." >> "$GITHUB_STEP_SUMMARY"

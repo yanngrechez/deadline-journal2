@@ -9,6 +9,12 @@ content:
     label: Articles
     type: collection
     path: content/articles
+    actions:
+      - name: preview-article
+        label: Preview saved article
+        workflow: preview-article.yml
+        scope: entry
+        confirm: false
     format: json
     filename:
       template: "{fields.slug}.json"
