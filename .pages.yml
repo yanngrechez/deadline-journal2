@@ -32,13 +32,13 @@ content:
         required: true
         description: "Use a unique article-specific slug, e.g. spain-housing-crisis. Never reuse another article’s slug or a country/region page name such as bulgaria or europe; these stop publication."
         pattern:
-          regex: "^[a-z0-9-]+$"
-          message: "Use lowercase letters, numbers and hyphens only."
+          regex: "^(?=.{1,120}$)[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use up to 120 lowercase letters and numbers, with single hyphens between words."
       - name: edition
         label: Edition
         type: reference
         required: true
-        description: "Choose the issue this article belongs to. This is independent of its front-cover position."
+        description: "Choose the issue this article belongs to. After publishing, open Front cover to choose its homepage slot."
         options:
           collection: editions
           multiple: false

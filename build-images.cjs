@@ -52,6 +52,22 @@ function articleImages(articles) {
   return sources;
 }
 
+async function validateImageUploads(root, articles) {
+  for (const article of articles) {
+    for (const source of articleImages([article])) {
+      const pathname = localPath(source);
+      if (!pathname?.startsWith('/media/')) continue;
+      const filename = within(path.join(root, 'media'), pathname.slice('/media'.length));
+      const stat = filename && await fs.stat(filename).catch(error => {
+        if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') throw error;
+      });
+      if (!stat?.isFile() || !stat.size) {
+        throw Error(article.slug + ': missing or empty image ' + source + '. Upload it or replace the reference in Pages CMS.');
+      }
+    }
+  }
+}
+
 async function listSvg(directory, prefix) {
   try {
     const entries = await fs.readdir(directory, { withFileTypes: true });
@@ -172,4 +188,4 @@ async function prepareTransitionFlags({root,dist,countries}) {
   return '/static/'+name;
 }
 
-module.exports = { prepareImages, prepareTransitionFlags };
+module.exports = { prepareImages, prepareTransitionFlags, validateImageUploads };

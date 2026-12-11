@@ -81,7 +81,7 @@ test('legacy URLs permanently redirect once; clean paths serve static directory 
 test('new CMS articles generate automatically; draft, reserved, invalid and duplicate slugs stay safe',()=>{
   const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'deadline-routing-'));
   try{
-    for(const name of ['worth-reading.cjs','related-articles.cjs','article-sharing.js','editions.cjs','editions.css','edition.html','edition-transition-boot.js','article-media.js','build-media.cjs','build-newsletter.cjs','newsletter.js','newsletter.css','build-translations.cjs','seo.cjs','static-render.cjs','build-images.cjs','cover.js','journal-language.js','journal-language.css','journal-language-data.js','build.js','routes.js','cloudflare-worker.js','styles.css','script.js','analytics.js','transition-boot.js','countries-data.js','world-map-data.js','favicon.svg','googlef859bf9f1619f912.html','index.html','article.html','region.html','country.html','about.html','write.html'])fs.copyFileSync(path.join(root,name),path.join(fixture,name));
+    for(const name of fs.readdirSync(root).filter(name=>/\.(?:js|cjs|html|css)$/.test(name)||name==='favicon.svg'))fs.copyFileSync(path.join(root,name),path.join(fixture,name));
     for(const name of ['assets','node_modules'])fs.symlinkSync(path.join(root,name),path.join(fixture,name),'dir');
     fs.cpSync(path.join(root,'media'),path.join(fixture,'media'),{recursive:true});
     fs.writeFileSync(path.join(fixture,'media/test-clip.mp4'),'fixture video file');
@@ -100,6 +100,9 @@ test('new CMS articles generate automatically; draft, reserved, invalid and dupl
       {type:'video',video:'/media/test-clip.mp4',title:'Reporting clip',caption:'Video explanation',credit:'Reporter'},
       {type:'text',body:'<p>After the clip.</p>'}
     ]};
+    article.sources='<p><a href="https://example.org/reference">Publication reference</a></p>';
+    const photo=fs.readdirSync(path.join(root,'media')).find(name=>name.endsWith('.jpg'));
+    for(const name of ['sample.jpg','second.jpg'])fs.copyFileSync(path.join(root,'media',photo),path.join(fixture,'media',name));
     const build=()=>execFileSync(process.execPath,[path.join(fixture,'build.js')],{stdio:'pipe'});
     write(article);build();
     assert(fs.existsSync(path.join(fixture,'dist/future-cms-story/index.html')));
@@ -107,6 +110,11 @@ test('new CMS articles generate automatically; draft, reserved, invalid and dupl
     assert(!Object.hasOwn(generated,'body'),'full text is rendered in HTML instead of downloaded for every search');
     const rendered=fs.readFileSync(path.join(fixture,'dist/future-cms-story/index.html'),'utf8');
     assert(rendered.includes(article.body));
+    assert(rendered.includes(article.sources));
+    assert(fs.readFileSync(path.join(fixture,'dist/editions',article.edition,'index.html'),'utf8').includes('href="/future-cms-story"'));
+    write({...article,hero_image:'/media/missing-photo.jpg'});assert.throws(build,/missing or empty image/);
+    write({...article,edition:''});assert.throws(build,/Choose an edition/);
+    write(article);
     assert(rendered.includes('<video controls playsinline preload="none"'));
     assert(rendered.includes('src="/media/test-clip.mp4" type="video/mp4"'));
     assert(/src="\/static\/article-media\.[a-f0-9]+\.js"/.test(rendered));

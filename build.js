@@ -68,6 +68,7 @@ const emailSignup=newsletter.renderSignup(JSON.parse(fs.readFileSync(path.join(r
 const publicationFeed=newsletter.feed({articles,announcements:newsletter.readAnnouncements(root)});
 
 async function build(){
+await require('./build-images.cjs').validateImageUploads(root, articles);
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});
 fs.writeFileSync(path.join(dist,'feed.xml'),publicationFeed);

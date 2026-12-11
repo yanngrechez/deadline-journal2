@@ -10,7 +10,10 @@ function loadEditions(root,articles){
   if(e.status==='published'&&(!e.title||!e.cover||!Number.isFinite(Date.parse(e.published_at))))throw Error('Published editions need a title, cover and publication date: '+e.slug);
   slugs.add(e.slug);numbers.add(e.number);
  }
- for(const a of articles)if(a.edition&&!slugs.has(a.edition))throw Error('Unknown edition for '+a.slug+': '+a.edition);
+ for(const a of articles){
+  if(!a.edition)throw Error('Choose an edition in Pages CMS before publishing '+a.slug+'.');
+  if(!slugs.has(a.edition))throw Error('Unknown edition for '+a.slug+': '+a.edition);
+ }
  return editions.sort((a,b)=>a.number-b.number);
 }
 const hasEditionPage=e=>e.status==='published'||(e.status==='coming-soon'&&Boolean(e.title&&e.cover));
