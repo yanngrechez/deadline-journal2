@@ -49,9 +49,10 @@ test('responsive images include lightweight thumbnail sizes while retaining dime
  fs.mkdirSync(path.join(fixture,'media'));fs.writeFileSync(path.join(fixture,'media/example.png'),original);
  const image=await prepareImages({root:fixture,dist:path.join(fixture,'dist'),articles:[{hero_image:'/media/example.png',status:'published'}]});
  const info=image.manifest['/media/example.png'];
- assert.deepEqual(info.variants.map(item=>item.width),[240,320,480,800,960]);
+ assert.deepEqual(info.variants.map(item=>item.width),[240,320,480,640,800,960]);
  const markup=image('/media/example.png',{sizes:'112px'});
  assert.match(markup,/width="960" height="640"/);
+ assert.match(markup,/sizes="auto, 112px"/);
  assert.match(markup,/loading="lazy"/);
  assert.match(markup,/240w/);assert.match(markup,/320w/);
  assert.match(image('/media/example.png',{priority:true}),/loading="eager" decoding="async" fetchpriority="high"/);

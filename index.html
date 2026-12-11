@@ -30,15 +30,13 @@
 <script src="/cover.js"></script><script src="/front-cover.js"></script><script src="/data.js"></script><script type="application/json" id="worldMapSource" data-src="/world-map-data.js"></script><script src="/script.js"></script>
 <script>
 const all = window.DEADLINE_ARTICLES || [];
-const byDate = [...all].sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
 
 
 function aurl(a){return articleUrl(a)}
 function meta(a){return articleMeta(a)}
 
-const {hero,secondary,mids,extra,rails}=DeadlineCover.select(all,window.DEADLINE_FRONT_COVER||{});
-
 if(!document.documentElement.hasAttribute('data-prerendered')){
+ const {hero,secondary,mids,extra,rails}=DeadlineCover.select(all,window.DEADLINE_FRONT_COVER||{});
  document.getElementById('heroColumn').innerHTML = (hero ? `
  <article class="hero"><a href="${aurl(hero)}"><img src="${hero.hero_image}" alt=""></a>
  <div class="kicker" style="text-align:center">${meta(hero)}</div>

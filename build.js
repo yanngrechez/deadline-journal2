@@ -128,6 +128,7 @@ for(const name of htmlFiles){
  html=html.replace(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi,(tag,attrs='',code)=>{
   if(/type=["']application\/(?:ld\+)?json/.test(attrs)||/transition-boot/.test(attrs))return tag;
   const src=attrs.match(/src="([^"]+)"/);
+  if(name==='index.html' && ['/cover.js','/front-cover.js'].includes(src?.[1]))return '';
   if(src)deferred.push(`<script defer src="${src[1]}"></script>`);
   else if(code.trim()){
    const filename=name.replace('.html','')+'-init-'+(++init)+'.js';

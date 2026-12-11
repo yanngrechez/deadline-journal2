@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 // A changed transform policy gets a new URL even when the CMS original is unchanged.
-const POLICY = Object.freeze({ widths: [240, 320, 480, 800, 1200, 1600], quality: 82, format: 'webp', autoOrient: true, version: 2 });
+const POLICY = Object.freeze({ widths: [240, 320, 480, 640, 800, 960, 1200, 1600, 2048], quality: 82, format: 'webp', autoOrient: true, version: 2 });
 const ORIGIN = 'https://deadlinejournal.org';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
@@ -161,7 +161,7 @@ async function prepareImages({ root, dist, articles }) {
     const fallback = variants.find(item => item.width >= 1200) || variants[variants.length - 1];
     const attributes = [`src="${escape(fallback?.src || source)}"`, `alt="${escape(alt)}"`];
     if (info) attributes.push(`width="${info.width}"`, `height="${info.height}"`, `style="--image-ratio:${info.width}/${info.height}"`);
-    if (variants.length) attributes.push(`srcset="${variants.map(item => escape(item.src) + ' ' + item.width + 'w').join(', ')}"`, `sizes="${escape(sizes)}"`);
+    if (variants.length) attributes.push(`srcset="${variants.map(item => escape(item.src) + ' ' + item.width + 'w').join(', ')}"`, `sizes="${!priority && lazy !== false ? 'auto, ' : ''}${escape(sizes)}"`);
     attributes.push(`loading="${priority || lazy === false ? 'eager' : 'lazy'}"`, 'decoding="async"');
     if (priority) attributes.push('fetchpriority="high"');
     return '<img ' + attributes.join(' ') + '>';
