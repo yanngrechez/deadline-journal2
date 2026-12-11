@@ -1,0 +1,36 @@
+{
+  "title": "Editorial workflow test (draft only)",
+  "slug": "editorial-workflow-test-draft",
+  "edition": "nuance",
+  "dek": "A private workflow check using existing journal media.",
+  "author": "Deadline Journal",
+  "country": "Spain",
+  "region": "Europe",
+  "topics": [
+    "politics"
+  ],
+  "hero_image": "/media/edition-nuance.webp",
+  "hero_caption": "Sample caption for the editorial workflow test.",
+  "published_at": "2026-12-11T11:09",
+  "updated_at": "2026-12-11T11:09",
+  "status": "draft",
+  "is_placeholder": false,
+  "body": "<p>This draft tests how a reader sees an <a href=\"https://deadlinejournal.org/europe\">inline link to Europe</a>, a still image and a video.</p>",
+  "sections": [
+    {
+      "image": "/media/edition-nuance.webp",
+      "alt": "Illustrated iceberg on the Nuance edition cover",
+      "caption": "An iceberg illustrates the theme of Nuance.",
+      "credit": "Deadline Journal",
+      "type": "image"
+    },
+    {
+      "video": "/media/img-3153-en-subtitles-original.mp4",
+      "title": "Journal video clip with English subtitles",
+      "aspect_ratio": "16/9",
+      "subtitles_language": "en",
+      "type": "video"
+    }
+  ],
+  "sources": "<p>Deadline Journal. <em>Europe.</em> <a href=\"https://deadlinejournal.org/europe\">Regional coverage</a>.</p>"
+}
