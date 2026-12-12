@@ -36,7 +36,7 @@
   addEventListener('load',()=>{if('requestIdleCallback' in window)requestIdleCallback(warmFlags,{timeout:1500});else setTimeout(warmFlags,500);},{once:true});
 
   // Shared geometry keeps the outgoing and first destination frame identical.
-  window.createDeadlineTitle=function(name,flags=[]){
+  window.createDeadlineTitle=function(name,flags=[],atlas=false){
     const layer=document.createElement('div');
     layer.className='page-transition-layer';
     layer.setAttribute('aria-hidden','true');
@@ -63,6 +63,14 @@
     const longest=Math.max(...display.split('\n').map(line=>line.length));
     word.style.fontSize=`${Math.min(90,Math.max(28,innerWidth*.07),available/(longest*.62))}px`;
     layer.appendChild(word);
+    if(atlas){
+      const globe=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      globe.setAttribute('class','page-transition-atlas');
+      globe.setAttribute('viewBox','0 0 400 400');
+      globe.innerHTML='<circle cx="200" cy="200" r="176"/><g opacity=".65"><ellipse cx="200" cy="200" rx="78" ry="176"/><ellipse cx="200" cy="200" rx="176" ry="64"/><path d="M24 200H376"/></g>';
+      for(const path of globe.querySelectorAll('circle,ellipse,path'))path.setAttribute('pathLength','1');
+      layer.insertBefore(globe,word);
+    }
     document.body.appendChild(layer);
     let frame=null;
     if(flags.length){
@@ -99,7 +107,7 @@
   try{state=JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)))}catch(error){return}
   if(!window.validDeadlineTransition(state))return;
   window.__DEADLINE_TRANSITION_BOOT=state;
-  const {layer,backdrop}=window.createDeadlineTitle(state.name,state.kind==='region'?state.flags:[]);
+  const {layer,backdrop}=window.createDeadlineTitle(state.name,state.kind==='region'?state.flags:[],state.atlas===true);
   layer.dataset.transitionBoot='true';
   backdrop.style.opacity='1';
   // Recover if a destination script fails to load.

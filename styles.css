@@ -598,3 +598,9 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
   font: 600 13px/1.35 Arial, sans-serif;
 }
 .archive-links a:hover { text-decoration: underline; }
+
+.page-transition-atlas{position:fixed;left:50%;top:50%;width:min(78vw,440px);height:min(78vw,440px);transform:translate(-50%,-50%);color:var(--purple);fill:none;stroke:currentColor;stroke-width:1;pointer-events:none}
+.page-transition-atlas :is(circle,ellipse,path){vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:atlas-draw 600ms cubic-bezier(.3,0,.2,1) forwards}
+[data-transition-boot] .page-transition-atlas :is(circle,ellipse,path){animation:none;stroke-dashoffset:0}
+@keyframes atlas-draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.page-transition-atlas{display:none}}

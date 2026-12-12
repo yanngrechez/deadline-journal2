@@ -48,7 +48,7 @@ const transitionMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let activePageTransition=null;
 const transitionPrefetches=new Set();
 function savePageTransition(transition){
-  const value=JSON.stringify({kind:transition.kind,name:transition.name,path:transition.url.pathname+transition.url.search,flags:transition.flags||[],time:Date.now()});
+  const value=JSON.stringify({kind:transition.kind,name:transition.name,path:transition.url.pathname+transition.url.search,flags:transition.flags||[],atlas:transition.atlas===true,time:Date.now()});
   try{sessionStorage.setItem(pageTransitionKey,value)}catch{}
   return value;
 }
@@ -70,7 +70,7 @@ function transitionDestination(link){
   if(route.kind==='region'){
     const name=route.name;
     const flags=countries.filter(country=>country.region===name).map(country=>country.flag);
-    return name?{kind:'region',name:window.journalTranslate?.(name)||name,url,flags}:null;
+    return name?{kind:'region',name:window.journalTranslate?.(name)||name,url,flags,atlas:name==='Beyond Borders'}:null;
   }
   if(route.kind==='country'){
     const country=countryByCode(route.code);
@@ -111,7 +111,7 @@ function startPageTransition(event,link,transition){
     : (link.querySelector('strong')||link).getBoundingClientRect();
   // Only take over the link after an overlay is successfully constructed.
   let title;
-  try{title=window.createDeadlineTitle(transition.name,transition.kind==='region'?transition.flags:[])}catch{clearPageTransition();return;}
+  try{title=window.createDeadlineTitle(transition.name,transition.kind==='region'?transition.flags:[],transition.atlas)}catch{clearPageTransition();return;}
   event.preventDefault();
   const {layer,backdrop,word,flagFrame}=title;
   const hero=word.getBoundingClientRect();
@@ -128,7 +128,7 @@ function startPageTransition(event,link,transition){
     active.timer=setTimeout(()=>clearPageTransition(active),5000);
     try{location.assign(navigationUrl.href)}catch{clearPageTransition(active)}
   };
-  const timing={duration:440,easing:'cubic-bezier(.22,.7,.22,1)',fill:'forwards'};
+  const timing={duration:transition.atlas?700:440,easing:'cubic-bezier(.22,.7,.22,1)',fill:'forwards'};
   try{
     active.animations.push(backdrop.animate([{opacity:0},{opacity:1}],timing));
     const expand=word.animate([
@@ -151,7 +151,7 @@ function startPageTransition(event,link,transition){
     }
     expand.finished.then(navigate,()=>{});
     // A cancelled or unavailable animation must never trap the reader.
-    active.timer=setTimeout(navigate,800);
+    active.timer=setTimeout(navigate,transition.atlas?1100:800);
   }catch{navigate();}
 }
 async function showArrivalTransition(){
@@ -176,7 +176,7 @@ async function showArrivalTransition(){
   clearTimeout(window.__DEADLINE_TRANSITION_TIMER);
   active.timer=setTimeout(()=>clearPageTransition(active),1200);
   try{
-    const layer=document.querySelector('[data-transition-boot]')||window.createDeadlineTitle(saved.name,saved.kind==='region'?saved.flags:[]).layer;
+    const layer=document.querySelector('[data-transition-boot]')||window.createDeadlineTitle(saved.name,saved.kind==='region'?saved.flags:[],saved.atlas).layer;
     const word=layer.querySelector('.page-transition-word'),backdrop=layer.querySelector('.page-transition-backdrop'),frame=layer.querySelector('.page-transition-flag-frame');
     const style=getComputedStyle(target),wordStyle=getComputedStyle(word);
     const heroFont=parseFloat(wordStyle.fontSize),scale=parseFloat(style.fontSize)/heroFont;
@@ -221,6 +221,8 @@ async function showArrivalTransition(){
       active.animations.push(clone.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${end.left-start.left+offset.x*(1-scale)}px,${end.top-start.top+offset.y*(1-scale)}px) scale(${scale})`,color:style.color}],timing));
     });
     active.animations.push(backdrop.animate([{opacity:1},{opacity:0}],timing));
+    const atlas=layer.querySelector('.page-transition-atlas');
+    if(atlas)active.animations.push(atlas.animate([{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(.82)'}],{...timing,duration:440}));
     if(frame)active.animations.push(frame.animate([{opacity:1},{opacity:0}],{...timing,duration:260}));
     Promise.all(active.animations.map(animation=>animation.finished)).then(()=>clearPageTransition(active),()=>clearPageTransition(active));
   }catch{clearPageTransition(active);}
