@@ -100,7 +100,7 @@ function withLanguageResources(html,slug){
 }
 fs.appendFileSync(path.join(dist,'journal-language-data.js'),'\nwindow.JOURNAL_LANGUAGE_CATALOG.push(...'+JSON.stringify(translations.globalRows)+');\nwindow.JOURNAL_ARTICLE_LANGUAGES='+JSON.stringify(translations.coverage)+';\n');
 for(const [slug,rows] of Object.entries(translations.articleRows))fs.writeFileSync(path.join(dist,'article-translations-'+slug+'.js'),'window.JOURNAL_LANGUAGE_CATALOG.push(...'+JSON.stringify(rows)+');\n');
-fs.writeFileSync(path.join(dist,'translation-coverage.json'),JSON.stringify({languages:require('./build-translations.cjs').locales,articles:translations.coverage,issues:translations.issues},null,2));
+fs.writeFileSync(path.join(dist,'translation-coverage.json'),JSON.stringify({languages:require('./build-translations.cjs').allLocales,articles:translations.coverage,issues:translations.issues},null,2));
 const templates={};
 for(const name of htmlFiles){
  let html=fs.readFileSync(path.join(root,name),'utf8')

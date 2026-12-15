@@ -2,7 +2,6 @@
 'use strict';
 // Saved editorial and DeepL translations. No API requests or credentials in the browser.
 const languages=['en','es','fr','de','nl','hu','pt-BR','cs','ko','uk','sr','bg','tr','zh-CN','fa','fa-AF','ar'];
-const articleOnlyLanguages=['zh-CN','fa','fa-AF','ar'];
 const availableLanguages=languages;
 const key='deadline-language';let language='en',preferredLanguage='en';try{const saved=localStorage.getItem(key);if(availableLanguages.includes(saved))preferredLanguage=saved}catch{}
 let resources=null;try{const manifest=document.getElementById('journal-language-resources');if(manifest)resources=JSON.parse(manifest.textContent)}catch{}
@@ -115,19 +114,17 @@ function translate(value){
  if(shortcut[trimmed.toLowerCase()])return shortcut[trimmed.toLowerCase()];
  const entry=catalog.get(trimmed.toLowerCase());
  if(entry?.[languages.indexOf(language)])return plain(entry[languages.indexOf(language)]);
- if(language==='es'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, edición':'Edición'} ${edition[3]}`;}
- if(language==='fr'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, édition':'Édition'} ${edition[3]}`;}
- if(language==='de'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, Ausgabe':'Ausgabe'} ${edition[3]}`;}
- if(language==='nl'){const edition=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);if(edition)return `${edition[1]} — ${edition[2].toLowerCase().startsWith('deadline')?'Deadline Journal, editie':'Editie'} ${edition[3]}`;}
+ const editionLabel=trimmed.match(/^(.+) — (Deadline Journal edition|Edition) (\d+)$/i);
+ if(editionLabel){const word={en:'Edition',es:'Edición',fr:'Édition',de:'Ausgabe',nl:'Editie',hu:'Szám','pt-BR':'Edição',cs:'Vydání',ko:'호',uk:'Випуск',sr:'Издање',bg:'Брой',tr:'Sayı','zh-CN':'期',fa:'شماره','fa-AF':'شماره',ar:'العدد'}[language];return `${editionLabel[1]} — ${editionLabel[2].toLowerCase().startsWith('deadline')?'Deadline Journal, ':''}${language==='ko'?'제'+editionLabel[3]+'호':language==='zh-CN'?'第'+editionLabel[3]+'期':language==='hu'?editionLabel[3]+'. '+word:word+' '+editionLabel[3]}`;}
  const code=countryNames.get(trimmed.toLowerCase());
  if(code)return formatter('country').of(code);
  let m;
  if((m=trimmed.match(/^Voices from (\d+) countr(?:y|ies), and counting\.$/))){
- const n=m[1];return {sr:`Гласови из ${n} земаља — и све их је више.`,bg:`Гласове от ${n} държави — и стават все повече.`,tr:`${n} ülkeden sesler, sayıları giderek artıyor.`,es:`Voces de ${n} ${n==='1'?'país':'países'}, y seguimos sumando.`,fr:`Des voix de ${n} pays, et ce n’est qu’un début.`,de:`Stimmen aus ${n} ${n==='1'?'Land':'Ländern'} – und es werden mehr.`,nl:`Stemmen uit ${n} ${n==='1'?'land':'landen'}, en er komen er meer bij.`,hu:`Hangok ${n} országból – és egyre több helyről.`, 'pt-BR':`Vozes de ${n} ${n==='1'?'país':'países'}, e contando.`, cs:`Hlasy z ${n} zemí — a přibývají další.`, ko:`${n}개국의 목소리, 그리고 계속 늘어납니다.`, uk:`Голоси з ${n} країн — і їх стає більше.`}[language]||value;
+ const n=m[1];return {'zh-CN':`来自${n}个国家的声音，还在不断增加。`,fa:`روایت‌هایی از ${n} کشور، و این شمار رو به افزایش است.`,'fa-AF':`صداهایی از ${n} کشور؛ و این شمار رو به افزایش است.`,ar:`أصوات من ${n==='1'?'دولة واحدة':n==='2'?'دولتين':n+' '+(Number(n)>=3&&Number(n)<=10?'دول':'دولة')}، والعدد في ازدياد.`,sr:`Гласови из ${n} земаља — и све их је више.`,bg:`Гласове от ${n} държави — и стават все повече.`,tr:`${n} ülkeden sesler, sayıları giderek artıyor.`,es:`Voces de ${n} ${n==='1'?'país':'países'}, y seguimos sumando.`,fr:`Des voix de ${n} pays, et ce n’est qu’un début.`,de:`Stimmen aus ${n} ${n==='1'?'Land':'Ländern'} – und es werden mehr.`,nl:`Stemmen uit ${n} ${n==='1'?'land':'landen'}, en er komen er meer bij.`,hu:`Hangok ${n} országból – és egyre több helyről.`, 'pt-BR':`Vozes de ${n} ${n==='1'?'país':'países'}, e contando.`, cs:`Hlasy z ${n} zemí — a přibývají další.`, ko:`${n}개국의 목소리, 그리고 계속 늘어납니다.`, uk:`Голоси з ${n} країн — і їх стає більше.`}[language]||value;
  }
  if((m=trimmed.match(/^(\d+) (?:story|stories|article|articles)$/))){
  const count=Number(m[1]),form=formatter('plural').select(count);
- const forms={sr:{one:'чланак',few:'чланка',other:'чланака'},cs:{one:'článek',few:'články',other:'článků'},uk:{one:'стаття',few:'статті',many:'статей',other:'статті'}};
+ const forms={ar:{zero:'مقالات',one:'مقال',two:'مقالان',few:'مقالات',many:'مقالًا',other:'مقال'},sr:{one:'чланак',few:'чланка',other:'чланака'},cs:{one:'článek',few:'články',other:'článků'},uk:{one:'стаття',few:'статті',many:'статей',other:'статті'}};
  return language==='ko'?`기사 ${count}편`:`${count} ${forms[language]?.[form]||(count===1?ui.article:ui.articles)}`;
  }
  if((m=trimmed.match(/^(\d+) stories? from (.+)$/)))return `${translate(m[1]+' stories')} · ${translate(m[2])}`;
@@ -185,13 +182,23 @@ let articleNotice;
 if(article){articleNotice=document.createElement('p');articleNotice.className='translation-availability';articleNotice.dataset.noTranslate='true';article.before(articleNotice);}
 let observer;const pendingRoots=new Set();let mutationFrame=null;
 const observe=()=>{if(observer&&document.body)observer.observe(document.body,{childList:true,subtree:true,characterData:true})};
+// Preserve map/grid coordinates while giving translated prose its own direction.
+const readingSelector='p,h1,h2,h3,h4,h5,h6,.dek,.article-dek,.footer-note,.edition-description,.kicker,.meta,.country-label,.region-label,.map-key-note,.map-tooltip,.country-stories-head,.form label,.form textarea,.form input[placeholder]:not([type="email"])';
+function setReadingDirection(root){
+ const element=root?.nodeType===Node.ELEMENT_NODE?root:root?.parentElement;if(!element)return;
+ const direction=['fa','fa-AF','ar'].includes(language)?'rtl':'ltr';
+ for(const el of [...(element.matches(readingSelector)?[element]:[]),...element.querySelectorAll(readingSelector)]){
+  if(el.closest('.article-sources-content,[translate="no"],[data-no-translate],.page-transition-layer,.edition-transition-layer'))continue;
+  el.dir=article?.contains(el)&&!articleTranslationAvailable(language)?'ltr':direction;
+ }
+}
 function translateRoot(root){
  if(!root?.isConnected)return;
  const element=root.nodeType===Node.ELEMENT_NODE?root:root.parentElement;
  if(element?.closest(excluded))return;
  // A missing article translation must remain wholly in English, including new media.
  const selected=language;if(article?.contains(root)&&!articleTranslationAvailable(selected))language='en';
- try{visit(root)}finally{language=selected}
+ try{visit(root);setReadingDirection(root)}finally{language=selected}
 }
 function flushTranslations(){
  mutationFrame=null;observer?.disconnect();
@@ -205,12 +212,13 @@ function apply(announce=false){
  if(articleNotice){articleNotice.hidden=articleTranslationAvailable(language);articleNotice.textContent=missingTranslation[language]||'';}
  visit(document.body);
  document.querySelectorAll('.article-sources-content').forEach(el=>{el.setAttribute('translate','no')});
+ setReadingDirection(document.body);
  const selectedName={en:'English',es:'Español',fr:'Français',de:'Deutsch',nl:'Nederlands',hu:'Magyar','pt-BR':'Português',cs:'Čeština',ko:'한국어',uk:'Українська',sr:'Српски',bg:'Български',tr:'Türkçe','zh-CN':'简体中文',fa:'فارسی','fa-AF':'دری',ar:'العربية'}[language];
  chooser.querySelector('.language-toggle-label').textContent=selectedName;
  trigger.setAttribute('aria-label',labels[language].Languages+': '+selectedName);
  chooser.querySelector('.language-panel-title').textContent=translate('Languages');
  chooser.querySelector('.language-panel-note').textContent=notices[language];
- chooser.querySelector('.english-origin').textContent=language==='nl'?'Origineel':'Original';
+ chooser.querySelector('.english-origin').textContent={en:'Original',es:'Original',fr:'Original',de:'Original',nl:'Origineel',hu:'Eredeti','pt-BR':'Original',cs:'Originál',ko:'원문',uk:'Оригінал',sr:'Оригинал',bg:'Оригинал',tr:'Orijinal','zh-CN':'原文',fa:'متن اصلی','fa-AF':'متن اصلی',ar:'الأصل'}[language];
  chooser.querySelector('.language-options').setAttribute('aria-label',labels[language].Languages);
  chooser.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===language)));
  if(announce)live.textContent=labels[language].Languages+': '+chooser.querySelector('[data-choice="'+language+'"] span').textContent;
@@ -223,10 +231,9 @@ trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault(
 chooser.addEventListener('keydown',e=>{if(e.key==='Escape'){close(true);e.preventDefault()}});
 document.addEventListener('click',e=>{if(!chooser.contains(e.target))close()});
 chooser.addEventListener('focusout',event=>{if(event.relatedTarget&&!chooser.contains(event.relatedTarget))close()});
-const loadingMessages={en:'Loading translation…',es:'Cargando traducción…',fr:'Chargement de la traduction…',de:'Übersetzung wird geladen…',nl:'Vertaling laden…',hu:'Fordítás betöltése…','pt-BR':'Carregando tradução…',cs:'Načítání překladu…',ko:'번역을 불러오는 중…',uk:'Завантаження перекладу…',sr:'Учитавање превода…',bg:'Зареждане на превода…',tr:'Çeviri yükleniyor…'};
-const failureMessages={en:'The translation could not load. Please try again.',es:'No se pudo cargar la traducción. Inténtalo de nuevo.',fr:'La traduction n’a pas pu être chargée. Réessayez.',de:'Die Übersetzung konnte nicht geladen werden. Bitte erneut versuchen.',nl:'De vertaling kon niet worden geladen. Probeer het opnieuw.',hu:'A fordítást nem sikerült betölteni. Próbálja újra.','pt-BR':'Não foi possível carregar a tradução. Tente novamente.',cs:'Překlad se nepodařilo načíst. Zkuste to znovu.',ko:'번역을 불러오지 못했습니다. 다시 시도해 주세요.',uk:'Не вдалося завантажити переклад. Спробуйте ще раз.',sr:'Превод није могао да се учита. Покушајте поново.',bg:'Преводът не можа да се зареди. Опитайте отново.',tr:'Çeviri yüklenemedi. Lütfen tekrar deneyin.'};
-const reloadMessages={en:'This article was updated. Reload the page to translate the latest version.',es:'Este artículo se ha actualizado. Recarga la página para traducir la última versión.',fr:'Cet article a été mis à jour. Rechargez la page pour traduire la dernière version.',de:'Dieser Artikel wurde aktualisiert. Laden Sie die Seite neu, um die aktuelle Fassung zu übersetzen.',nl:'Dit artikel is bijgewerkt. Herlaad de pagina om de nieuwste versie te vertalen.',hu:'Ez a cikk frissült. A legújabb változat fordításához töltse újra az oldalt.','pt-BR':'Este artigo foi atualizado. Recarregue a página para traduzir a versão mais recente.',cs:'Tento článek byl aktualizován. Pro překlad nejnovější verze znovu načtěte stránku.',ko:'이 기사가 업데이트되었습니다. 최신 버전을 번역하려면 페이지를 새로고침해 주세요.',uk:'Цю статтю оновлено. Перезавантажте сторінку, щоб перекласти останню версію.',sr:'Овај чланак је ажуриран. Поново учитајте страницу да бисте превели најновију верзију.',bg:'Тази статия е обновена. Презаредете страницата, за да преведете последната версия.',tr:'Bu makale güncellendi. Son sürümü çevirmek için sayfayı yeniden yükleyin.'};
-chooser.querySelectorAll('[data-choice]').forEach(button=>{if(articleOnlyLanguages.includes(button.dataset.choice))button.hidden=!(resources?.coverage||[]).includes(button.dataset.choice)});
+const loadingMessages={'zh-CN':'正在加载译文…',fa:'در حال بارگذاری ترجمه…','fa-AF':'ترجمه در حال بارگذاری است…',ar:'جارٍ تحميل الترجمة…',en:'Loading translation…',es:'Cargando traducción…',fr:'Chargement de la traduction…',de:'Übersetzung wird geladen…',nl:'Vertaling laden…',hu:'Fordítás betöltése…','pt-BR':'Carregando tradução…',cs:'Načítání překladu…',ko:'번역을 불러오는 중…',uk:'Завантаження перекладу…',sr:'Учитавање превода…',bg:'Зареждане на превода…',tr:'Çeviri yükleniyor…'};
+const failureMessages={'zh-CN':'无法加载译文，请重试。',fa:'ترجمه بارگذاری نشد. لطفاً دوباره تلاش کنید.','fa-AF':'ترجمه بارگذاری نشد. لطفاً دوباره کوشش کنید.',ar:'تعذّر تحميل الترجمة. يُرجى المحاولة مجددًا.',en:'The translation could not load. Please try again.',es:'No se pudo cargar la traducción. Inténtalo de nuevo.',fr:'La traduction n’a pas pu être chargée. Réessayez.',de:'Die Übersetzung konnte nicht geladen werden. Bitte erneut versuchen.',nl:'De vertaling kon niet worden geladen. Probeer het opnieuw.',hu:'A fordítást nem sikerült betölteni. Próbálja újra.','pt-BR':'Não foi possível carregar a tradução. Tente novamente.',cs:'Překlad se nepodařilo načíst. Zkuste to znovu.',ko:'번역을 불러오지 못했습니다. 다시 시도해 주세요.',uk:'Не вдалося завантажити переклад. Спробуйте ще раз.',sr:'Превод није могао да се учита. Покушајте поново.',bg:'Преводът не можа да се зареди. Опитайте отново.',tr:'Çeviri yüklenemedi. Lütfen tekrar deneyin.'};
+const reloadMessages={'zh-CN':'本文已更新。请刷新页面以翻译最新版本。',fa:'این مقاله به‌روزرسانی شده است. برای ترجمه نسخه جدید، صفحه را دوباره بارگذاری کنید.','fa-AF':'این مقاله به‌روز شده است. برای ترجمه نسخه تازه، صفحه را دوباره بارگذاری کنید.',ar:'تم تحديث هذا المقال. أعد تحميل الصفحة لترجمة النسخة الأحدث.',en:'This article was updated. Reload the page to translate the latest version.',es:'Este artículo se ha actualizado. Recarga la página para traducir la última versión.',fr:'Cet article a été mis à jour. Rechargez la page pour traduire la dernière version.',de:'Dieser Artikel wurde aktualisiert. Laden Sie die Seite neu, um die aktuelle Fassung zu übersetzen.',nl:'Dit artikel is bijgewerkt. Herlaad de pagina om de nieuwste versie te vertalen.',hu:'Ez a cikk frissült. A legújabb változat fordításához töltse újra az oldalt.','pt-BR':'Este artigo foi atualizado. Recarregue a página para traduzir a versão mais recente.',cs:'Tento článek byl aktualizován. Pro překlad nejnovější verze znovu načtěte stránku.',ko:'이 기사가 업데이트되었습니다. 최신 버전을 번역하려면 페이지를 새로고침해 주세요.',uk:'Цю статтю оновлено. Перезавантажте сторінку, щоб перекласти останню версію.',sr:'Овај чланак је ажуриран. Поново учитајте страницу да бисте превели најновију верзију.',bg:'Тази статия е обновена. Презаредете страницата, за да преведете последната версия.',tr:'Bu makale güncellendi. Son sürümü çevirmek için sayfayı yeniden yükleyin.'};
 const loadingStatus=chooser.querySelector('.language-panel-status');let selectionRequest=0;
 async function selectLanguage(next,{announce=true,persist=true}={}){
  if(!availableLanguages.includes(next))return false;
@@ -242,7 +249,7 @@ async function selectLanguage(next,{announce=true,persist=true}={}){
  if(request!==selectionRequest)return false;
  chooser.querySelectorAll('[data-choice]').forEach(button=>button.removeAttribute('data-loading'));
  loadingStatus.hidden=true;language=next;
- if(persist&&!articleOnlyLanguages.includes(language))try{localStorage.setItem(key,language)}catch{}
+ if(persist)try{localStorage.setItem(key,language)}catch{}
  apply(announce);sortCountries();if(announce)close(true);
  window.dispatchEvent(new CustomEvent('journal:languagechange',{detail:{language}}));
  return true;

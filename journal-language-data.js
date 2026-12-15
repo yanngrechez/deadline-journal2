@@ -12,7 +12,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Психологія",
     "Психологија",
     "Психология",
-    "Psikoloji"
+    "Psikoloji",
+    "心理学",
+    "روان‌شناسی",
+    "روان‌شناسی",
+    "علم النفس"
   ],
   [
     "Worth reading",
@@ -27,7 +31,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Варто прочитати",
     "Вреди прочитати",
     "Заслужава си да прочетете",
-    "Okumaya değer"
+    "Okumaya değer",
+    "值得一读",
+    "خواندنی‌ها",
+    "خواندنی‌ها",
+    "جدير بالقراءة"
   ],
   [
     "Continue reading",
@@ -42,7 +50,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Читайте далі",
     "Наставите са читањем",
     "Продължете да четете",
-    "Okumaya devam edin"
+    "Okumaya devam edin",
+    "继续阅读",
+    "به خواندن ادامه دهید",
+    "به خواندن ادامه دهید",
+    "واصل القراءة"
   ],
   [
     "From other editions",
@@ -57,7 +69,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "З інших випусків",
     "Из других издања",
     "От други броеве",
-    "Diğer sayılardan"
+    "Diğer sayılardan",
+    "往期文章",
+    "از شماره‌های دیگر",
+    "از شماره‌های دیگر",
+    "من أعداد أخرى"
   ],
   [
     "No articles found. Try another search.",
@@ -72,7 +88,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Статей не знайдено. Спробуйте інший пошук.",
     "Ниједан чланак није пронађен. Покушајте другу претрагу.",
     "Няма намерени статии. Опитайте друго търсене.",
-    "Makale bulunamadı. Başka bir arama deneyin."
+    "Makale bulunamadı. Başka bir arama deneyin.",
+    "未找到文章，请尝试其他关键词。",
+    "مقاله‌ای یافت نشد. دوباره جستجو کنید.",
+    "مقاله‌ای یافت نشد. دوباره جستجو کنید.",
+    "لم يتم العثور على مقالات. جرّب بحثًا آخر."
   ],
   [
     "Languages",
@@ -87,7 +107,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Мови",
     "Језици",
     "Езици",
-    "Diller"
+    "Diller",
+    "语言",
+    "زبان‌ها",
+    "زبان‌ها",
+    "اللغات"
   ],
   [
     "About",
@@ -102,7 +126,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Про нас",
     "О нама",
     "За нас",
-    "Hakkımızda"
+    "Hakkımızda",
+    "关于我们",
+    "درباره ما",
+    "درباره ما",
+    "من نحن"
   ],
   [
     "Write for Us",
@@ -117,7 +145,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Пишіть для нас",
     "Пишите за нас",
     "Пишете за нас",
-    "Bizim için yazın"
+    "Bizim için yazın",
+    "为我们撰稿",
+    "برای ما بنویسید",
+    "برای ما بنویسید",
+    "اكتب لنا"
   ],
   [
     "Search",
@@ -132,7 +164,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Пошук",
     "Претрага",
     "Търсене",
-    "Ara"
+    "Ara",
+    "搜索",
+    "جستجو",
+    "جستجو",
+    "بحث"
   ],
   [
     "Latest",
@@ -147,7 +183,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Останні новини",
     "Најновије",
     "Най-новото",
-    "En yeni"
+    "En yeni",
+    "最新文章",
+    "تازه‌ترین‌ها",
+    "تازه‌ترین‌ها",
+    "أحدث المقالات"
   ],
   [
     "Europe",
@@ -162,7 +202,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Європа",
     "Европа",
     "Европа",
-    "Avrupa"
+    "Avrupa",
+    "欧洲",
+    "اروپا",
+    "اروپا",
+    "أوروبا"
   ],
   [
     "Americas",
@@ -177,7 +221,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Америка",
     "Северна и Јужна Америка",
     "Северна и Южна Америка",
-    "Amerika kıtaları"
+    "Amerika kıtaları",
+    "美洲",
+    "قاره آمریکا",
+    "قاره امریکا",
+    "الأمريكتان"
   ],
   [
     "Middle East & North Africa",
@@ -192,7 +240,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Близький Схід та Північна Африка",
     "Блиски исток и Северна Африка",
     "Близък изток и Северна Африка",
-    "Orta Doğu ve Kuzey Afrika"
+    "Orta Doğu ve Kuzey Afrika",
+    "中东与北非",
+    "خاورمیانه و شمال آفریقا",
+    "خاورمیانه و شمال افریقا",
+    "الشرق الأوسط وشمال أفريقيا"
   ],
   [
     "MENA",
@@ -207,7 +259,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Близький Схід та Північна Африка",
     "Блиски исток и Северна Африка",
     "Близък изток и Северна Африка",
-    "Orta Doğu ve Kuzey Afrika"
+    "Orta Doğu ve Kuzey Afrika",
+    "中东与北非",
+    "خاورمیانه و شمال آفریقا",
+    "خاورمیانه و شمال افریقا",
+    "الشرق الأوسط وشمال أفريقيا"
   ],
   [
     "Sub-Saharan Africa",
@@ -222,7 +278,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Африка на південь від Сахари",
     "Подсахарска Африка",
     "Субсахарска Африка",
-    "Sahra Altı Afrika"
+    "Sahra Altı Afrika",
+    "撒哈拉以南非洲",
+    "آفریقای جنوب صحرا",
+    "افریقای جنوب صحرا",
+    "أفريقيا جنوب الصحراء"
   ],
   [
     "Asia-Pacific",
@@ -237,7 +297,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Азіатсько-Тихоокеанський регіон",
     "Азија и Пацифик",
     "Азия и Тихоокеанският регион",
-    "Asya-Pasifik"
+    "Asya-Pasifik",
+    "亚太地区",
+    "آسیا و اقیانوسیه",
+    "آسیا و اقیانوسیه",
+    "آسيا والمحيط الهادئ"
   ],
   [
     "Beyond Borders",
@@ -252,7 +316,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Поза кордонами",
     "Изван граница",
     "Отвъд границите",
-    "Sınırların Ötesinde"
+    "Sınırların Ötesinde",
+    "跨越国界",
+    "فراتر از مرزها",
+    "فراتر از مرزها",
+    "ما وراء الحدود"
   ],
   [
     "Student-led international affairs journal",
@@ -260,14 +328,18 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Revue d’affaires internationales dirigée par des étudiants",
     "Eine von Studierenden geführte Zeitschrift für internationale Politik",
     "Een door studenten geleid tijdschrift over internationale politiek",
-    "Diákok által szerkesztett nemzetközi politikai folyóirat",
-    "Revista sobre assuntos internacionais dirigida por estudantes",
-    "Studentský časopis o mezinárodních vztazích",
+    "DIÁKOK ÁLTAL SZERKESZTETT NEMZETKÖZI KÖZÜGYI FOLYÓIRAT",
+    "REVISTA DE ASSUNTOS INTERNACIONAIS PRODUZIDA POR ESTUDANTES",
+    "STUDENTSKÝ ČASOPIS O MEZINÁRODNÍM DĚNÍ",
     "학생 주도의 국제 문제 전문 저널",
     "Студентський журнал з питань міжнародних відносин",
     "Студентски часопис о међународним питањима",
     "Студентско списание за международни въпроси",
-    "Öğrencilerin hazırladığı uluslararası ilişkiler dergisi"
+    "Öğrencilerin hazırladığı uluslararası ilişkiler dergisi",
+    "由学生主办的国际事务刊物",
+    "نشریهٔ امور بین‌الملل به مدیریت دانشجویان",
+    "نشریهٔ امور بین‌الملل به مدیریت محصلان",
+    "مجلة للشؤون الدولية يديرها طلاب"
   ],
   [
     "POLITICS FROM THE PEOPLE CLOSEST TO IT",
@@ -282,7 +354,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "ПОЛІТИКА ОЧИМА ТИХ, ХТО НАЙБЛИЖЧЕ ДО НЕЇ",
     "ПОЛИТИКА ИЗ ПЕРА ОНИХ КОЈИ СУ ЈОЈ НАЈБЛИЖИ",
     "ПОЛИТИКАТА ПРЕЗ ПОГЛЕДА НА ХОРАТА НАЙ-БЛИЗО ДО НЕЯ",
-    "SİYASETİ EN YAKININDAKİ İNSANLARDAN OKUYUN"
+    "SİYASETİ EN YAKININDAKİ İNSANLARDAN OKUYUN",
+    "由身处其中的人讲述政治",
+    "سیاست از نگاه نزدیک‌ترین افراد به آن",
+    "سیاست از دید نزدیک‌ترین افراد به آن",
+    "السياسة بأقلام الأقرب إليها"
   ],
   [
     "Politics from the people closest to it.",
@@ -297,7 +373,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Політика очима тих, хто найближче до неї.",
     "Политика из пера оних који су јој најближи.",
     "Политиката през погледа на хората най-близо до нея.",
-    "Siyaseti en yakınındaki insanlardan okuyun."
+    "Siyaseti en yakınındaki insanlardan okuyun.",
+    "由身处其中的人讲述政治。",
+    "سیاست از نگاه نزدیک‌ترین افراد به آن.",
+    "سیاست از نگاه نزدیک‌ترین افراد به آن.",
+    "السياسة بأقلام الأقرب إليها."
   ],
   [
     "Politics",
@@ -312,7 +392,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Політика",
     "Политика",
     "Политика",
-    "Siyaset"
+    "Siyaset",
+    "政治",
+    "سیاست",
+    "سیاست",
+    "السياسة"
   ],
   [
     "Economics",
@@ -327,7 +411,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Економіка",
     "Економија",
     "Икономика",
-    "Ekonomi"
+    "Ekonomi",
+    "经济",
+    "اقتصاد",
+    "اقتصاد",
+    "الاقتصاد"
   ],
   [
     "History",
@@ -342,7 +430,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Історія",
     "Историја",
     "История",
-    "Tarih"
+    "Tarih",
+    "历史",
+    "تاریخ",
+    "تاریخ",
+    "التاريخ"
   ],
   [
     "Philosophy",
@@ -357,7 +449,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Філософія",
     "Филозофија",
     "Философия",
-    "Felsefe"
+    "Felsefe",
+    "哲学",
+    "فلسفه",
+    "فلسفه",
+    "الفلسفة"
   ],
   [
     "DEADLINE JOURNAL AROUND THE WORLD",
@@ -372,7 +468,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "«DEADLINE JOURNAL» У СВІТІ",
     "DEADLINE JOURNAL ШИРОМ СВЕТА",
     "DEADLINE JOURNAL ПО СВЕТА",
-    "DÜNYANIN DÖRT BİR YANINDA DEADLINE JOURNAL"
+    "DÜNYANIN DÖRT BİR YANINDA DEADLINE JOURNAL",
+    "DEADLINE JOURNAL 放眼世界",
+    "ددلاین ژورنال در سراسر جهان",
+    "ددلاین ژورنال در سراسر جهان",
+    "ديدلاين جورنال حول العالم"
   ],
   [
     "Around the World",
@@ -387,7 +487,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "По всьому світу",
     "Широм света",
     "По света",
-    "Dünyanın dört bir yanında"
+    "Dünyanın dört bir yanında",
+    "放眼世界",
+    "در سراسر جهان",
+    "در سراسر جهان",
+    "حول العالم"
   ],
   [
     "Browse by region",
@@ -402,7 +506,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Перегляд за регіонами",
     "Прегледајте по регионима",
     "Разгледайте по региони",
-    "Bölgelere göre göz atın"
+    "Bölgelere göre göz atın",
+    "按地区浏览",
+    "مرور بر اساس منطقه",
+    "مرور بر اساس منطقه",
+    "تصفّح حسب المنطقة"
   ],
   [
     "Published coverage",
@@ -417,7 +525,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Опубліковані матеріали",
     "Објављени текстови",
     "Публикувани материали",
-    "Yayımlanan haberler"
+    "Yayımlanan haberler",
+    "已有报道",
+    "مناطق دارای گزارش منتشرشده",
+    "مناطق دارای گزارش منتشرشده",
+    "مناطق نُشرت عنها مقالات"
   ],
   [
     "No stories yet",
@@ -432,7 +544,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Поки що немає матеріалів",
     "Још нема текстова",
     "Все още няма материали",
-    "Henüz yazı yok"
+    "Henüz yazı yok",
+    "暂无报道",
+    "هنوز گزارشی نداریم",
+    "هنوز گزارشی نداریم",
+    "لا مقالات بعد"
   ],
   [
     "No stories yet.",
@@ -447,7 +563,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Поки що немає матеріалів.",
     "Још нема текстова.",
     "Все още няма материали.",
-    "Henüz yazı yok."
+    "Henüz yazı yok.",
+    "暂无报道。",
+    "هنوز گزارشی نداریم.",
+    "هنوز گزارشی نداریم.",
+    "لا مقالات بعد."
   ],
   [
     "No published stories yet.",
@@ -462,7 +582,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Поки що немає опублікованих матеріалів.",
     "Још нема објављених текстова.",
     "Все още няма публикувани материали.",
-    "Henüz yayımlanmış yazı yok."
+    "Henüz yayımlanmış yazı yok.",
+    "暂无已发表报道。",
+    "هنوز گزارشی منتشر نشده است.",
+    "هنوز گزارشی منتشر نشده است.",
+    "لم تُنشر مقالات بعد."
   ],
   [
     "Select any country to visit its page.",
@@ -477,7 +601,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Виберіть будь-яку країну, щоб перейти на її сторінку.",
     "Изаберите земљу да посетите њену страницу.",
     "Изберете държава, за да посетите страницата ѝ.",
-    "Sayfasını ziyaret etmek için bir ülke seçin."
+    "Sayfasını ziyaret etmek için bir ülke seçin.",
+    "选择任意国家，访问其专页。",
+    "هر کشوری را انتخاب کنید تا به صفحهٔ آن بروید.",
+    "هر کشوری را انتخاب کنید تا به صفحهٔ آن بروید.",
+    "اختر أي بلد لزيارة صفحته."
   ],
   [
     "An interactive world map. Select a country to see its Deadline Journal stories.",
@@ -492,7 +620,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Інтерактивна карта світу. Виберіть країну, щоб переглянути статті «Deadline Journal» про неї.",
     "Интерактивна мапа света. Изаберите земљу да видите текстове о њој у Deadline Journal-у.",
     "Интерактивна карта на света. Изберете държава, за да видите материалите за нея в Deadline Journal.",
-    "Etkileşimli dünya haritası. Deadline Journal'da bir ülkeyle ilgili yazıları görmek için o ülkeyi seçin."
+    "Etkileşimli dünya haritası. Deadline Journal'da bir ülkeyle ilgili yazıları görmek için o ülkeyi seçin.",
+    "互动世界地图。选择一个国家，阅读 Deadline Journal 关于该国的报道。",
+    "نقشهٔ تعاملی جهان. کشوری را انتخاب کنید تا گزارش‌های ددلاین ژورنال دربارهٔ آن را بخوانید.",
+    "نقشهٔ تعاملی جهان. کشوری را انتخاب کنید تا گزارش‌های ددلاین ژورنال دربارهٔ آن را بخوانید.",
+    "خريطة تفاعلية للعالم. اختر بلدًا للاطلاع على مقالات ديدلاين جورنال عنه."
   ],
   [
     "Deadline Journal is a student-led publication that gives young writers a platform to highlight political developments in their own communities that they believe deserve greater, or different, attention.",
@@ -507,7 +639,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "«Deadline Journal» — це студентське видання, яке надає молодим авторам платформу для висвітлення політичних подій у їхніх власних громадах, які, на їхню думку, заслуговують на більшу або іншу увагу.",
     "Deadline Journal је студентска публикација која младим ауторима пружа простор да истакну политичка дешавања у својим заједницама за која сматрају да заслужују већу или другачију пажњу.",
     "Deadline Journal е студентско издание, което предоставя на младите автори платформа да открояват политически събития в своите общности, които според тях заслужават повече или по-различно внимание.",
-    "Deadline Journal, genç yazarlara kendi toplumlarında daha fazla ya da farklı bir ilgiyi hak ettiğine inandıkları siyasi gelişmeleri öne çıkarabilecekleri bir platform sunan, öğrenciler tarafından yürütülen bir yayındır."
+    "Deadline Journal, genç yazarlara kendi toplumlarında daha fazla ya da farklı bir ilgiyi hak ettiğine inandıkları siyasi gelişmeleri öne çıkarabilecekleri bir platform sunan, öğrenciler tarafından yürütülen bir yayındır.",
+    "Deadline Journal 是一份由学生主办的刊物，为年轻作者提供平台，让他们关注本地社群中值得获得更多关注或不同解读的政治发展。",
+    "ددلاین ژورنال نشریه‌ای به مدیریت دانشجویان است که به نویسندگان جوان امکان می‌دهد تحولات سیاسی جامعهٔ خود را که به باورشان شایستهٔ توجه بیشتر یا نگاهی متفاوت است، برجسته کنند.",
+    "ددلاین ژورنال نشریه‌ای به مدیریت محصلان است که به نویسندگان جوان امکان می‌دهد تحولات سیاسی جامعهٔ خود را که به باورشان شایستهٔ توجه بیشتر یا نگاهی متفاوت است، برجسته کنند.",
+    "ديدلاين جورنال مطبوعة يديرها طلاب، وتتيح للكتّاب الشباب تسليط الضوء على تطورات سياسية في مجتمعاتهم يرون أنها تستحق اهتمامًا أكبر أو معالجة مختلفة."
   ],
   [
     "We prioritize proximity. Political issues are best understood through local context, lived knowledge, and personal stories.",
@@ -522,7 +658,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ми надаємо пріоритет близькості до подій. Політичні питання найкраще розуміти через місцевий контекст, практичний досвід та особисті історії.",
     "Дајемо предност непосредном искуству. Политичка питања најбоље се разумеју кроз локални контекст, искуствено знање и личне приче.",
     "Даваме предимство на близостта. Политическите въпроси се разбират най-добре чрез местния контекст, натрупания опит и личните истории.",
-    "Yakınlığa öncelik veriyoruz. Siyasi meseleler en iyi yerel bağlam, yaşanmış deneyim ve kişisel hikâyeler aracılığıyla anlaşılır."
+    "Yakınlığa öncelik veriyoruz. Siyasi meseleler en iyi yerel bağlam, yaşanmış deneyim ve kişisel hikâyeler aracılığıyla anlaşılır.",
+    "我们重视与议题的切身联系。理解政治问题，离不开当地背景、亲身经验和个人故事。",
+    "ما نزدیکی به موضوع را در اولویت می‌گذاریم. مسائل سیاسی را با شناخت زمینهٔ محلی، تجربهٔ زیسته و روایت‌های شخصی بهتر می‌توان فهمید.",
+    "ما نزدیکی به موضوع را در اولویت می‌گذاریم. مسائل سیاسی را با شناخت زمینهٔ محلی، تجربهٔ زیسته و روایت‌های شخصی بهتر می‌توان فهمید.",
+    "نعطي الأولوية للقرب من الموضوع. ففهم القضايا السياسية يكون أعمق عبر السياق المحلي والمعرفة المستمدة من التجربة والقصص الشخصية."
   ],
   [
     "Write for Deadline Journal",
@@ -537,7 +677,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Пишіть для «Deadline Journal»",
     "Пишите за Deadline Journal",
     "Пишете за Deadline Journal",
-    "Deadline Journal için yazın"
+    "Deadline Journal için yazın",
+    "为 Deadline Journal 撰稿",
+    "برای ددلاین ژورنال بنویسید",
+    "برای ددلاین ژورنال بنویسید",
+    "اكتب لديدلاين جورنال"
   ],
   [
     "A student-led international journal told by people with a direct connection to the topics they cover.",
@@ -552,7 +696,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Студентський журнал з питань міжнародних відносин, у якому публікуються матеріали від людей, безпосередньо пов’язаних із темами, що висвітлюються.",
     "Међународни студентски часопис у којем пишу људи непосредно повезани с темама које обрађују.",
     "Международно студентско списание, в което пишат хора с пряка връзка с темите, които отразяват.",
-    "Ele aldıkları konularla doğrudan bağı olan insanların kaleminden çıkan uluslararası bir öğrenci dergisi."
+    "Ele aldıkları konularla doğrudan bağı olan insanların kaleminden çıkan uluslararası bir öğrenci dergisi.",
+    "一份由学生主办的国际刊物，由与所述议题有直接联系的人讲述。",
+    "نشریه‌ای بین‌المللی به مدیریت دانشجویان، با روایت کسانی که با موضوعات مورد بحثشان پیوند مستقیم دارند.",
+    "نشریه‌ای بین‌المللی به مدیریت محصلان، با روایت کسانی که با موضوعات مورد بحثشان پیوند مستقیم دارند.",
+    "مجلة دولية يديرها طلاب، يكتب فيها أشخاص على صلة مباشرة بالقضايا التي يتناولونها."
   ],
   [
     "Giving our contributors an opportunity to present a unique, first-hand angle into their own political contexts allows readers to learn about international politics from the people closest to it.",
@@ -567,7 +715,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Надаючи нашим авторам можливість представити унікальний погляд з перших рук на власні політичні реалії, ми даємо читачам змогу дізнаватися про міжнародну політику від людей, які знаходяться найближче до неї.",
     "Пружајући нашим сарадницима прилику да понуде јединствен поглед из прве руке на сопствени политички контекст, омогућавамо читаоцима да о међународној политици уче од људи који су јој најближи.",
     "Като даваме на нашите сътрудници възможност да представят уникален поглед от първо лице към собствения си политически контекст, позволяваме на читателите да научат за международната политика от хората най-близо до нея.",
-    "Yazarlarımıza kendi siyasi bağlamlarına ilişkin özgün ve birinci elden bir bakış sunma fırsatı vermek, okuyucuların uluslararası siyaseti ona en yakın insanlardan öğrenmesini sağlar."
+    "Yazarlarımıza kendi siyasi bağlamlarına ilişkin özgün ve birinci elden bir bakış sunma fırsatı vermek, okuyucuların uluslararası siyaseti ona en yakın insanlardan öğrenmesini sağlar.",
+    "我们让撰稿人有机会从独特的亲历视角呈现各自的政治环境，使读者能够通过与这些议题最贴近的人了解国际政治。",
+    "با فراهم کردن فرصتی برای نویسندگانمان تا از زاویه‌ای منحصربه‌فرد و دست‌اول به فضای سیاسی خود بپردازند، خوانندگان می‌توانند سیاست بین‌الملل را از نگاه نزدیک‌ترین افراد به آن بشناسند.",
+    "با فراهم کردن فرصتی برای نویسندگانمان تا از زاویه‌ای منحصربه‌فرد و دست‌اول به فضای سیاسی خود بپردازند، خوانندگان می‌توانند سیاست بین‌الملل را از نگاه نزدیک‌ترین افراد به آن بشناسند.",
+    "نمنح مساهمينا فرصة تقديم زاوية فريدة ومباشرة عن سياقاتهم السياسية، مما يتيح للقراء فهم السياسة الدولية من خلال الأقرب إليها."
   ],
   [
     "Deadline Journal is built around the core belief that relativity, curiosity, and tolerance are the foundational values of politics. To understand a political issue in full, one must listen to those that deal with it directly.",
@@ -582,7 +734,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "«Deadline Journal» ґрунтується на переконанні, що відносність, допитливість і толерантність є основоположними цінностями політики. Щоб повністю зрозуміти політичне питання, потрібно прислухатися до тих, хто безпосередньо має з ним справу.",
     "Deadline Journal почива на уверењу да су релативност, радозналост и толеранција темељне вредности политике. Да бисмо политичко питање разумели у целини, морамо слушати оне који се с њим непосредно суочавају.",
     "Deadline Journal се основава на убеждението, че относителността, любознателността и толерантността са основополагащи ценности на политиката. За да разберем напълно един политически въпрос, трябва да изслушаме хората, които се сблъскват пряко с него.",
-    "Deadline Journal, göreceliliğin, merakın ve hoşgörünün siyasetin temel değerleri olduğu inancıyla kurulmuştur. Bir siyasi meseleyi bütünüyle anlamak için onu doğrudan yaşayanları dinlemek gerekir."
+    "Deadline Journal, göreceliliğin, merakın ve hoşgörünün siyasetin temel değerleri olduğu inancıyla kurulmuştur. Bir siyasi meseleyi bütünüyle anlamak için onu doğrudan yaşayanları dinlemek gerekir.",
+    "Deadline Journal 坚信，看待问题的相对视角、好奇心和宽容是政治的基本价值。要全面理解一项政治议题，必须倾听直接面对它的人。",
+    "ددلاین ژورنال بر این باور بنیادی بنا شده که نسبی‌نگری، کنجکاوی و مدارا ارزش‌های پایه‌ای سیاست‌اند. برای درک کامل یک مسئلهٔ سیاسی، باید به کسانی گوش داد که مستقیماً با آن سروکار دارند.",
+    "ددلاین ژورنال بر این باور بنیادی بنا شده که نسبی‌نگری، کنجکاوی و مدارا ارزش‌های پایه‌ای سیاست‌اند. برای درک کامل یک مسئلهٔ سیاسی، باید به کسانی گوش داد که مستقیماً با آن سروکار دارند.",
+    "تقوم ديدلاين جورنال على قناعة أساسية بأن إدراك نسبية المنظورات والفضول والتسامح من القيم المؤسسة للسياسة. ولفهم قضية سياسية فهمًا كاملًا، ينبغي الاستماع إلى من يتعاملون معها مباشرة."
   ],
   [
     "Anyone is welcome to submit their proposal in the",
@@ -597,7 +753,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Будь-хто може подати свою пропозицію в",
     "Свако може да пошаље свој предлог у одељку",
     "Всеки е добре дошъл да изпрати предложение в раздела",
-    "Herkes önerisini şu bölümden gönderebilir:"
+    "Herkes önerisini şu bölümden gönderebilir:",
+    "欢迎任何人通过",
+    "همه می‌توانند پیشنهاد خود را در بخش",
+    "همه می‌توانند پیشنهاد خود را در بخش",
+    "نرحّب بالجميع لتقديم مقترحاتهم عبر قسم"
   ],
   [
     "“Write For Us”",
@@ -612,7 +772,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "«Пишіть для нас»",
     "„Пишите за нас“",
     "„Пишете за нас“",
-    "“Bizim için yazın”"
+    "“Bizim için yazın”",
+    "“为我们撰稿”",
+    "«برای ما بنویسید»",
+    "«برای ما بنویسید»",
+    "«اكتب لنا»"
   ],
   [
     "section. To keep up with our new publications, follow us on",
@@ -627,7 +791,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "розділ. Щоб бути в курсі наших нових публікацій, підпишіться на нас у",
     ". Да бисте пратили наше нове текстове, пратите нас на",
     ". За да следите новите ни публикации, последвайте ни в",
-    ". Yeni yayınlarımızı takip etmek için bizi şu platformlarda izleyin:"
+    ". Yeni yayınlarımızı takip etmek için bizi şu platformlarda izleyin:",
+    "栏目提交选题。想了解我们最新发表的内容，请关注我们的",
+    "ارسال کنند. برای باخبر شدن از مطالب تازه، ما را دنبال کنید در",
+    "ارسال کنند. برای باخبر شدن از مطالب تازه، ما را دنبال کنید در",
+    "ولمتابعة منشوراتنا الجديدة، تابعونا على"
   ],
   [
     "or",
@@ -642,7 +810,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "або",
     "или",
     "или",
-    "veya"
+    "veya",
+    "或",
+    "یا",
+    "یا",
+    "أو"
   ],
   [
     "Your local perspective deserves a global audience.",
@@ -657,7 +829,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ваш місцевий погляд заслуговує на світову аудиторію.",
     "Ваша локална перспектива заслужује светску публику.",
     "Вашата местна гледна точка заслужава световна аудитория.",
-    "Yerel bakış açınız küresel bir kitleyi hak ediyor."
+    "Yerel bakış açınız küresel bir kitleyi hak ediyor.",
+    "你的本地视角，值得被世界看见。",
+    "دیدگاه محلی شما شایستهٔ مخاطبی جهانی است.",
+    "دیدگاه محلی شما شایستهٔ مخاطبی جهانی است.",
+    "منظورك المحلي يستحق جمهورًا عالميًا."
   ],
   [
     "Something happening in your community that the world should know about? Bring it into the spotlight.",
@@ -672,7 +848,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "У вашій громаді відбувається щось, про що має знати світ? Приверніть до цього увагу.",
     "Дешава ли се у вашој заједници нешто за шта би свет требало да зна? Ставите то у средиште пажње.",
     "Случва ли се нещо във вашата общност, за което светът трябва да знае? Поставете го в светлината на прожекторите.",
-    "Topluluğunuzda dünyanın bilmesi gereken bir şeyler mi oluyor? Onu gündeme taşıyın."
+    "Topluluğunuzda dünyanın bilmesi gereken bir şeyler mi oluyor? Onu gündeme taşıyın.",
+    "你的社区里，有什么事值得让世界知道？让它获得应有的关注。",
+    "آیا در جامعهٔ شما اتفاقی می‌افتد که جهان باید از آن بداند؟ آن را به کانون توجه بیاورید.",
+    "آیا در جامعهٔ شما اتفاقی می‌افتد که جهان باید از آن بداند؟ آن را به کانون توجه بیاورید.",
+    "هل يحدث في مجتمعك ما ينبغي أن يعرفه العالم؟ سلّط الضوء عليه."
   ],
   [
     "Name",
@@ -687,7 +867,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ім’я",
     "Име",
     "Име",
-    "Ad"
+    "Ad",
+    "姓名",
+    "نام",
+    "نام",
+    "الاسم"
   ],
   [
     "Your name",
@@ -702,7 +886,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ваше ім’я",
     "Ваше име",
     "Вашето име",
-    "Adınız"
+    "Adınız",
+    "你的姓名",
+    "نام شما",
+    "نام شما",
+    "اسمك"
   ],
   [
     "Home country / region",
@@ -717,7 +905,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Країна/регіон походження",
     "Земља / регион порекла",
     "Родна държава / регион",
-    "Ülkeniz / bölgeniz"
+    "Ülkeniz / bölgeniz",
+    "所在国家／地区",
+    "کشور یا منطقهٔ محل زندگی",
+    "کشور یا منطقهٔ محل زندگی",
+    "بلدك أو منطقتك"
   ],
   [
     "Country or region",
@@ -732,12 +924,16 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Країна або регіон",
     "Земља или регион",
     "Държава или регион",
-    "Ülke veya bölge"
+    "Ülke veya bölge",
+    "国家或地区",
+    "کشور یا منطقه",
+    "کشور یا منطقه",
+    "البلد أو المنطقة"
   ],
   [
     "Email",
     "Correo electrónico",
-    "Adresse e-mail",
+    "E-mail",
     "E-Mail",
     "E-mail",
     "E-mail",
@@ -747,7 +943,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Електронна пошта",
     "Имејл",
     "Имейл",
-    "E-posta"
+    "E-posta",
+    "电子邮箱",
+    "ایمیل",
+    "ایمیل",
+    "البريد الإلكتروني"
   ],
   [
     "Pitch",
@@ -762,7 +962,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Пропозиція статті",
     "Предлог чланка",
     "Предложение за статия",
-    "Makale önerisi"
+    "Makale önerisi",
+    "选题提案",
+    "پیشنهاد مقاله",
+    "پیشنهاد مقاله",
+    "مقترح المقال"
   ],
   [
     "Submit",
@@ -777,7 +981,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Надіслати",
     "Пошаљи",
     "Изпрати",
-    "Gönder"
+    "Gönder",
+    "提交",
+    "ارسال",
+    "ارسال",
+    "إرسال"
   ],
   [
     "What is happening in your country that international audiences misunderstand or are not paying enough attention to?",
@@ -792,7 +1000,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Що відбувається у вашій країні, що міжнародна аудиторія неправильно розуміє або чому не приділяє достатньої уваги?",
     "Шта се дешава у вашој земљи што међународна јавност погрешно разуме или чему не посвећује довољно пажње?",
     "Какво се случва във вашата държава, което международната публика разбира погрешно или на което не обръща достатъчно внимание?",
-    "Ülkenizde uluslararası kamuoyunun yanlış anladığı veya yeterince ilgi göstermediği neler oluyor?"
+    "Ülkenizde uluslararası kamuoyunun yanlış anladığı veya yeterince ilgi göstermediği neler oluyor?",
+    "你的国家正在发生什么，却被国际读者误解，或没有得到他们足够的关注？",
+    "در کشور شما چه می‌گذرد که مخاطبان بین‌المللی آن را درست نمی‌فهمند یا به اندازهٔ کافی به آن توجه نمی‌کنند؟",
+    "در کشور شما چه می‌گذرد که مخاطبان بین‌المللی آن را درست نمی‌فهمند یا به اندازهٔ کافی به آن توجه نمی‌کنند؟",
+    "ما الذي يحدث في بلدك ويسيء الجمهور الدولي فهمه أو لا يوليه الاهتمام الكافي؟"
   ],
   [
     "Thank you. Your proposal has been submitted.",
@@ -807,7 +1019,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Дякуємо. Ваша пропозиція була надіслана.",
     "Хвала. Ваш предлог је послат.",
     "Благодарим ви. Предложението ви е изпратено.",
-    "Teşekkürler. Öneriniz gönderildi."
+    "Teşekkürler. Öneriniz gönderildi.",
+    "谢谢，你的提案已提交。",
+    "سپاسگزاریم. پیشنهاد شما ارسال شد.",
+    "سپاسگزاریم. پیشنهاد شما ارسال شد.",
+    "شكرًا لك. تم إرسال مقترحك."
   ],
   [
     "Search Deadline Journal",
@@ -822,7 +1038,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Пошук у «Deadline Journal»",
     "Претражите Deadline Journal",
     "Търсене в Deadline Journal",
-    "Deadline Journal'da arayın"
+    "Deadline Journal'da arayın",
+    "搜索 Deadline Journal",
+    "جستجو در Deadline Journal",
+    "جستجو در Deadline Journal",
+    "ابحث في Deadline Journal"
   ],
   [
     "REGIONAL DESK",
@@ -837,7 +1057,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "РЕГІОНАЛЬНИЙ ВІДДІЛ",
     "РЕГИОНАЛНА РУБРИКА",
     "РЕГИОНАЛНА РУБРИКА",
-    "BÖLGE DOSYASI"
+    "BÖLGE DOSYASI",
+    "地区报道",
+    "تحریریهٔ منطقه‌ای",
+    "تحریریهٔ منطقه‌ای",
+    "الشؤون الإقليمية"
   ],
   [
     "GLOBAL AFFAIRS",
@@ -852,7 +1076,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "СВІТОВІ СПРАВИ",
     "СВЕТСКА ПИТАЊА",
     "ГЛОБАЛНИ ВЪПРОСИ",
-    "KÜRESEL MESELELER"
+    "KÜRESEL MESELELER",
+    "全球事务",
+    "امور جهانی",
+    "امور جهانی",
+    "الشؤون العالمية"
   ],
   [
     "COUNTRY DESKS",
@@ -867,7 +1095,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "РЕДАКЦІЇ ПО КРАЇНАХ",
     "РУБРИКЕ ПО ЗЕМЉАМА",
     "РУБРИКИ ПО ДЪРЖАВИ",
-    "ÜLKE DOSYALARI"
+    "ÜLKE DOSYALARI",
+    "国家报道",
+    "تحریریه‌های کشورها",
+    "تحریریه‌های کشورها",
+    "ملفات البلدان"
   ],
   [
     "COUNTRY DESK",
@@ -882,7 +1114,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "РЕДАКЦІЯ ПО КРАЇНАХ",
     "РУБРИКА ЗЕМЉЕ",
     "РУБРИКА ЗА ДЪРЖАВАТА",
-    "ÜLKE DOSYASI"
+    "ÜLKE DOSYASI",
+    "国家报道",
+    "تحریریهٔ کشور",
+    "تحریریهٔ کشور",
+    "ملف البلد"
   ],
   [
     "Explore this region",
@@ -897,7 +1133,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Дослідіть цей регіон",
     "Истражите овај регион",
     "Разгледайте този регион",
-    "Bu bölgeyi keşfedin"
+    "Bu bölgeyi keşfedin",
+    "探索这个地区",
+    "این منطقه را کشف کنید",
+    "این منطقه را کشف کنید",
+    "استكشف هذه المنطقة"
   ],
   [
     "No published stories in this region yet.",
@@ -912,7 +1152,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "У цьому регіоні поки що немає опублікованих матеріалів.",
     "Још нема објављених текстова из овог региона.",
     "Все още няма публикувани материали от този регион.",
-    "Bu bölgeyle ilgili henüz yayımlanmış yazı yok."
+    "Bu bölgeyle ilgili henüz yayımlanmış yazı yok.",
+    "这个地区暂无已发表报道。",
+    "هنوز گزارشی دربارهٔ این منطقه منتشر نشده است.",
+    "هنوز گزارشی دربارهٔ این منطقه منتشر نشده است.",
+    "لم تُنشر مقالات عن هذه المنطقة بعد."
   ],
   [
     "Know this place? Write for Deadline",
@@ -927,7 +1171,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Знаєте це місце? Напишіть для «Deadline»",
     "Познајете ово место? Пишите за Deadline",
     "Познавате това място? Пишете за Deadline",
-    "Burayı tanıyor musunuz? Deadline için yazın"
+    "Burayı tanıyor musunuz? Deadline için yazın",
+    "了解这里？为 Deadline 撰稿",
+    "اینجا را می‌شناسید؟ برای ددلاین بنویسید",
+    "اینجا را می‌شناسید؟ برای ددلاین بنویسید",
+    "تعرف هذا المكان؟ اكتب لديدلاين"
   ],
   [
     "Return to the world map",
@@ -942,7 +1190,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Повернутися до карти світу",
     "Назад на мапу света",
     "Назад към картата на света",
-    "Dünya haritasına dön"
+    "Dünya haritasına dön",
+    "返回世界地图",
+    "بازگشت به نقشهٔ جهان",
+    "بازگشت به نقشهٔ جهان",
+    "العودة إلى خريطة العالم"
   ],
   [
     "Country not found",
@@ -957,7 +1209,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Країну не знайдено",
     "Земља није пронађена",
     "Държавата не е намерена",
-    "Ülke bulunamadı"
+    "Ülke bulunamadı",
+    "未找到该国家",
+    "کشور پیدا نشد",
+    "کشور پیدا نشد",
+    "لم يُعثر على البلد"
   ],
   [
     "Article not found",
@@ -972,7 +1228,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Статтю не знайдено",
     "Чланак није пронађен",
     "Статията не е намерена",
-    "Makale bulunamadı"
+    "Makale bulunamadı",
+    "未找到该文章",
+    "مقاله پیدا نشد",
+    "مقاله پیدا نشد",
+    "لم يُعثر على المقال"
   ],
   [
     "This article may be a draft or may have been removed.",
@@ -987,7 +1247,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ця стаття може бути чернеткою або була видалена.",
     "Овај чланак је можда нацрт или је уклоњен.",
     "Тази статия може да е чернова или да е премахната.",
-    "Bu makale taslak olabilir veya kaldırılmış olabilir."
+    "Bu makale taslak olabilir veya kaldırılmış olabilir.",
+    "这篇文章可能尚未发布，或已被移除。",
+    "این مقاله ممکن است پیش‌نویس باشد یا حذف شده باشد.",
+    "این مقاله ممکن است پیش‌نویس باشد یا حذف شده باشد.",
+    "قد يكون هذا المقال مسودة أو تمت إزالته."
   ],
   [
     "SOURCES",
@@ -995,14 +1259,18 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "SOURCES",
     "QUELLEN",
     "BRONNEN",
-    "FORRÁSOK",
-    "FONTES",
-    "ZDROJE",
+    "Források",
+    "Fontes",
+    "Zdroje",
     "출처",
     "ДЖЕРЕЛА",
     "ИЗВОРИ",
     "ИЗТОЧНИЦИ",
-    "KAYNAKLAR"
+    "KAYNAKLAR",
+    "参考文献",
+    "منابع",
+    "منابع",
+    "المصادر"
   ],
   [
     "Analytics settings",
@@ -1017,7 +1285,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Налаштування аналітики",
     "Подешавања аналитике",
     "Настройки на аналитиката",
-    "Analitik ayarları"
+    "Analitik ayarları",
+    "分析设置",
+    "تنظیمات آمار بازدید",
+    "تنظیمات آمار بازدید",
+    "إعدادات التحليلات"
   ],
   [
     "Decline",
@@ -1032,7 +1304,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Відхилити",
     "Одбиј",
     "Отказ",
-    "Reddet"
+    "Reddet",
+    "拒绝",
+    "رد کردن",
+    "رد کردن",
+    "رفض"
   ],
   [
     "Allow analytics",
@@ -1047,7 +1323,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Дозволити аналітику",
     "Дозволи аналитику",
     "Разреши аналитиката",
-    "Analitiğe izin ver"
+    "Analitiğe izin ver",
+    "允许分析",
+    "اجازهٔ تحلیل آمار",
+    "اجازهٔ تحلیل آمار",
+    "السماح بالتحليلات"
   ],
   [
     "We use analytics to better understand audience preferences and improve the Deadline Journal.",
@@ -1062,7 +1342,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ми використовуємо аналітику, щоб краще розуміти вподобання аудиторії та вдосконалювати «Deadline Journal».",
     "Користимо аналитику да бисмо боље разумели интересовања публике и унапредили Deadline Journal.",
     "Използваме аналитични данни, за да разбираме по-добре предпочитанията на аудиторията и да подобряваме Deadline Journal.",
-    "Okuyucuların tercihlerini daha iyi anlamak ve Deadline Journal'ı geliştirmek için analitik kullanıyoruz."
+    "Okuyucuların tercihlerini daha iyi anlamak ve Deadline Journal'ı geliştirmek için analitik kullanıyoruz.",
+    "我们使用分析工具，更好地了解读者偏好并改进 Deadline Journal。",
+    "برای شناخت بهتر ترجیحات مخاطبان و بهبود ددلاین ژورنال از ابزارهای تحلیل آمار استفاده می‌کنیم.",
+    "برای شناخت بهتر ترجیحات مخاطبان و بهبود ددلاین ژورنال از ابزارهای تحلیل آمار استفاده می‌کنیم.",
+    "نستخدم التحليلات لفهم تفضيلات الجمهور على نحو أفضل وتحسين ديدلاين جورنال."
   ],
   [
     "You can change this choice at any time in our footer.",
@@ -1077,7 +1361,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ви можете змінити цей вибір будь-коли внизу сторінки.",
     "Ову одлуку можете променити у било ком тренутку у подножју странице.",
     "Можете да промените този избор по всяко време в долната част на сайта.",
-    "Bu tercihi sitenin alt bölümünden istediğiniz zaman değiştirebilirsiniz."
+    "Bu tercihi sitenin alt bölümünden istediğiniz zaman değiştirebilirsiniz.",
+    "你可以随时通过页脚更改此选择。",
+    "می‌توانید این انتخاب را هر زمان در پایین صفحه تغییر دهید.",
+    "می‌توانید این انتخاب را هر زمان در پایین صفحه تغییر دهید.",
+    "يمكنك تغيير هذا الاختيار في أي وقت من أسفل الموقع."
   ],
   [
     "Analytics preferences",
@@ -1092,7 +1380,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Налаштування аналітики",
     "Подешавања аналитике",
     "Предпочитания за аналитиката",
-    "Analitik tercihleri"
+    "Analitik tercihleri",
+    "分析偏好设置",
+    "تنظیمات آمار بازدید",
+    "تنظیمات آمار بازدید",
+    "تفضيلات التحليلات"
   ],
   [
     "Close",
@@ -1107,7 +1399,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Закрити",
     "Затвори",
     "Затвори",
-    "Kapat"
+    "Kapat",
+    "关闭",
+    "بستن",
+    "بستن",
+    "إغلاق"
   ],
   [
     "Your browser requests that you are not tracked. Analytics stays off while this preference is enabled.",
@@ -1122,7 +1418,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ваш браузер надсилає запит про те, щоб вас не відстежували. Поки ця настройка увімкнена, аналітика залишається вимкненою.",
     "Ваш прегледач захтева да се ваше активности не прате. Аналитика остаје искључена док је ово подешавање активно.",
     "Вашият браузър изисква да не бъдете проследявани. Аналитиката остава изключена, докато това предпочитание е включено.",
-    "Tarayıcınız takip edilmemenizi istiyor. Bu tercih etkin olduğu sürece analitik kapalı kalır."
+    "Tarayıcınız takip edilmemenizi istiyor. Bu tercih etkin olduğu sürece analitik kapalı kalır.",
+    "你的浏览器要求不被追踪。启用该偏好时，分析功能将保持关闭。",
+    "مرورگر شما درخواست عدم ردیابی دارد. تا زمانی که این ترجیح فعال باشد، تحلیل آمار خاموش می‌ماند.",
+    "مرورگر شما درخواست عدم ردیابی دارد. تا زمانی که این ترجیح فعال باشد، تحلیل آمار خاموش می‌ماند.",
+    "يطلب متصفحك عدم تتبّعك. تظل التحليلات معطّلة ما دام هذا التفضيل مفعّلًا."
   ],
   [
     "Regions",
@@ -1137,7 +1437,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Регіони",
     "Региони",
     "Региони",
-    "Bölgeler"
+    "Bölgeler",
+    "地区",
+    "منطقه‌ها",
+    "منطقه‌ها",
+    "المناطق"
   ],
   [
     "Full world",
@@ -1152,7 +1456,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Весь світ",
     "Цео свет",
     "Целият свят",
-    "Tüm dünya"
+    "Tüm dünya",
+    "完整世界地图",
+    "نمای کامل جهان",
+    "نمای کامل جهان",
+    "العالم كاملًا"
   ],
   [
     "Zoom in",
@@ -1167,7 +1475,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Збільшити",
     "Увећај",
     "Увеличи",
-    "Yakınlaştır"
+    "Yakınlaştır",
+    "放大",
+    "بزرگ‌نمایی",
+    "بزرگ‌نمایی",
+    "تكبير"
   ],
   [
     "Zoom out",
@@ -1182,7 +1494,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Зменшити масштаб",
     "Умањи",
     "Намали",
-    "Uzaklaştır"
+    "Uzaklaştır",
+    "缩小",
+    "کوچک‌نمایی",
+    "کوچک‌نمایی",
+    "تصغير"
   ],
   [
     "Zoom in to explore, or select a country.",
@@ -1197,7 +1513,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Збільште масштаб, щоб ознайомитися з картою, або виберіть країну.",
     "Увећајте да истражите или изаберите земљу.",
     "Увеличете, за да разгледате, или изберете държава.",
-    "Keşfetmek için yakınlaştırın veya bir ülke seçin."
+    "Keşfetmek için yakınlaştırın veya bir ülke seçin.",
+    "放大以探索，或选择一个国家。",
+    "برای کاوش بزرگ‌نمایی کنید، یا کشوری را انتخاب کنید.",
+    "برای کاوش بزرگ‌نمایی کنید، یا کشوری را انتخاب کنید.",
+    "كبّر الخريطة للاستكشاف، أو اختر بلدًا."
   ],
   [
     "Swipe to explore. Select a country to read its stories.",
@@ -1212,7 +1532,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Проведіть пальцем, щоб переглянути. Виберіть країну, щоб прочитати статті про неї.",
     "Превуците да истражите. Изаберите земљу да прочитате текстове о њој.",
     "Плъзнете, за да разгледате. Изберете държава, за да прочетете материалите за нея.",
-    "Keşfetmek için kaydırın. Yazılarını okumak için bir ülke seçin."
+    "Keşfetmek için kaydırın. Yazılarını okumak için bir ülke seçin.",
+    "滑动以探索。选择一个国家，阅读相关报道。",
+    "برای کاوش انگشتتان را بکشید. کشوری را انتخاب کنید تا گزارش‌هایش را بخوانید.",
+    "برای کاوش انگشتتان را بکشید. کشوری را انتخاب کنید تا گزارش‌هایش را بخوانید.",
+    "اسحب للاستكشاف. اختر بلدًا لقراءة مقالاته."
   ],
   [
     "Skip to content",
@@ -1227,7 +1551,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Перейти до вмісту",
     "Пређи на садржај",
     "Към съдържанието",
-    "İçeriğe geç"
+    "İçeriğe geç",
+    "跳至正文",
+    "رفتن به متن",
+    "رفتن به متن",
+    "انتقل إلى المحتوى"
   ],
   [
     "Close search",
@@ -1242,7 +1570,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Закрити пошук",
     "Затвори претрагу",
     "Затвори търсенето",
-    "Aramayı kapat"
+    "Aramayı kapat",
+    "关闭搜索",
+    "بستن جستجو",
+    "بستن جستجو",
+    "إغلاق البحث"
   ],
   [
     "Search articles",
@@ -1257,7 +1589,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Пошук статей",
     "Претражи чланке",
     "Търсене на статии",
-    "Makalelerde ara"
+    "Makalelerde ara",
+    "搜索文章",
+    "جستجوی مقاله‌ها",
+    "جستجوی مقاله‌ها",
+    "البحث عن مقالات"
   ],
   [
     "United Nations",
@@ -1272,7 +1608,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Організація Об’єднаних Націй",
     "Уједињене нације",
     "Организация на обединените нации",
-    "Birleşmiş Milletler"
+    "Birleşmiş Milletler",
+    "联合国",
+    "سازمان ملل متحد",
+    "سازمان ملل متحد",
+    "الأمم المتحدة"
   ],
   [
     "Complete the verification step after submitting. If you have trouble, email your proposal directly to",
@@ -1287,7 +1627,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Після подання пропозиції пройдіть етап верифікації. Якщо у вас виникнуть труднощі, надішліть свою пропозицію безпосередньо на електронну адресу",
     "Након слања довршите корак за верификацију. Ако имате потешкоћа, пошаљите предлог директно имејлом на",
     "След изпращането завършете стъпката за потвърждение. Ако имате затруднения, изпратете предложението си директно по имейл на",
-    "Gönderdikten sonra doğrulama adımını tamamlayın. Sorun yaşarsanız önerinizi doğrudan şu adrese e-postayla gönderin:"
+    "Gönderdikten sonra doğrulama adımını tamamlayın. Sorun yaşarsanız önerinizi doğrudan şu adrese e-postayla gönderin:",
+    "提交后请完成验证。如遇问题，请将提案直接发邮件至",
+    "پس از ارسال، مرحلهٔ تأیید را کامل کنید. اگر مشکلی داشتید، پیشنهاد خود را مستقیماً ایمیل کنید به",
+    "پس از ارسال، مرحلهٔ تأیید را کامل کنید. اگر مشکلی داشتید، پیشنهاد خود را مستقیماً ایمیل کنید به",
+    "أكمل خطوة التحقق بعد الإرسال. إذا واجهت مشكلة، فأرسل مقترحك مباشرة بالبريد الإلكتروني إلى"
   ],
   [
     "Updated",
@@ -1302,7 +1646,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Оновлено",
     "Ажурирано",
     "Обновено",
-    "Güncellendi"
+    "Güncellendi",
+    "更新于",
+    "به‌روزرسانی‌شده",
+    "به‌روزرسانی‌شده",
+    "آخر تحديث"
   ],
   [
     "Email updates",
@@ -1317,7 +1665,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Оновлення по електронній пошті",
     "Обавештења имејлом",
     "Известия по имейл",
-    "E-posta bildirimleri"
+    "E-posta bildirimleri",
+    "邮件订阅",
+    "خبرنامه ایمیلی",
+    "خبرنامه ایمیلی",
+    "التحديثات عبر البريد الإلكتروني"
   ],
   [
     "Close email signup",
@@ -1332,7 +1684,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Закрити форму реєстрації електронної пошти",
     "Затвори пријаву за имејл",
     "Затвори абонамента по имейл",
-    "E-posta aboneliğini kapat"
+    "E-posta aboneliğini kapat",
+    "关闭邮件订阅",
+    "بستن ثبت‌نام خبرنامه",
+    "بستن ثبت‌نام خبرنامه",
+    "إغلاق الاشتراك البريدي"
   ],
   [
     "Stay close to the story.",
@@ -1347,7 +1703,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Будьте ближче до подій.",
     "Будите близу приче.",
     "Бъдете близо до историята.",
-    "Hikâyeye yakın kalın."
+    "Hikâyeye yakın kalın.",
+    "贴近每个故事。",
+    "به روایت‌ها نزدیک بمانید.",
+    "به روایت‌ها نزدیک بمانید.",
+    "ابقَ قريبًا من القصة."
   ],
   [
     "New articles, new editions, and occasional announcements. Delivered to your inbox.",
@@ -1362,7 +1722,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Нові статті, нові випуски та періодичні оголошення. Доставляються на вашу електронну пошту.",
     "Нови чланци, нова издања и повремена обавештења. Директно у ваше пријемно сандуче.",
     "Нови статии, нови броеве и периодични съобщения. Директно във вашата поща.",
-    "Yeni makaleler, yeni sayılar ve ara sıra duyurular. Doğrudan gelen kutunuza."
+    "Yeni makaleler, yeni sayılar ve ara sıra duyurular. Doğrudan gelen kutunuza.",
+    "新文章、新刊和不定期公告，直接发送至你的邮箱。",
+    "مقاله‌های تازه، شماره‌های جدید و گاه خبرهایی از نشریه، مستقیم به صندوق ایمیل شما.",
+    "مقاله‌های تازه، شماره‌های جدید و گاه خبرهایی از نشریه، مستقیم به صندوق ایمیل شما.",
+    "مقالات وأعداد جديدة وإعلانات من حين لآخر، مباشرة إلى بريدك الإلكتروني."
   ],
   [
     "Email address",
@@ -1377,7 +1741,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Адреса електронної пошти",
     "Имејл адреса",
     "Имейл адрес",
-    "E-posta adresi"
+    "E-posta adresi",
+    "电子邮箱",
+    "نشانی ایمیل",
+    "آدرس ایمیل",
+    "البريد الإلكتروني"
   ],
   [
     "I agree to receive emails from Deadline Journal.",
@@ -1392,7 +1760,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Я погоджуюся отримувати електронні листи від «Deadline Journal».",
     "Пристајем да примам имејлове од Deadline Journal-а.",
     "Съгласен/съгласна съм да получавам имейли от Deadline Journal.",
-    "Deadline Journal'dan e-posta almayı kabul ediyorum."
+    "Deadline Journal'dan e-posta almayı kabul ediyorum.",
+    "我同意接收 Deadline Journal 的电子邮件。",
+    "با دریافت ایمیل از Deadline Journal موافقم.",
+    "با دریافت ایمیل از Deadline Journal موافق هستم.",
+    "أوافق على تلقي رسائل بريد إلكتروني من Deadline Journal."
   ],
   [
     "Keep me updated",
@@ -1407,7 +1779,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Тримайте мене в курсі",
     "Обавештавајте ме",
     "Уведомявайте ме",
-    "Beni haberdar et"
+    "Beni haberdar et",
+    "接收更新",
+    "مرا باخبر کنید",
+    "مرا باخبر کنید",
+    "أبقني على اطلاع"
   ],
   [
     "Confirm your subscription by email. Unsubscribe at any time.",
@@ -1422,7 +1798,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Підтвердьте підписку електронною поштою. Ви можете скасувати підписку в будь-який час.",
     "Потврдите пријаву имејлом. Можете се одјавити у било ком тренутку.",
     "Потвърдете абонамента си по имейл. Можете да се отпишете по всяко време.",
-    "Aboneliğinizi e-postayla doğrulayın. İstediğiniz zaman abonelikten çıkabilirsiniz."
+    "Aboneliğinizi e-postayla doğrulayın. İstediğiniz zaman abonelikten çıkabilirsiniz.",
+    "请通过邮件确认订阅。你可以随时退订。",
+    "اشتراک خود را از طریق ایمیل تأیید کنید. هر زمان می‌توانید لغو اشتراک کنید.",
+    "اشتراک خود را از طریق ایمیل تأیید کنید. هر زمان می‌توانید لغو اشتراک کنید.",
+    "أكّد اشتراكك عبر البريد الإلكتروني. يمكنك إلغاء الاشتراك في أي وقت."
   ],
   [
     "Email subscriptions are managed by",
@@ -1437,7 +1817,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Підписка на розсилку електронною поштою здійснюється через",
     "Пријавама за имејл управља",
     "Абонаментите по имейл се управляват от",
-    "E-posta abonelikleri şu hizmet tarafından yönetilir:"
+    "E-posta abonelikleri şu hizmet tarafından yönetilir:",
+    "邮件订阅由以下服务管理",
+    "مدیریت اشتراک ایمیلی توسط",
+    "مدیریت اشتراک ایمیلی توسط",
+    "تُدار الاشتراكات البريدية بواسطة"
   ],
   [
     "Preview only. No email address will be saved or sent.",
@@ -1452,7 +1836,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Лише попередній перегляд. Жодна адреса електронної пошти не буде збережена чи надіслана.",
     "Само преглед. Ниједна имејл адреса неће бити сачувана нити послата.",
     "Само предварителен преглед. Няма да бъде запазен или изпратен имейл адрес.",
-    "Yalnızca önizleme. Hiçbir e-posta adresi kaydedilmeyecek veya gönderilmeyecektir."
+    "Yalnızca önizleme. Hiçbir e-posta adresi kaydedilmeyecek veya gönderilmeyecektir.",
+    "仅供预览，不会保存或发送任何邮箱地址。",
+    "فقط پیش‌نمایش است. هیچ نشانی ایمیلی ذخیره یا ارسال نمی‌شود.",
+    "فقط پیش‌نمایش است. هیچ نشانی ایمیلی ذخیره یا ارسال نمی‌شود.",
+    "للمعاينة فقط. لن يُحفظ أو يُرسل أي عنوان بريد إلكتروني."
   ],
   [
     "Disclaimer",
@@ -1467,7 +1855,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Застереження",
     "Напомена",
     "Уточнение",
-    "Açıklama"
+    "Açıklama",
+    "免责声明",
+    "سلب مسئولیت",
+    "سلب مسئولیت",
+    "إخلاء المسؤولية"
   ],
   [
     "The Deadline Journal does not endorse any particular political ideology, opinion, or orientation. It serves as an independent platform where contributors can share their perspectives and readers can engage with ideas from across the world and political spectrum. The views expressed in individual articles belong to their respective authors.",
@@ -1482,7 +1874,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "«Deadline Journal» не підтримує жодної конкретної політичної ідеології, думки чи орієнтації. Видання слугує незалежною платформою, де автори можуть ділитися своїми поглядами, а читачі — знайомитися з ідеями з усього світу та всього політичного спектру. Погляди, висловлені в окремих статтях, належать їхнім авторам.",
     "Deadline Journal не подржава ниједну одређену политичку идеологију, мишљење или опредељење. Он је независна платформа на којој сарадници могу да поделе своје ставове, а читаоци да се упознају са идејама из целог света и са свих страна политичког спектра. Ставови изнети у појединачним чланцима припадају њиховим ауторима.",
     "Deadline Journal не подкрепя конкретна политическа идеология, мнение или ориентация. Изданието е независима платформа, в която сътрудниците могат да споделят своите гледни точки, а читателите да се запознават с идеи от целия свят и от целия политически спектър. Възгледите, изразени в отделните статии, принадлежат на съответните им автори.",
-    "Deadline Journal belirli bir siyasi ideolojiyi, görüşü veya yönelimi desteklemez. Yazarların bakış açılarını paylaşabildiği ve okuyucuların dünyanın ve siyasi yelpazenin her kesiminden fikirlerle buluşabildiği bağımsız bir platformdur. Makalelerde ifade edilen görüşler ilgili yazarlarına aittir."
+    "Deadline Journal belirli bir siyasi ideolojiyi, görüşü veya yönelimi desteklemez. Yazarların bakış açılarını paylaşabildiği ve okuyucuların dünyanın ve siyasi yelpazenin her kesiminden fikirlerle buluşabildiği bağımsız bir platformdur. Makalelerde ifade edilen görüşler ilgili yazarlarına aittir.",
+    "Deadline Journal 不支持任何特定的政治意识形态、观点或立场。它是一个独立平台，让撰稿人分享各自的视角，也让读者接触来自世界各地、涵盖不同政治立场的思想。每篇文章中的观点均属于其作者本人。",
+    "ددلاین ژورنال از هیچ ایدئولوژی، عقیده یا گرایش سیاسی خاصی حمایت نمی‌کند. این نشریه بستری مستقل است که نویسندگان می‌توانند در آن دیدگاه‌های خود را بیان کنند و خوانندگان با اندیشه‌هایی از سراسر جهان و طیف سیاسی آشنا شوند. دیدگاه‌های بیان‌شده در هر مقاله متعلق به نویسندهٔ آن است.",
+    "ددلاین ژورنال از هیچ ایدئولوژی، عقیده یا گرایش سیاسی خاصی حمایت نمی‌کند. این نشریه بستری مستقل است که نویسندگان می‌توانند در آن دیدگاه‌های خود را بیان کنند و خوانندگان با اندیشه‌هایی از سراسر جهان و طیف سیاسی آشنا شوند. دیدگاه‌های بیان‌شده در هر مقاله متعلق به نویسندهٔ آن است.",
+    "لا تتبنّى ديدلاين جورنال أي أيديولوجيا أو رأي أو توجّه سياسي بعينه. وهي منصة مستقلة تتيح للمساهمين مشاركة وجهات نظرهم وللقراء التفاعل مع أفكار من مختلف أنحاء العالم والطيف السياسي. الآراء الواردة في كل مقال تخصّ كاتبه."
   ],
   [
     "We are committed to maintaining high standards of factual accuracy. Evidentiary claims and statistics are reviewed before publication. If you encounter content that you believe is factually incorrect or generally concerning, please contact us directly.",
@@ -1497,7 +1893,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Ми прагнемо дотримуватися високих стандартів фактичної точності. Твердження, що ґрунтуються на доказах, та статистичні дані перевіряються перед публікацією. Якщо ви натрапили на матеріал, який, на вашу думку, містить фактичні неточності або викликає занепокоєння, будь ласка, зверніться до нас безпосередньо.",
     "Посвећени смо одржавању високих стандарда чињеничне тачности. Тврдње поткрепљене доказима и статистички подаци проверавају се пре објављивања. Ако наиђете на садржај који сматрате чињенично нетачним или на други начин забрињавајућим, обратите нам се директно.",
     "Стремим се да поддържаме високи стандарти за фактическа точност. Твърденията, основани на доказателства, и статистическите данни се проверяват преди публикуване. Ако попаднете на съдържание, което смятате за фактически невярно или по друг начин обезпокоително, моля, свържете се директно с нас.",
-    "Olgusal doğruluk konusunda yüksek standartları korumaya kararlıyız. Kanıta dayalı iddialar ve istatistikler yayımlanmadan önce incelenir. Olgusal olarak yanlış veya başka bir açıdan kaygı verici olduğunu düşündüğünüz içeriklerle karşılaşırsanız lütfen doğrudan bizimle iletişime geçin."
+    "Olgusal doğruluk konusunda yüksek standartları korumaya kararlıyız. Kanıta dayalı iddialar ve istatistikler yayımlanmadan önce incelenir. Olgusal olarak yanlış veya başka bir açıdan kaygı verici olduğunu düşündüğünüz içeriklerle karşılaşırsanız lütfen doğrudan bizimle iletişime geçin.",
+    "我们致力于维持高标准的事实准确性。文章中援引证据的论断及统计数据均在发表前审阅。如你认为某些内容存在事实错误或其他值得关注的问题，请直接联系我们。",
+    "ما به حفظ استانداردهای بالای دقت در بیان واقعیت‌ها متعهدیم. ادعاهای مبتنی بر شواهد و آمار پیش از انتشار بررسی می‌شوند. اگر با محتوایی روبه‌رو شدید که به باور شما از نظر واقعی نادرست یا به‌طور کلی نگران‌کننده است، لطفاً مستقیماً با ما تماس بگیرید.",
+    "ما به حفظ استانداردهای بالای دقت در بیان واقعیت‌ها متعهدیم. ادعاهای مبتنی بر شواهد و آمار پیش از انتشار بررسی می‌شوند. اگر با محتوایی روبه‌رو شدید که به باور شما از نظر واقعی نادرست یا به‌طور کلی نگران‌کننده است، لطفاً مستقیماً با ما تماس بگیرید.",
+    "نلتزم بمعايير عالية من الدقة الواقعية. وتُراجع الادعاءات المستندة إلى أدلة والإحصاءات قبل النشر. إذا صادفت محتوى تعتقد أنه غير صحيح من الناحية الواقعية أو يثير قلقًا عامًا، فيُرجى التواصل معنا مباشرة."
   ],
   [
     "Move map",
@@ -1512,7 +1912,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Перемістити карту",
     "Помери мапу",
     "Премести картата",
-    "Haritayı hareket ettir"
+    "Haritayı hareket ettir",
+    "移动地图",
+    "جابه‌جایی نقشه",
+    "جابه‌جایی نقشه",
+    "تحريك الخريطة"
   ],
   [
     "Done",
@@ -1527,7 +1931,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Готово",
     "Готово",
     "Готово",
-    "Bitti"
+    "Bitti",
+    "完成",
+    "پایان",
+    "پایان",
+    "تم"
   ],
   [
     "Drag to explore. On touchscreens, choose Move map first.",
@@ -1542,7 +1950,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Перетягуйте, щоб дослідити карту. На сенсорному екрані спочатку виберіть «Перемістити карту».",
     "Превуците да истражите. На екранима осетљивим на додир прво изаберите „Помери мапу“.",
     "Плъзнете, за да разгледате. На сензорен екран първо изберете „Премести картата“.",
-    "Keşfetmek için sürükleyin. Dokunmatik ekranlarda önce “Haritayı hareket ettir” seçeneğini seçin."
+    "Keşfetmek için sürükleyin. Dokunmatik ekranlarda önce “Haritayı hareket ettir” seçeneğini seçin.",
+    "拖动以探索。在触摸屏上，请先选择“移动地图”。",
+    "برای کاوش بکشید. در صفحه‌های لمسی ابتدا «جابه‌جایی نقشه» را انتخاب کنید.",
+    "برای کاوش بکشید. در صفحه‌های لمسی ابتدا «جابه‌جایی نقشه» را انتخاب کنید.",
+    "اسحب للاستكشاف. على الشاشات اللمسية، اختر «تحريك الخريطة» أولًا."
   ],
   [
     "Drag to move the map. Choose Done to scroll the page.",
@@ -1557,7 +1969,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Перетягуйте карту. Виберіть «Готово», щоб прокручувати сторінку.",
     "Превуците да померите мапу. Изаберите „Готово“ да наставите да померате страницу.",
     "Плъзнете, за да преместите картата. Изберете „Готово“, за да превъртате страницата.",
-    "Haritayı hareket ettirmek için sürükleyin. Sayfayı kaydırmak için “Bitti” seçeneğini seçin."
+    "Haritayı hareket ettirmek için sürükleyin. Sayfayı kaydırmak için “Bitti” seçeneğini seçin.",
+    "拖动以移动地图。选择“完成”以滚动页面。",
+    "برای جابه‌جا کردن نقشه بکشید. برای پیمایش صفحه «پایان» را انتخاب کنید.",
+    "برای جابه‌جا کردن نقشه بکشید. برای پیمایش صفحه «پایان» را انتخاب کنید.",
+    "اسحب لتحريك الخريطة. اختر «تم» للتمرير في الصفحة."
   ],
   [
     "· Updated",
@@ -1572,7 +1988,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "· Оновлено",
     "· Ажурирано",
     "· Обновено",
-    "· Güncellendi"
+    "· Güncellendi",
+    "· 更新于",
+    "· به‌روزرسانی‌شده",
+    "· به‌روزرسانی‌شده",
+    "· آخر تحديث"
   ],
   [
     "Editions",
@@ -1587,7 +2007,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Випуски",
     "Издања",
     "Броеве",
-    "Sayılar"
+    "Sayılar",
+    "各期刊物",
+    "شماره‌ها",
+    "شماره‌ها",
+    "الأعداد"
   ],
   [
     "Edition",
@@ -1602,7 +2026,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Випуск",
     "Издање",
     "Брой",
-    "Sayı"
+    "Sayı",
+    "期",
+    "شماره",
+    "شماره",
+    "العدد"
   ],
   [
     "Coming soon",
@@ -1617,7 +2045,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Незабаром",
     "Ускоро",
     "Очаквайте скоро",
-    "Yakında"
+    "Yakında",
+    "即将推出",
+    "به‌زودی",
+    "به‌زودی",
+    "قريبًا"
   ],
   [
     "The journal, issue by issue",
@@ -1632,7 +2064,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Журнал, випуск за випуском",
     "Часопис, издање по издање",
     "Списанието, брой по брой",
-    "Sayı sayı dergi"
+    "Sayı sayı dergi",
+    "逐期阅读本刊",
+    "نشریه، شماره به شماره",
+    "نشریه، شماره به شماره",
+    "المجلة، عددًا بعد عدد"
   ],
   [
     "All editions",
@@ -1647,7 +2083,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Усі випуски",
     "Сва издања",
     "Всички броеве",
-    "Tüm sayılar"
+    "Tüm sayılar",
+    "查看所有期刊",
+    "همهٔ شماره‌ها",
+    "همهٔ شماره‌ها",
+    "جميع الأعداد"
   ],
   [
     "Explore this edition",
@@ -1662,7 +2102,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Переглянути цей випуск",
     "Истражите ово издање",
     "Разгледайте този брой",
-    "Bu sayıyı keşfedin"
+    "Bu sayıyı keşfedin",
+    "探索本期",
+    "این شماره را بخوانید",
+    "این شماره را بخوانید",
+    "استكشف هذا العدد"
   ],
   [
     "In this edition",
@@ -1677,7 +2121,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "У цьому випуску",
     "У овом издању",
     "В този брой",
-    "Bu sayıda"
+    "Bu sayıda",
+    "本期内容",
+    "در این شماره",
+    "در این شماره",
+    "في هذا العدد"
   ],
   [
     "articles",
@@ -1692,7 +2140,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "статей",
     "чланака",
     "статии",
-    "makale"
+    "makale",
+    "篇文章",
+    "مقاله",
+    "مقاله",
+    "مقالات"
   ],
   [
     "Get the next edition.",
@@ -1707,7 +2159,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Отримайте наступний випуск.",
     "Примите следеће издање.",
     "Получете следващия брой.",
-    "Bir sonraki sayıyı alın."
+    "Bir sonraki sayıyı alın.",
+    "接收下一期。",
+    "شماره بعدی را دریافت کنید.",
+    "شماره بعدی را دریافت کنید.",
+    "احصل على العدد القادم."
   ],
   [
     "Share this article",
@@ -1722,7 +2178,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Поділитися статтею",
     "Подели овај чланак",
     "Споделете тази статия",
-    "Bu makaleyi paylaş"
+    "Bu makaleyi paylaş",
+    "分享本文",
+    "این مقاله را به اشتراک بگذارید",
+    "این مقاله را شریک سازید",
+    "شارك هذا المقال"
   ],
   [
     "Share",
@@ -1737,7 +2197,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Поділитися",
     "Подели",
     "Сподели",
-    "Paylaş"
+    "Paylaş",
+    "分享",
+    "اشتراک‌گذاری",
+    "شریک‌سازی",
+    "مشاركة"
   ],
   [
     "Copy link",
@@ -1752,22 +2216,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Копіювати посилання",
     "Копирај везу",
     "Копирай връзката",
-    "Bağlantıyı kopyala"
-  ],
-  [
-    "Email",
-    "Correo electrónico",
-    "E-mail",
-    "E-Mail",
-    "E-mail",
-    "E-mail",
-    "E-mail",
-    "E-mail",
-    "이메일",
-    "Електронна пошта",
-    "Имејл",
-    "Имейл",
-    "E-posta"
+    "Bağlantıyı kopyala",
+    "复制链接",
+    "کپی پیوند",
+    "کاپی پیوند",
+    "نسخ الرابط"
   ],
   [
     "Link copied.",
@@ -1782,7 +2235,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Посилання скопійовано.",
     "Веза је копирана.",
     "Връзката е копирана.",
-    "Bağlantı kopyalandı."
+    "Bağlantı kopyalandı.",
+    "链接已复制。",
+    "پیوند کپی شد.",
+    "پیوند کاپی شد.",
+    "تم نسخ الرابط."
   ],
   [
     "Select and copy the link below.",
@@ -1797,7 +2254,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Виділіть і скопіюйте посилання нижче.",
     "Изаберите и копирајте везу испод.",
     "Изберете и копирайте връзката по-долу.",
-    "Aşağıdaki bağlantıyı seçip kopyalayın."
+    "Aşağıdaki bağlantıyı seçip kopyalayın.",
+    "请选择并复制下方链接。",
+    "پیوند زیر را انتخاب و کپی کنید.",
+    "پیوند زیر را انتخاب و کاپی کنید.",
+    "حدّد الرابط أدناه وانسخه."
   ],
   [
     "Copy this article link",
@@ -1812,7 +2273,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Скопіюйте посилання на цю статтю",
     "Копирај везу до овог чланка",
     "Копирай връзката към тази статия",
-    "Bu makalenin bağlantısını kopyala"
+    "Bu makalenin bağlantısını kopyala",
+    "复制本文链接",
+    "کپی پیوند این مقاله",
+    "کاپی پیوند این مقاله",
+    "انسخ رابط هذا المقال"
   ],
   [
     "Enable map dragging",
@@ -1827,7 +2292,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Увімкнути перетягування карти",
     "Омогући превлачење мапе",
     "Активирай плъзгането на картата",
-    "Harita sürüklemeyi etkinleştir"
+    "Harita sürüklemeyi etkinleştir",
+    "启用地图拖动",
+    "فعال کردن کشیدن نقشه",
+    "فعال کردن کشیدن نقشه",
+    "تفعيل سحب الخريطة"
   ],
   [
     "Choose Enable map dragging to explore.",
@@ -1842,7 +2311,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Щоб дослідити карту, виберіть «Увімкнути перетягування карти».",
     "За истраживање изаберите „Омогући превлачење мапе“.",
     "За да разгледате, изберете „Активирай плъзгането на картата“.",
-    "Keşfetmek için Harita sürüklemeyi etkinleştir seçeneğini seçin."
+    "Keşfetmek için Harita sürüklemeyi etkinleştir seçeneğini seçin.",
+    "选择“启用地图拖动”以探索。",
+    "برای کاوش، «فعال کردن کشیدن نقشه» را انتخاب کنید.",
+    "برای کاوش، «فعال کردن کشیدن نقشه» را انتخاب کنید.",
+    "اختر «تفعيل سحب الخريطة» للاستكشاف."
   ],
   [
     "Drag to explore.",
@@ -1857,7 +2330,11 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Перетягуйте, щоб дослідити.",
     "Превуците да истражите.",
     "Плъзнете, за да разгледате.",
-    "Keşfetmek için sürükleyin."
+    "Keşfetmek için sürükleyin.",
+    "拖动以探索。",
+    "برای کاوش بکشید.",
+    "برای کاوش بکشید.",
+    "اسحب للاستكشاف."
   ],
   [
     "Submit your proposal and we will get back to you within 48 hours.",
@@ -1872,6 +2349,390 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "Надішліть свою пропозицію, і ми відповімо протягом 48 годин.",
     "Пошаљите свој предлог и одговорићемо вам у року од 48 сати.",
     "Изпратете предложението си и ще ви отговорим в рамките на 48 часа.",
-    "Önerinizi gönderin; 48 saat içinde size dönüş yapalım."
+    "Önerinizi gönderin; 48 saat içinde size dönüş yapalım.",
+    "提交你的提案，我们将在48小时内回复。",
+    "پیشنهاد خود را ارسال کنید و ما ظرف ۴۸ ساعت پاسخ خواهیم داد.",
+    "پیشنهاد خود را ارسال کنید و ما ظرف ۴۸ ساعت پاسخ خواهیم داد.",
+    "أرسل مقترحك وسنرد عليك خلال 48 ساعة."
+  ],
+  [
+    "History is the study of change, and politics is the struggle to determine its direction.",
+    "La historia es el estudio del cambio, y la política, la lucha por determinar su rumbo.",
+    "L’histoire est l’étude du changement, et la politique, la lutte pour en déterminer le sens.",
+    "Geschichte untersucht den Wandel, und Politik ist das Ringen darum, seine Richtung zu bestimmen.",
+    "Geschiedenis is de studie van verandering, en politiek is de strijd om de richting ervan te bepalen.",
+    "A történelem a változás tanulmányozása, a politika pedig küzdelem annak irányáért.",
+    "A história é o estudo da mudança, e a política é a luta para determinar sua direção.",
+    "Historie je studiem změny a politika je zápasem o její směřování.",
+    "역사는 변화에 대한 연구이며, 정치는 그 방향을 결정하려는 투쟁입니다.",
+    "Історія — це вивчення змін, а політика — боротьба за визначення їхнього напряму.",
+    "Историја проучава промене, а политика је борба за одређивање њиховог правца.",
+    "Историята изучава промяната, а политиката е борбата за определяне на нейната посока.",
+    "Tarih, değişimin incelenmesidir; siyaset ise onun yönünü belirleme mücadelesidir.",
+    "历史研究变化，而政治则是决定变化方向的斗争。",
+    "تاریخ مطالعهٔ تغییر است و سیاست کشمکش بر سر تعیین جهت آن.",
+    "تاریخ مطالعهٔ تغییر است و سیاست کشمکش بر سر تعیین جهت آن.",
+    "التاريخ هو دراسة التغيير، والسياسة هي الصراع لتحديد اتجاهه."
+  ],
+  [
+    "From revolutions to the quiet transformations that reshape our societies, change is the force that drives history forward, or backward.",
+    "Desde las revoluciones hasta las transformaciones silenciosas que remodelan nuestras sociedades, el cambio es la fuerza que hace avanzar la historia, o retroceder.",
+    "Des révolutions aux transformations silencieuses qui remodèlent nos sociétés, le changement est la force qui fait avancer l’histoire, ou reculer.",
+    "Von Revolutionen bis zu den stillen Veränderungen, die unsere Gesellschaften umgestalten: Wandel ist die Kraft, die die Geschichte vorantreibt – oder zurückwirft.",
+    "Van revoluties tot de stille veranderingen die onze samenlevingen hervormen: verandering is de kracht die de geschiedenis vooruithelpt, of juist terugwerpt.",
+    "A forradalmaktól a társadalmainkat átformáló csendes átalakulásokig a változás az az erő, amely előreviszi a történelmet — vagy visszafelé fordítja.",
+    "Das revoluções às transformações silenciosas que remodelam nossas sociedades, a mudança é a força que impulsiona a história para a frente — ou para trás.",
+    "Od revolucí po tiché proměny, které přetvářejí naši společnost, je změna silou, jež posouvá dějiny kupředu — nebo zpět.",
+    "혁명에서부터 사회를 바꾸는 조용한 전환에 이르기까지, 변화는 역사를 앞으로, 혹은 뒤로 움직이는 힘입니다.",
+    "Від революцій до тихих перетворень, що змінюють наші суспільства, зміни — це сила, яка рухає історію вперед або назад.",
+    "Од револуција до тихих преображаја који мењају наша друштва, промена је сила која покреће историју напред — или назад.",
+    "От революциите до тихите преобразования, които променят обществата ни, промяната е силата, която движи историята напред или назад.",
+    "Devrimlerden toplumlarımızı yeniden şekillendiren sessiz dönüşümlere kadar değişim, tarihi ileriye ya da geriye taşıyan güçtür.",
+    "从革命到悄然重塑社会的转变，变化是推动历史向前或向后的力量。",
+    "از انقلاب‌ها تا دگرگونی‌های آرامی که جوامع ما را بازمی‌سازند، تغییر نیرویی است که تاریخ را به جلو یا عقب می‌راند.",
+    "از انقلاب‌ها تا دگرگونی‌های آرامی که جوامع ما را بازمی‌سازند، تغییر نیرویی است که تاریخ را به جلو یا عقب می‌راند.",
+    "من الثورات إلى التحولات الهادئة التي تعيد تشكيل مجتمعاتنا، التغيير هو القوة التي تدفع التاريخ إلى الأمام أو إلى الخلف."
+  ],
+  [
+    "In this edition, we explore the changes that have shaped our world, and those defining its future.",
+    "En esta edición, exploramos los cambios que han dado forma a nuestro mundo y los que están definiendo su futuro.",
+    "Dans cette édition, nous explorons les changements qui ont façonné notre monde et ceux qui dessinent son avenir.",
+    "In dieser Ausgabe erkunden wir die Veränderungen, die unsere Welt geprägt haben, und jene, die ihre Zukunft bestimmen.",
+    "In deze editie onderzoeken we de veranderingen die onze wereld hebben gevormd en die haar toekomst bepalen.",
+    "Ebben a lapszámban azokat a változásokat vizsgáljuk, amelyek formálták világunkat, és amelyek meghatározzák a jövőjét.",
+    "Nesta edição, exploramos as mudanças que moldaram nosso mundo e aquelas que estão definindo seu futuro.",
+    "V tomto vydání zkoumáme změny, které utvářely náš svět, i ty, které určují jeho budoucnost.",
+    "이번 호에서는 오늘의 세계를 형성한 변화와 그 미래를 결정하는 변화를 살펴봅니다.",
+    "У цьому випуску ми досліджуємо зміни, які сформували наш світ, і ті, що визначають його майбутнє.",
+    "У овом издању истражујемо промене које су обликовале наш свет и оне које одређују његову будућност.",
+    "В този брой изследваме промените, оформили света ни, и онези, които определят бъдещето му.",
+    "Bu sayıda dünyamızı şekillendiren değişimleri ve geleceğini belirleyen dönüşümleri inceliyoruz.",
+    "本期，我们探索塑造世界的变化，以及正在决定其未来的变化。",
+    "در این شماره تغییراتی را بررسی می‌کنیم که جهان ما را شکل داده‌اند و آنهایی که آینده‌اش را رقم می‌زنند.",
+    "در این شماره تغییراتی را بررسی می‌کنیم که جهان ما را شکل داده‌اند و آنهایی که آینده‌اش را رقم می‌زنند.",
+    "في هذا العدد، نستكشف التغييرات التي شكّلت عالمنا، وتلك التي تحدّد مستقبله."
+  ],
+  [
+    "Pressure comes from all directions. Military pressure, economic pressure, pressure from the streets.",
+    "La presión llega desde todas las direcciones. Presión militar, presión económica, presión desde las calles.",
+    "La pression vient de toutes parts. Pression militaire, pression économique, pression de la rue.",
+    "Druck kommt aus allen Richtungen. Militärischer Druck, wirtschaftlicher Druck, Druck von der Straße.",
+    "Druk komt van alle kanten. Militaire druk, economische druk, druk vanuit de straat.",
+    "A nyomás minden irányból érkezik. Katonai nyomás, gazdasági nyomás, az utca nyomása.",
+    "A pressão vem de todas as direções. Pressão militar, pressão econômica, pressão das ruas.",
+    "Tlak přichází ze všech stran. Vojenský tlak, ekonomický tlak, tlak z ulic.",
+    "압력은 모든 방향에서 밀려옵니다. 군사적 압력, 경제적 압력, 거리에서 터져 나오는 압력.",
+    "Тиск надходить звідусіль. Військовий тиск, економічний тиск, тиск вулиці.",
+    "Притисак долази са свих страна. Војни притисак, економски притисак, притисак са улица.",
+    "Натискът идва отвсякъде. Военен натиск, икономически натиск, натиск от улицата.",
+    "Baskı her yönden gelir. Askerî baskı, ekonomik baskı, sokaktan gelen baskı.",
+    "压力来自四面八方。军事压力、经济压力、街头的压力。",
+    "فشار از هر سو می‌آید. فشار نظامی، فشار اقتصادی، فشار خیابان.",
+    "فشار از هر سو می‌آید. فشار نظامی، فشار اقتصادی، فشار خیابان.",
+    "تأتي الضغوط من كل اتجاه. ضغوط عسكرية، وضغوط اقتصادية، وضغوط من الشارع."
+  ],
+  [
+    "But its objective is always the same. Challenge the status quo in your direction.",
+    "Pero su objetivo siempre es el mismo: cuestionar el statu quo para orientar el cambio en la dirección que uno desea.",
+    "Mais son objectif reste toujours le même : remettre en cause le statu quo pour orienter le changement dans le sens souhaité.",
+    "Doch das Ziel ist immer dasselbe: den Status quo infrage zu stellen und die Entwicklung im eigenen Sinne zu beeinflussen.",
+    "Maar het doel is altijd hetzelfde: de status quo ter discussie stellen en verandering in de gewenste richting sturen.",
+    "A célja azonban mindig ugyanaz: megkérdőjelezni a fennálló rendet, és a kívánt irányba terelni a változást.",
+    "Mas seu objetivo é sempre o mesmo: desafiar o status quo para conduzir a mudança na direção desejada.",
+    "Jeho cíl je ale vždy stejný: zpochybnit status quo a nasměrovat změnu podle svých představ.",
+    "하지만 그 목적은 언제나 같습니다. 현상에 도전해 자신이 원하는 방향으로 바꾸는 것입니다.",
+    "Але його мета завжди одна: кинути виклик статус-кво й спрямувати зміни в бажаному напрямі.",
+    "Али његов циљ је увек исти: оспорити постојеће стање и усмерити промене у жељеном правцу.",
+    "Но целта му винаги е една и съща. Да оспори статуквото и да го промени в желаната посока.",
+    "Ama amacı hep aynıdır: statükoya meydan okuyup onu istediğiniz yöne çekmek.",
+    "但其目标始终相同：挑战现状，使其朝自己希望的方向改变。",
+    "اما هدفش همیشه یکی است. به چالش کشیدن وضع موجود در جهتی که خود می‌خواهید.",
+    "اما هدفش همیشه یکی است. به چالش کشیدن وضع موجود در جهتی که خود می‌خواهید.",
+    "لكن هدفها يظل واحدًا: تحدّي الوضع القائم لدفعه في الاتجاه الذي تريده."
+  ],
+  [
+    "In this edition, we explore the pressures that have shaped our world, and those reshaping it right now.",
+    "En esta edición, exploramos las presiones que han dado forma a nuestro mundo y las que lo están transformando ahora mismo.",
+    "Dans cette édition, nous explorons les pressions qui ont façonné notre monde et celles qui le transforment aujourd’hui.",
+    "In dieser Ausgabe erkunden wir die Kräfte, die unsere Welt unter Druck gesetzt und geprägt haben, und jene, die sie gerade verändern.",
+    "In deze editie onderzoeken we de druk die onze wereld heeft gevormd en de druk die haar op dit moment verandert.",
+    "Ebben a lapszámban azokat a nyomásokat vizsgáljuk, amelyek formálták világunkat, és amelyek éppen most alakítják át.",
+    "Nesta edição, exploramos as pressões que moldaram nosso mundo e aquelas que o estão transformando agora.",
+    "V tomto vydání zkoumáme tlaky, které utvářely náš svět, i ty, které jej právě teď přetvářejí.",
+    "이번 호에서는 오늘의 세계를 형성한 압력과 지금 이 순간 세계를 다시 바꾸고 있는 압력을 살펴봅니다.",
+    "У цьому випуску ми досліджуємо тиски, які сформували наш світ, і ті, що змінюють його просто зараз.",
+    "У овом издању истражујемо притиске који су обликовали наш свет и оне који га управо сада преобликују.",
+    "В този брой изследваме натиска, оформил света ни, и силите, които го преобразяват в момента.",
+    "Bu sayıda dünyamızı şekillendiren baskıları ve onu şu anda yeniden şekillendirenleri inceliyoruz.",
+    "本期，我们探索塑造世界的压力，以及此刻正在重塑世界的压力。",
+    "در این شماره فشارهایی را بررسی می‌کنیم که جهان ما را شکل داده‌اند و آنهایی که همین حالا آن را دگرگون می‌کنند.",
+    "در این شماره فشارهایی را بررسی می‌کنیم که جهان ما را شکل داده‌اند و آنهایی که همین حالا آن را دگرگون می‌کنند.",
+    "في هذا العدد، نستكشف الضغوط التي شكّلت عالمنا، وتلك التي تعيد تشكيله الآن."
+  ],
+  [
+    "Pressure creates choices. People must decide what to defend and what to leave behind.",
+    "La presión obliga a elegir. Las personas deben decidir qué defender y qué dejar atrás.",
+    "La pression impose des choix. Il faut décider ce que l’on veut défendre et ce que l’on est prêt à laisser derrière soi.",
+    "Druck zwingt zu Entscheidungen. Menschen müssen wählen, was sie verteidigen und was sie hinter sich lassen wollen.",
+    "Druk dwingt tot keuzes. Mensen moeten beslissen wat ze willen verdedigen en wat ze achter zich willen laten.",
+    "A nyomás döntések elé állít. El kell döntenünk, mit védünk meg, és mit hagyunk magunk mögött.",
+    "A pressão exige escolhas. As pessoas precisam decidir o que defender e o que deixar para trás.",
+    "Tlak nás staví před volby. Lidé se musí rozhodnout, co budou hájit a co nechají za sebou.",
+    "압력은 선택을 만들어냅니다. 사람들은 무엇을 지키고 무엇을 뒤에 남겨둘지 결정해야 합니다.",
+    "Тиск породжує вибір. Люди мають вирішити, що захищати, а що залишити позаду.",
+    "Притисак намеће изборе. Људи морају да одлуче шта ће бранити, а шта оставити иза себе.",
+    "Натискът създава избори. Хората трябва да решат какво да защитят и какво да оставят зад себе си.",
+    "Baskı, seçimler doğurur. İnsanlar neyi savunacaklarına ve neyi geride bırakacaklarına karar vermelidir.",
+    "压力带来选择。人们必须决定捍卫什么，又放下什么。",
+    "فشار انتخاب می‌آفریند. انسان‌ها باید تصمیم بگیرند از چه دفاع کنند و چه را پشت سر بگذارند.",
+    "فشار انتخاب می‌آفریند. انسان‌ها باید تصمیم بگیرند از چه دفاع کنند و چه را پشت سر بگذارند.",
+    "تفرض الضغوط خيارات. وعلى الناس أن يقرروا ما يدافعون عنه وما يتركونه وراءهم."
+  ],
+  [
+    "Politics and history are shaped as much by the paths we choose as by those we leave behind.",
+    "La política y la historia están marcadas tanto por los caminos que elegimos como por los que dejamos atrás.",
+    "La politique et l’histoire se construisent autant à travers les chemins que nous choisissons que ceux auxquels nous renonçons.",
+    "Politik und Geschichte werden ebenso von den Wegen geprägt, die wir einschlagen, wie von jenen, die wir nicht gehen.",
+    "Politiek en geschiedenis worden evenzeer gevormd door de wegen die we inslaan als door de wegen die we laten liggen.",
+    "A politikát és a történelmet éppúgy formálják a választott utak, mint azok, amelyekről lemondunk.",
+    "A política e a história são moldadas tanto pelos caminhos que escolhemos quanto por aqueles que deixamos para trás.",
+    "Politiku a dějiny utvářejí stejnou měrou cesty, které si zvolíme, i ty, jimiž se nevydáme.",
+    "정치와 역사는 우리가 선택한 길만큼이나 선택하지 않은 길에 의해서도 형성됩니다.",
+    "Політику й історію формують не лише шляхи, які ми обираємо, а й ті, від яких відмовляємося.",
+    "Политику и историју обликују како путеви које бирамо, тако и они од којих одустајемо.",
+    "Политиката и историята се оформят както от пътищата, които избираме, така и от онези, които оставяме зад себе си.",
+    "Siyaseti ve tarihi, seçtiğimiz yollar kadar geride bıraktığımız yollar da şekillendirir.",
+    "塑造政治与历史的，既有我们选择的道路，也有我们放弃的道路。",
+    "سیاست و تاریخ همان‌قدر که از مسیرهای انتخاب‌شده شکل می‌گیرند، از راه‌هایی که پشت سر می‌گذاریم نیز تأثیر می‌پذیرند.",
+    "سیاست و تاریخ همان‌قدر که از مسیرهای انتخاب‌شده شکل می‌گیرند، از راه‌هایی که پشت سر می‌گذاریم نیز تأثیر می‌پذیرند.",
+    "تتشكّل السياسة والتاريخ بالمسارات التي نختارها بقدر ما تتشكّلان بتلك التي نتركها خلفنا."
+  ],
+  [
+    "In this edition, we explore the choices that have shaped our world so far, and those that will define its future.",
+    "En esta edición, exploramos las decisiones que han dado forma a nuestro mundo hasta ahora y las que definirán su futuro.",
+    "Dans cette édition, nous explorons les choix qui ont façonné notre monde jusqu’ici et ceux qui définiront son avenir.",
+    "In dieser Ausgabe erkunden wir die Entscheidungen, die unsere Welt bisher geprägt haben, und jene, die ihre Zukunft bestimmen werden.",
+    "In deze editie onderzoeken we de keuzes die onze wereld tot nu toe hebben gevormd en die haar toekomst zullen bepalen.",
+    "Ebben a lapszámban azokat a döntéseket vizsgáljuk, amelyek eddig formálták világunkat, és amelyek meghatározzák majd a jövőjét.",
+    "Nesta edição, exploramos as escolhas que moldaram nosso mundo até aqui e aquelas que definirão seu futuro.",
+    "V tomto vydání zkoumáme rozhodnutí, která dosud utvářela náš svět, i ta, která určí jeho budoucnost.",
+    "이번 호에서는 지금까지 세계를 형성해 온 선택과 앞으로 그 미래를 결정할 선택을 살펴봅니다.",
+    "У цьому випуску ми досліджуємо вибори, які досі формували наш світ, і ті, що визначатимуть його майбутнє.",
+    "У овом издању истражујемо изборе који су до сада обликовали наш свет и оне који ће одредити његову будућност.",
+    "В този брой изследваме изборите, оформили света ни досега, и онези, които ще определят бъдещето му.",
+    "Bu sayıda bugüne kadar dünyamızı şekillendiren seçimleri ve geleceğini belirleyecek olanları inceliyoruz.",
+    "本期，我们探索迄今塑造世界的选择，以及将决定其未来的选择。",
+    "در این شماره انتخاب‌هایی را بررسی می‌کنیم که تاکنون جهان ما را شکل داده‌اند و آنهایی که آینده‌اش را تعیین خواهند کرد.",
+    "در این شماره انتخاب‌هایی را بررسی می‌کنیم که تاکنون جهان ما را شکل داده‌اند و آنهایی که آینده‌اش را تعیین خواهند کرد.",
+    "في هذا العدد، نستكشف الخيارات التي شكّلت عالمنا حتى الآن، وتلك التي ستحدّد مستقبله."
+  ],
+  [
+    "Politics is rarely black and white. Behind every headline lies a web of competing perspectives and hidden complexities.",
+    "La política rara vez es una cuestión de blanco o negro. Detrás de cada titular hay una trama de perspectivas contrapuestas y complejidades ocultas.",
+    "La politique est rarement toute noire ou toute blanche. Derrière chaque titre se cache un enchevêtrement de points de vue contradictoires et de complexités insoupçonnées.",
+    "Politik ist selten eine Frage von Schwarz oder Weiß. Hinter jeder Schlagzeile verbirgt sich ein Geflecht aus widerstreitenden Perspektiven und verborgenen Zusammenhängen.",
+    "Politiek is zelden zwart-wit. Achter elke kop gaat een web van botsende perspectieven en verborgen complexiteit schuil.",
+    "A politika ritkán fekete-fehér. Minden szalagcím mögött egymással versengő nézőpontok és rejtett összefüggések hálója húzódik.",
+    "A política raramente é preto no branco. Por trás de cada manchete há uma rede de perspectivas conflitantes e complexidades ocultas.",
+    "Politika je málokdy černobílá. Za každým titulkem se skrývá síť protichůdných pohledů a skrytých souvislostí.",
+    "정치는 좀처럼 흑백으로 나뉘지 않습니다. 모든 기사 제목 뒤에는 서로 맞서는 관점과 드러나지 않은 복잡한 사정이 얽혀 있습니다.",
+    "Політика рідко буває чорно-білою. За кожним заголовком ховається переплетіння суперечливих поглядів і прихованих складнощів.",
+    "Политика је ретко црно-бела. Иза сваког наслова крије се мрежа супротстављених перспектива и скривених сложености.",
+    "Политиката рядко е черно-бяла. Зад всяко заглавие стои мрежа от конкуриращи се гледни точки и скрити сложности.",
+    "Siyaset nadiren siyah beyazdır. Her manşetin ardında birbiriyle yarışan bakış açıları ve gizli karmaşıklıklardan oluşan bir ağ vardır.",
+    "政治很少非黑即白。每条新闻标题背后，都交织着相互竞争的视角和隐藏的复杂性。",
+    "سیاست به‌ندرت سیاه و سفید است. پشت هر تیتر، شبکه‌ای از دیدگاه‌های رقیب و پیچیدگی‌های پنهان قرار دارد.",
+    "سیاست به‌ندرت سیاه و سفید است. پشت هر تیتر، شبکه‌ای از دیدگاه‌های رقیب و پیچیدگی‌های پنهان قرار دارد.",
+    "نادرًا ما تكون السياسة أبيض وأسود. وراء كل عنوان إخباري شبكة من وجهات النظر المتنافسة والتعقيدات الخفية."
+  ],
+  [
+    "In this edition, we look beyond the obvious and question familiar narratives.",
+    "En esta edición, miramos más allá de lo evidente y cuestionamos los relatos que damos por sentados.",
+    "Dans cette édition, nous regardons au-delà des évidences et interrogeons les récits qui nous sont familiers.",
+    "In dieser Ausgabe blicken wir über das Offensichtliche hinaus und hinterfragen vertraute Erzählungen.",
+    "In deze editie kijken we verder dan het voor de hand liggende en stellen we vertrouwde verhalen ter discussie.",
+    "Ebben a lapszámban a nyilvánvalón túlra tekintünk, és megkérdőjelezzük a megszokott narratívákat.",
+    "Nesta edição, olhamos além do óbvio e questionamos narrativas familiares.",
+    "V tomto vydání se díváme za hranice zjevného a zpochybňujeme zažité příběhy.",
+    "이번 호에서는 눈에 보이는 사실 너머를 살펴보고 익숙한 서사에 의문을 던집니다.",
+    "У цьому випуску ми дивимося за межі очевидного й ставимо під сумнів звичні наративи.",
+    "У овом издању гледамо даље од очигледног и преиспитујемо познате наративе.",
+    "В този брой гледаме отвъд очевидното и поставяме под въпрос познатите разкази.",
+    "Bu sayıda görünenin ötesine bakıyor ve alışılmış anlatıları sorguluyoruz.",
+    "本期，我们超越表象，质疑耳熟能详的叙事。",
+    "در این شماره از بدیهیات فراتر می‌رویم و روایت‌های آشنا را به پرسش می‌کشیم.",
+    "در این شماره از بدیهیات فراتر می‌رویم و روایت‌های آشنا را به پرسش می‌کشیم.",
+    "في هذا العدد، نتجاوز الظاهر ونُسائل السرديات المألوفة."
+  ],
+  [
+    "We explore the nuances that make our world far more complicated, and interesting, than it first appears.",
+    "Exploramos los matices que hacen que nuestro mundo sea mucho más complejo e interesante de lo que parece a primera vista.",
+    "Nous explorons les nuances qui rendent notre monde bien plus complexe et intéressant qu’il n’y paraît.",
+    "Wir erkunden die Nuancen, die unsere Welt weit komplexer und interessanter machen, als sie auf den ersten Blick erscheint.",
+    "We onderzoeken de nuances die onze wereld veel ingewikkelder en interessanter maken dan ze op het eerste gezicht lijkt.",
+    "Azokat az árnyalatokat tárjuk fel, amelyektől világunk jóval összetettebb és érdekesebb, mint elsőre látszik.",
+    "Exploramos as nuances que tornam nosso mundo muito mais complexo e interessante do que parece à primeira vista.",
+    "Zkoumáme nuance, díky nimž je náš svět mnohem složitější a zajímavější, než se na první pohled zdá.",
+    "우리는 세상을 첫인상보다 훨씬 더 복잡하고 흥미롭게 만드는 미묘한 차이들을 탐구합니다.",
+    "Ми досліджуємо нюанси, які роблять наш світ значно складнішим і цікавішим, ніж здається на перший погляд.",
+    "Истражујемо нијансе које наш свет чине далеко сложенијим и занимљивијим него што се на први поглед чини.",
+    "Изследваме нюансите, които правят света ни много по-сложен и интересен, отколкото изглежда на пръв поглед.",
+    "Dünyamızı ilk bakışta göründüğünden çok daha karmaşık ve ilginç kılan nüansları inceliyoruz.",
+    "我们探索那些细微之处：正是它们让世界比乍看之下更加复杂，也更加有趣。",
+    "ظرافت‌هایی را بررسی می‌کنیم که جهان ما را بسیار پیچیده‌تر و جذاب‌تر از آنچه در نگاه نخست به نظر می‌رسد می‌سازند.",
+    "ظرافت‌هایی را بررسی می‌کنیم که جهان ما را بسیار پیچیده‌تر و جذاب‌تر از آنچه در نگاه نخست به نظر می‌رسد می‌سازند.",
+    "نستكشف الفروق الدقيقة التي تجعل عالمنا أكثر تعقيدًا وإثارة للاهتمام بكثير مما يبدو للوهلة الأولى."
+  ],
+  [
+    "Human Rights",
+    "Derechos humanos",
+    "Droits humains",
+    "Menschenrechte",
+    "Mensenrechten",
+    "Emberi jogok",
+    "Direitos humanos",
+    "Lidská práva",
+    "인권",
+    "Права людини",
+    "Људска права",
+    "Човешки права",
+    "İnsan Hakları",
+    "人权",
+    "حقوق بشر",
+    "حقوق بشر",
+    "حقوق الإنسان"
+  ],
+  [
+    "Social Media",
+    "Redes sociales",
+    "Réseaux sociaux",
+    "Soziale Medien",
+    "Sociale media",
+    "Közösségi média",
+    "Redes sociais",
+    "Sociální sítě",
+    "소셜 미디어",
+    "Соціальні мережі",
+    "Друштвене мреже",
+    "Социални медии",
+    "Sosyal Medya",
+    "社交媒体",
+    "شبکه‌های اجتماعی",
+    "شبکه‌های اجتماعی",
+    "وسائل التواصل الاجتماعي"
+  ],
+  [
+    "New articles, new editions, and occasional announcements. Direct to your inbox.",
+    "Nuevos artículos, nuevas ediciones y algún anuncio ocasional. Directamente en tu bandeja de entrada.",
+    "De nouveaux articles, de nouvelles éditions et quelques annonces occasionnelles. Directement dans votre boîte mail.",
+    "Neue Artikel, neue Ausgaben und gelegentliche Mitteilungen. Direkt in Ihr Postfach.",
+    "Nieuwe artikelen, nieuwe edities en af en toe een aankondiging. Rechtstreeks in je inbox.",
+    "Új cikkek, új lapszámok és időnként közlemények. Közvetlenül a postaládájába.",
+    "Novos artigos, novas edições e comunicados ocasionais. Diretamente na sua caixa de entrada.",
+    "Nové články, nová vydání a příležitostná oznámení. Přímo do vaší e-mailové schránky.",
+    "새 기사와 새 호, 그리고 가끔 전하는 소식을 이메일로 바로 받아보세요.",
+    "Нові статті, нові випуски й час від часу оголошення — безпосередньо у вашу поштову скриньку.",
+    "Нови чланци, нова издања и повремена обавештења. Директно у ваше пријемно сандуче.",
+    "Нови статии, нови броеве и понякога съобщения. Директно в пощата ви.",
+    "Yeni yazılar, yeni sayılar ve zaman zaman duyurular. Doğrudan e-posta kutunuza.",
+    "新文章、新刊和不定期公告，直接发送至您的邮箱。",
+    "مقاله‌های تازه، شماره‌های جدید و گاه خبرهایی از نشریه، مستقیم به صندوق ایمیل شما.",
+    "مقاله‌های تازه، شماره‌های جدید و گاهی اطلاعیه‌ها، مستقیم به ایمیل شما.",
+    "مقالات وأعداد جديدة وإعلانات من حين لآخر، مباشرة إلى بريدك الإلكتروني."
+  ],
+  [
+    "Get updates",
+    "Recibir novedades",
+    "Recevoir les nouveautés",
+    "Neuigkeiten erhalten",
+    "Ontvang updates",
+    "Értesítések kérése",
+    "Receber novidades",
+    "Odebírat novinky",
+    "새 소식 받기",
+    "Отримувати новини",
+    "Примајте новости",
+    "Получавайте новини",
+    "Güncellemeleri al",
+    "接收更新",
+    "دریافت خبرها",
+    "دریافت تازه‌ها",
+    "تلقّي المستجدات"
+  ],
+  [
+    "View stories",
+    "Ver artículos",
+    "Voir les articles",
+    "Artikel ansehen",
+    "Bekijk artikelen",
+    "Cikkek megtekintése",
+    "Ver artigos",
+    "Zobrazit články",
+    "기사 보기",
+    "Переглянути статті",
+    "Погледајте текстове",
+    "Вижте материалите",
+    "Yazıları görüntüle",
+    "查看报道",
+    "مشاهدهٔ گزارش‌ها",
+    "مشاهدهٔ گزارش‌ها",
+    "عرض المقالات"
+  ],
+  [
+    "Video",
+    "Vídeo",
+    "Vidéo",
+    "Video",
+    "Video",
+    "Videó",
+    "Vídeo",
+    "Video",
+    "동영상",
+    "Відео",
+    "Видео",
+    "Видео",
+    "Video",
+    "视频",
+    "ویدئو",
+    "ویدئو",
+    "فيديو"
+  ],
+  [
+    "Load world map",
+    "Cargar el mapa del mundo",
+    "Charger la carte du monde",
+    "Weltkarte laden",
+    "Wereldkaart laden",
+    "Világtérkép betöltése",
+    "Carregar mapa-múndi",
+    "Načíst mapu světa",
+    "세계 지도 불러오기",
+    "Завантажити карту світу",
+    "Учитајте карту света",
+    "Заредете картата на света",
+    "Dünya haritasını yükle",
+    "加载世界地图",
+    "بارگذاری نقشهٔ جهان",
+    "بارگذاری نقشهٔ جهان",
+    "تحميل خريطة العالم"
+  ],
+  [
+    "Link copied",
+    "Enlace copiado",
+    "Lien copié",
+    "Link kopiert",
+    "Link gekopieerd",
+    "Hivatkozás másolva",
+    "Link copiado",
+    "Odkaz zkopírován",
+    "링크가 복사되었습니다",
+    "Посилання скопійовано",
+    "Линк је копиран",
+    "Връзката е копирана",
+    "Bağlantı kopyalandı",
+    "链接已复制",
+    "پیوند کپی شد",
+    "پیوند کاپی شد",
+    "تم نسخ الرابط"
   ]
 ];

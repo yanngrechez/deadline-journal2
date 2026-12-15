@@ -64,3 +64,8 @@ html[lang="ko"] .body,html[lang="ko"] .headline,html[lang="ko"] .article-page h1
 .article-page:lang(zh-CN) .body,.article-page:lang(zh-CN) h1{hyphens:none;line-break:strict;word-break:normal;letter-spacing:normal}
 
 .article-page[dir="rtl"] h1{line-height:1.35!important}
+
+/* Global non-Latin reading typography, without changing map coordinates or the masthead. */
+html:is([lang="fa"],[lang="fa-AF"],[lang="ar"]) :is(.headline,.region-head h1,.country-head h1,.about-grid h1,.mission h2,.search-result h3,.edition-description){font-family:Tahoma,Arial,sans-serif;letter-spacing:normal;line-height:1.45}
+html:is([lang="fa"],[lang="fa-AF"],[lang="ar"]) :is(.slogan,.kicker,.meta,.utility,.nav a,.article-kicker){letter-spacing:normal}
+html:is([lang="zh-CN"],[lang="ko"]) :is(.headline,.region-head h1,.country-head h1,.about-grid h1,.mission h2,.search-result h3){letter-spacing:normal;line-height:1.25;word-break:normal}
