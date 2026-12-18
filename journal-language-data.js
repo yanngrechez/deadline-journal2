@@ -2848,5 +2848,43 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "شماره‌های منتشرشده",
     "شماره‌های نشرشده",
     "الأعداد المنشورة"
+  ],
+  [
+    "Previous editions",
+    "Ediciones anteriores",
+    "Numéros précédents",
+    "Vorherige Ausgaben",
+    "Vorige edities",
+    "Korábbi lapszámok",
+    "Edições anteriores",
+    "Předchozí čísla",
+    "이전 호",
+    "Попередні випуски",
+    "Претходни бројеви",
+    "Предишни броеве",
+    "Önceki sayılar",
+    "前面的期刊",
+    "شماره‌های پیشین",
+    "شماره‌های پیشین",
+    "الأعداد السابقة"
+  ],
+  [
+    "Next editions",
+    "Ediciones siguientes",
+    "Numéros suivants",
+    "Nächste Ausgaben",
+    "Volgende edities",
+    "Következő lapszámok",
+    "Próximas edições",
+    "Následující čísla",
+    "다음 호",
+    "Наступні випуски",
+    "Следећи бројеви",
+    "Следващи броеве",
+    "Sonraki sayılar",
+    "后面的期刊",
+    "شماره‌های بعدی",
+    "شماره‌های بعدی",
+    "الأعداد التالية"
   ]
 ];

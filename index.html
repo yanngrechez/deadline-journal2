@@ -22,7 +22,7 @@
 </div></section>
 <section class="coverage-map-section" id="latest"><div class="container section"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div><dl class="journal-stats" id="journalStats"></dl></div></section>
 <section class="worth-reading-section" id="worthReadingSection"></section>
-<section class="editions-section" id="editions"><div class="container section"><h2 class="section-title"><span>Editions</span><small>The journal, issue by issue</small></h2><div class="editions-gallery" id="editionsGallery"></div></div></section>
+<section class="editions-section" id="editions"><div class="container section"><div class="edition-shelf-heading"><h2 class="section-title"><span id="editionsHeading">Editions</span><small>The journal, issue by issue</small></h2><div class="edition-shelf-controls" hidden><button type="button" data-edition-page="previous" aria-label="Previous editions" aria-controls="editionsGallery" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" data-edition-page="next" aria-label="Next editions" aria-controls="editionsGallery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div><div class="editions-gallery" role="region" aria-labelledby="editionsHeading" tabindex="0" id="editionsGallery"></div></div></section>
 <section class="container mission"><h2>Politics from the people closest to it.</h2><div><p>Deadline Journal is a student-led publication that gives young writers a platform to highlight political developments in their own communities that they believe deserve greater, or different, attention.</p><p>We prioritize proximity. Political issues are best understood through local context, lived knowledge, and personal stories.</p><a class="cta" href="/write">Write for Deadline Journal</a></div></section>
 </main>
 <footer class="footer container"><div class="footer-top"><div class="footer-brand">Deadline Journal</div><div class="footer-note">A student-led international journal told by people with a direct connection to the topics they cover.</div></div></footer>
@@ -143,6 +143,41 @@ if('IntersectionObserver' in window){
   if(entries.some(entry=>entry.isIntersecting)){mapObserver.disconnect();loadWorldMap();}
  },{rootMargin:'500px 0px'});mapObserver.observe(mapShell);
 }else loadWorldMap();
+
+// Edition shelf: native horizontal gestures, with optional buttons that page a
+// full visible group. Vertical scrolling is left to the browser.
+(()=>{
+ const gallery=document.getElementById('editionsGallery');
+ const controls=document.querySelector('.edition-shelf-controls');
+ if(!gallery||!controls)return;
+ const previous=controls.querySelector('[data-edition-page="previous"]');
+ const next=controls.querySelector('[data-edition-page="next"]');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=null;
+ function update(){
+  frame=null;
+  const end=Math.max(0,gallery.scrollWidth-gallery.clientWidth);
+  controls.hidden=end<2;
+  previous.disabled=gallery.scrollLeft<2;
+  next.disabled=gallery.scrollLeft>=end-2;
+ }
+ function schedule(){if(frame===null)frame=requestAnimationFrame(update)}
+ function page(direction){
+  const card=gallery.firstElementChild;
+  if(!card)return;
+  const gap=parseFloat(getComputedStyle(gallery).columnGap)||0;
+  const stride=card.getBoundingClientRect().width+gap;
+  const visible=Math.max(1,Math.floor((gallery.clientWidth+gap+1)/stride));
+  gallery.scrollBy({left:direction*visible*stride,behavior:motion.matches?'auto':'smooth'});
+ }
+ previous.addEventListener('click',()=>page(-1));
+ next.addEventListener('click',()=>page(1));
+ gallery.addEventListener('scroll',schedule,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(gallery);
+ else window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('pageshow',schedule);
+ update();
+})();
 
 // A single short count-up when the totals enter view; final totals remain in the
 // HTML for no-script readers and assistive technology throughout the animation.
