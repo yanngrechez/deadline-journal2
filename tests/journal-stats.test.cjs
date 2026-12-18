@@ -30,20 +30,30 @@ test('homepage contains final accurate totals below the map before Worth reading
 
 function animation(reduced=false){
  const source=fs.readFileSync(path.join(root,'index.html'),'utf8').split('// A single short count-up when the totals enter view; final totals remain in the')[1].split('</script>')[0];
- const numbers=[36,29,4].map(n=>({dataset:{count:String(n)},textContent:String(n)}));
+ const classes=()=>{const values=new Set();return {add:(...names)=>names.forEach(n=>values.add(n)),remove:(...names)=>names.forEach(n=>values.delete(n)),contains:name=>values.has(name)}};
+ const cards=[0,1,2].map(()=>({classList:classes()}));
+ const row={classList:classes()};
+ const numbers=[37,29,4].map((n,index)=>({dataset:{count:String(n)},textContent:String(n),closest:()=>cards[index]}));
+ row.querySelectorAll=()=>numbers;
  const frames=new Map();let sequence=0,intersect;
  const motion={matches:reduced,addEventListener(){}};
- const context={document:{hidden:false,getElementById:()=>({querySelectorAll:()=>numbers}),addEventListener(){}},window:{IntersectionObserver:true,addEventListener(){}},matchMedia:()=>motion,IntersectionObserver:class{constructor(callback){intersect=callback}observe(){}disconnect(){}},requestAnimationFrame:callback=>{frames.set(++sequence,callback);return sequence},cancelAnimationFrame:id=>frames.delete(id)};
+ const context={document:{hidden:false,getElementById:()=>row,addEventListener(){}},window:{IntersectionObserver:true,addEventListener(){}},matchMedia:()=>motion,IntersectionObserver:class{constructor(callback){intersect=callback}observe(){}disconnect(){}},requestAnimationFrame:callback=>{frames.set(++sequence,callback);return sequence},cancelAnimationFrame:id=>frames.delete(id)};
  vm.runInNewContext(source,context);
- return {numbers,frames,enter:()=>intersect([{isIntersecting:true}]),step:time=>{const callbacks=[...frames.values()];frames.clear();callbacks.forEach(callback=>callback(time));}};
+ return {numbers,cards,row,frames,enter:()=>intersect([{isIntersecting:true}]),step:time=>{const callbacks=[...frames.values()];frames.clear();callbacks.forEach(callback=>callback(time));}};
 }
-test('count-up runs only on entry, progresses to the true totals and does not repeat on scrolling',()=>{
- const a=animation();assert.deepEqual(a.numbers.map(x=>x.textContent),['36','29','4']);assert.equal(a.frames.size,0);
- a.enter();a.step(0);assert.deepEqual(a.numbers.map(x=>x.textContent),['0','0','0']);
- a.step(475);assert(Number(a.numbers[0].textContent)>0&&Number(a.numbers[0].textContent)<36);
- a.step(950);assert.deepEqual(a.numbers.map(x=>x.textContent),['36','29','4']);assert.equal(a.frames.size,0);
+test('totals build individually in order and do not replay when scrolling back',()=>{
+ const a=animation();const values=()=>a.numbers.map(x=>x.textContent);
+ assert.deepEqual(values(),['37','29','4']);assert.equal(a.frames.size,0);
+ a.enter();a.step(0);assert.deepEqual(values(),['0','0','0']);
+ a.step(600);assert(Number(values()[0])>0&&Number(values()[0])<37);assert.deepEqual(values().slice(1),['0','0']);
+ assert(a.cards[0].classList.contains('is-active'));assert(!a.cards[1].classList.contains('is-active'));
+ a.step(1200);assert.deepEqual(values(),['37','0','0']);assert(a.cards[0].classList.contains('is-complete'));
+ a.step(1800);assert.equal(values()[0],'37');assert(Number(values()[1])>0&&Number(values()[1])<29);assert.equal(values()[2],'0');
+ a.step(2420);assert.deepEqual(values(),['37','29','0']);
+ a.step(2700);assert.equal(values()[0],'37');assert.equal(values()[1],'29');assert(Number(values()[2])>0&&Number(values()[2])<4);
+ a.step(3390);assert.deepEqual(values(),['37','29','4']);assert.equal(a.frames.size,0);assert(!a.row.classList.contains('is-counting'));
  a.enter();assert.equal(a.frames.size,0);
 });
 test('reduced motion presents the final totals immediately without scheduling animation',()=>{
- const a=animation(true);assert.deepEqual(a.numbers.map(x=>x.textContent),['36','29','4']);assert.equal(a.frames.size,0);
+ const a=animation(true);assert.deepEqual(a.numbers.map(x=>x.textContent),['37','29','4']);assert.equal(a.frames.size,0);
 });

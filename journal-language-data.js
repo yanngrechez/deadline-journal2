@@ -2886,5 +2886,43 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "شماره‌های بعدی",
     "شماره‌های بعدی",
     "الأعداد التالية"
+  ],
+  [
+    "The journal, in numbers",
+    "El journal, en cifras",
+    "Le journal en chiffres",
+    "Das Journal in Zahlen",
+    "Het journal in cijfers",
+    "A folyóirat számokban",
+    "O journal em números",
+    "Časopis v číslech",
+    "숫자로 보는 저널",
+    "Журнал у цифрах",
+    "Журнал у бројкама",
+    "Журналът в числа",
+    "Rakamlarla dergi",
+    "用数字看期刊",
+    "ژورنال به روایت اعداد",
+    "ژورنال به روایت ارقام",
+    "المجلة بالأرقام"
+  ],
+  [
+    "Local voices. Global reach.",
+    "Voces locales. Alcance global.",
+    "Des voix locales. Une portée mondiale.",
+    "Lokale Stimmen. Globale Reichweite.",
+    "Lokale stemmen. Wereldwijd bereik.",
+    "Helyi hangok. Globális hatás.",
+    "Vozes locais. Alcance global.",
+    "Místní hlasy. Globální dosah.",
+    "지역의 목소리, 세계로.",
+    "Місцеві голоси. Глобальне охоплення.",
+    "Локални гласови. Глобални домет.",
+    "Местни гласове. Глобален обхват.",
+    "Yerel sesler. Küresel erişim.",
+    "立足本地，传遍全球。",
+    "صداهای محلی. بازتاب جهانی.",
+    "صداهای محلی. بازتاب جهانی.",
+    "أصوات محلية. صدى عالمي."
   ]
 ];
