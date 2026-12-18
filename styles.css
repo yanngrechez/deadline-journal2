@@ -604,3 +604,17 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
 [data-transition-boot] .page-transition-atlas :is(circle,ellipse,path){animation:none;stroke-dashoffset:0}
 @keyframes atlas-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.page-transition-atlas{display:none}}
+
+/* A quiet editorial scorecard, aligned beneath the map at every screen size. */
+.journal-stats{scroll-margin-top:70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px;margin:32px auto 0;padding-top:26px;border-top:1px solid var(--rule);gap:0;text-align:center}
+.journal-stat{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;padding:0 16px}
+.journal-stat+.journal-stat{border-inline-start:1px solid var(--rule)}
+.journal-stat dt{order:2;margin-top:8px;font:700 11px/1.5 Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere}
+.journal-stat dd{margin:0;color:var(--purple);font:clamp(42px,5vw,64px)/1.05 Georgia,serif;font-variant-numeric:tabular-nums}
+.journal-stat-number{display:block;min-height:1.05em}
+@media(max-width:700px){
+ .journal-stats{margin-top:24px;padding-top:20px}
+ .journal-stat{padding:0 9px}
+ .journal-stat dd{font-size:clamp(36px,10vw,46px)}
+ .journal-stat dt{font-size:11px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none;margin-top:7px}
+}

@@ -20,7 +20,7 @@
   <div class="top-col" id="middleColumn"></div>
   <div class="top-col" id="railColumn"></div>
 </div></section>
-<section class="coverage-map-section" id="latest"><div class="container section"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div></div></section>
+<section class="coverage-map-section" id="latest"><div class="container section"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div><dl class="journal-stats" id="journalStats"></dl></div></section>
 <section class="worth-reading-section" id="worthReadingSection"></section>
 <section class="editions-section" id="editions"><div class="container section"><h2 class="section-title"><span>Editions</span><small>The journal, issue by issue</small></h2><div class="editions-gallery" id="editionsGallery"></div></div></section>
 <section class="container mission"><h2>Politics from the people closest to it.</h2><div><p>Deadline Journal is a student-led publication that gives young writers a platform to highlight political developments in their own communities that they believe deserve greater, or different, attention.</p><p>We prioritize proximity. Political issues are best understood through local context, lived knowledge, and personal stories.</p><a class="cta" href="/write">Write for Deadline Journal</a></div></section>
@@ -144,4 +144,51 @@ if('IntersectionObserver' in window){
  },{rootMargin:'500px 0px'});mapObserver.observe(mapShell);
 }else loadWorldMap();
 
+// A single short count-up when the totals enter view; final totals remain in the
+// HTML for no-script readers and assistive technology throughout the animation.
+(()=>{
+ const row=document.getElementById('journalStats');
+ if(!row)return;
+ const numbers=[...row.querySelectorAll('[data-count]')];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=null,observer=null,started=false;
+ const finish=()=>{
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=null;
+  numbers.forEach(number=>{number.textContent=number.dataset.count});
+ };
+ function start(){
+  if(started)return;
+  started=true;
+  observer?.disconnect();
+  if(motion.matches||document.hidden){finish();return;}
+  const duration=950;
+  let first;
+  function tick(now){
+   first??=now;
+   const progress=Math.min(1,(now-first)/duration);
+   const eased=1-Math.pow(1-progress,3);
+   numbers.forEach(number=>{
+    const value=String(Math.round(Number(number.dataset.count)*eased));
+    if(number.textContent!==value)number.textContent=value;
+   });
+   if(progress<1)frame=requestAnimationFrame(tick);else finish();
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function observe(){
+  if(motion.matches||!('IntersectionObserver' in window)){finish();return;}
+  observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))start();
+  },{threshold:.35});
+  observer.observe(row);
+ }
+ motion.addEventListener('change',()=>{if(motion.matches){observer?.disconnect();finish()}else if(!started)observe()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)finish()});
+ window.addEventListener('pagehide',()=>{observer?.disconnect();finish()});
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted){started=false;observe()}
+ });
+ observe();
+})();
 </script></body></html>
