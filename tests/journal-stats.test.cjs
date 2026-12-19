@@ -26,14 +26,14 @@ test('homepage contains final accurate totals below the map before Worth reading
  assert(html.indexOf('id="journalStats"')>html.indexOf('id="worldMapShell"'));
  assert(html.indexOf('id="journalStats"')<html.indexOf('id="worthReadingSection"'));
  for(const count of Object.values(totals))assert(html.includes(`data-count="${count}"`));
- assert(html.includes('>Authors</dt>'));assert(html.includes('>Page views</dt>'));
- assert(html.includes('Local Voices, Global Audience'));assert(!html.includes('The journal, in numbers'));
+ assert(html.includes('>Articles</dt>'));assert(html.includes('>Authors</dt>'));assert(html.includes('>Page views</dt>'));
+ assert(html.replace(/<\/?em>/g,'').includes('Local Voices, Global Audience'));assert(!html.includes('The journal, in numbers'));
  assert(html.includes('data-page-views-label translate="no">2,300+</span>'));
 });
 
 function animation(reduced=false,withViews=false,newTotal=2400){
  const source=fs.readFileSync(path.join(root,'index.html'),'utf8').split('// A single short count-up when the totals enter view; final totals remain in the')[1].split('</script>')[0];
- const classes=()=>{const values=new Set();return {add:(...names)=>names.forEach(n=>values.add(n)),remove:(...names)=>names.forEach(n=>values.delete(n)),contains:name=>values.has(name)}};
+ const classes=()=>{const values=new Set();return {add:(...names)=>names.forEach(n=>values.add(n)),remove:(...names)=>names.forEach(n=>values.delete(n)),toggle:(name,on)=>on?values.add(name):values.delete(name),contains:name=>values.has(name)}};
  const cards=[0,1,2].map(()=>({classList:classes()}));
  const row={classList:classes()};
  const numbers=[37,29,2300].map((n,index)=>({dataset:{count:String(n)},textContent:String(n),closest:()=>cards[index]}));
@@ -68,5 +68,8 @@ test('automatic readership refresh updates both the animated target and accessib
  const a=animation(false,true);const options=await a.refresh();assert.equal(options.credentials,'omit');
  assert.equal(a.numbers[2].dataset.count,'2400');assert.equal(a.numbers[2].textContent,'2,400');assert.equal(a.accessible.textContent,'2,400+');
  a.enter();a.step(0);a.step(3390);assert.equal(a.numbers[2].textContent,'2,400');
+ const growing=animation(false,true,10000);
+ growing.enter();growing.step(0);growing.step(2700);await growing.refresh();growing.step(3390);
+ assert.equal(growing.numbers[2].textContent,'10,000');assert.equal(growing.accessible.textContent,'10,000+');
  const bad=animation(false,true,2451);await bad.refresh();assert.equal(bad.numbers[2].dataset.count,'2300');
 });
