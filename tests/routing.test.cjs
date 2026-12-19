@@ -87,6 +87,7 @@ test('new CMS articles generate automatically; draft, reserved, invalid and dupl
     fs.writeFileSync(path.join(fixture,'media/test-clip.mp4'),'fixture video file');
     fs.mkdirSync(path.join(fixture,'content/articles'),{recursive:true});
     fs.cpSync(path.join(root,'content/editions'),path.join(fixture,'content/editions'),{recursive:true});
+    fs.copyFileSync(path.join(root,'content/readership.json'),path.join(fixture,'content/readership.json'));
     fs.writeFileSync(path.join(fixture,'content/front-cover.json'),'{}');
     fs.writeFileSync(path.join(fixture,'content/worth-reading.json'),'{}');
     fs.writeFileSync(path.join(fixture,'content/related-articles.json'),'{}');

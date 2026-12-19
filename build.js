@@ -215,7 +215,7 @@ fs.writeFileSync(path.join(dist,'_headers'),'/static/*\n  Cache-Control: public,
 const manifest=articles.map(({slug})=>({slug}));
 fs.mkdirSync(path.join(root,'.cloudflare'),{recursive:true});
 const workerRoutes=fs.readFileSync(path.join(root,'routes.js'),'utf8').replace("typeof module==='object'&&module.exports?require('./countries-data.js'):root.DEADLINE_COUNTRIES",'root.DEADLINE_COUNTRIES').replace("  if(typeof module==='object'&&module.exports)module.exports=routes;\n",'');
-fs.writeFileSync(path.join(root,'.cloudflare/worker.mjs'),'globalThis.DEADLINE_COUNTRIES='+JSON.stringify(countries)+';\n'+workerRoutes+'\nconst publishedRoutes='+JSON.stringify(manifest)+';\n'+fs.readFileSync(path.join(root,'cloudflare-worker.js'),'utf8'));
+fs.writeFileSync(path.join(root,'.cloudflare/worker.mjs'),'globalThis.DEADLINE_COUNTRIES='+JSON.stringify(countries)+';\n'+workerRoutes+'\nconst publishedRoutes='+JSON.stringify(manifest)+';\n'+'\nconst readershipConfig='+JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,'content/readership.json'),'utf8')))+';\n'+fs.readFileSync(path.join(root,'readership-worker.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'cloudflare-worker.js'),'utf8'));
 
 // Only useful, indexable canonical pages belong in the sitemap. Coverage
 // automatically makes a country/region eligible on the next CMS publish.

@@ -20,7 +20,7 @@
   <div class="top-col" id="middleColumn"></div>
   <div class="top-col" id="railColumn"></div>
 </div></section>
-<section class="coverage-map-section" id="latest"><div class="container section"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div><div class="journal-stats-panel" role="region" aria-labelledby="journalStatsHeading"><div class="journal-stats-heading"><p class="kicker">The journal, in numbers</p><h2 id="journalStatsHeading">Local voices. Global reach.</h2></div><dl class="journal-stats" id="journalStats"></dl></div></div></section>
+<section class="coverage-map-section" id="latest"><div class="container section"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div><div class="journal-stats-panel" role="region" aria-labelledby="journalStatsHeading"><div class="journal-stats-heading"><h2 id="journalStatsHeading">Local Voices, Global Audience</h2></div><dl class="journal-stats" id="journalStats"></dl></div></div></section>
 <section class="worth-reading-section" id="worthReadingSection"></section>
 <section class="editions-section" id="editions"><div class="container section"><div class="edition-shelf-heading"><h2 class="section-title"><span id="editionsHeading">Editions</span><small>The journal, issue by issue</small></h2><div class="edition-shelf-controls" hidden><button type="button" data-edition-page="previous" aria-label="Previous editions" aria-controls="editionsGallery" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" data-edition-page="next" aria-label="Next editions" aria-controls="editionsGallery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div><div class="editions-gallery" role="region" aria-labelledby="editionsHeading" tabindex="0" id="editionsGallery"></div></div></section>
 <section class="container mission"><h2>Politics from the people closest to it.</h2><div><p>Deadline Journal is a student-led publication that gives young writers a platform to highlight political developments in their own communities that they believe deserve greater, or different, attention.</p><p>We prioritize proximity. Political issues are best understood through local context, lived knowledge, and personal stories.</p><a class="cta" href="/write">Write for Deadline Journal</a></div></section>
@@ -187,12 +187,33 @@ if('IntersectionObserver' in window){
  const numbers=[...row.querySelectorAll('[data-count]')];
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const cards=numbers.map(number=>number.closest('.journal-stat'));
+ const formatter=new Intl.NumberFormat('en-GB');
+ const format=value=>formatter.format(Number(value));
+ const views=row.querySelector('[data-page-views]');
+ let readershipLoad;
+ function refreshReadership(){
+  if(!views||readershipLoad)return;
+  readershipLoad=fetch('/api/readership',{credentials:'omit',signal:AbortSignal.timeout(5500)}).then(response=>{
+   if(!response.ok)throw Error('Readership unavailable');return response.json();
+  }).then(data=>{
+   if(!Number.isSafeInteger(data.page_views)||data.page_views<0||data.page_views%100!==0)return;
+   const total=Math.max(Number(views.dataset.count),data.page_views);
+   views.dataset.count=String(total);
+   const label=row.querySelector('[data-page-views-label]');if(label)label.textContent=format(total)+'+';
+   if(!started||views.closest('.journal-stat').classList.contains('is-complete'))views.textContent=format(total);
+  }).catch(()=>{});
+ }
+ if(views){
+  if('IntersectionObserver' in window){
+   const prefetch=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){prefetch.disconnect();refreshReadership()}},{rootMargin:'700px 0px'});prefetch.observe(row);
+  }else refreshReadership();
+ }
  let frame=null,observer=null,started=false;
  const finish=()=>{
   if(frame!==null)cancelAnimationFrame(frame);
   frame=null;
   numbers.forEach((number,index)=>{
-   number.textContent=number.dataset.count;
+   number.textContent=format(number.dataset.count);
    cards[index].classList.remove('is-active');
    cards[index].classList.add('is-complete');
   });
@@ -219,7 +240,7 @@ if('IntersectionObserver' in window){
    first??=now;
    const elapsed=now-first;
    while(stage<numbers.length&&elapsed>=timing[stage].end){
-    numbers[stage].textContent=numbers[stage].dataset.count;
+    numbers[stage].textContent=format(numbers[stage].dataset.count);
     cards[stage].classList.remove('is-active');
     cards[stage].classList.add('is-complete');
     stage++;
@@ -230,7 +251,7 @@ if('IntersectionObserver' in window){
     if(active!==stage){cards[stage].classList.add('is-active');active=stage;}
     const progress=Math.min(1,(elapsed-beat.start)/beat.duration);
     const eased=1-Math.pow(1-progress,3);
-    const value=String(Math.round(Number(numbers[stage].dataset.count)*eased));
+    const value=format(Math.round(Number(numbers[stage].dataset.count)*eased));
     if(numbers[stage].textContent!==value)numbers[stage].textContent=value;
    }
    frame=requestAnimationFrame(tick);

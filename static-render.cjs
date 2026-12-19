@@ -80,10 +80,11 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     const mediumStory = article => `<article class="medium-story"><a href="${escapeHtml(articleUrl(article))}">${heroImage(article, {alt:article.hero_alt || article.hero_caption || article.title, lazy:true, sizes:'(max-width: 700px) calc(100vw - 36px), (max-width: 1320px) calc(24.69vw - 27.66px), 299px'})}</a><div class="kicker">${articleMeta(article)}</div><a href="${escapeHtml(articleUrl(article))}"><h3 class="headline">${escapeHtml(article.title)}</h3></a><p class="dek">${escapeHtml(article.dek)}</p><div class="byline">${escapeHtml(article.author)}</div></article>`;
     const middleColumn = mids.map(mediumStory).join('');
     const railColumn = (extra ? mediumStory(extra) : '') + '<div class="headlines-under">' + rails.map(article => `<a class="rail-story" href="${escapeHtml(articleUrl(article))}"><h3 class="headline">${escapeHtml(article.title)}</h3><div class="meta">${articleMeta(article)} | ${escapeHtml(article.author)}</div></a>`).join('') + '</div>';
-    const totals = require('./journal-stats.cjs').journalStats(articles, editions);
-    const journalStats = [['articles','Articles published'],['contributors','Contributors'],['editions','Editions published']].map(([key,label]) => {
+    const totals = require('./journal-stats.cjs').journalStats(articles);
+    const journalStats = [['articles','Articles published'],['authors','Authors'],['pageViews','Page views']].map(([key,label]) => {
       const value = totals[key];
-      return `<div class="journal-stat"><dt>${label}</dt><dd><span class="journal-stat-number" data-count="${value}" translate="no" aria-hidden="true">${value}</span><span class="visually-hidden" translate="no">${value}</span></dd></div>`;
+      const views=key==='pageViews',display=value.toLocaleString('en-GB');
+      return `<div class="journal-stat${views?' is-page-views':''}"><dt>${label}</dt><dd><span class="journal-stat-number" data-count="${value}"${views?' data-page-views':''} translate="no" aria-hidden="true">${display}</span>${views?'<span class="journal-stat-plus" aria-hidden="true">+</span>':''}<span class="visually-hidden"${views?' data-page-views-label':''} translate="no">${display}${views?'+':''}</span></dd></div>`;
     }).join('');
     return {heroColumn, middleColumn, railColumn, journalStats, editionsGallery:editionGallery(), worthReadingSection:worthReading.length?`<div class="container section"><h2 class="section-title"><span>Worth reading</span></h2><div class="worth-reading-grid">${worthReading.map(a=>`<a class="reading-card" href="${articleUrl(a)}">${heroImage(a,{lazy:true,sizes:"(max-width:700px) 112px, (max-width:1000px) 30vw, 18vw"})}<div class="reading-card-copy"><div class="kicker">${articleMeta(a)}</div><h3>${escapeHtml(a.title)}</h3><p class="reading-card-author">${escapeHtml(a.author)}</p></div></a>`).join('')}</div></div>`:''};
   }

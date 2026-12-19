@@ -14,6 +14,7 @@ export default {
       headers.set('X-Robots-Tag','noindex, nofollow');
       return new Response(response.body,{status:response.status,headers});
     }
+    if(url.pathname==='/api/readership')return readershipResponse(request);
     const routes=globalThis.DeadlineRoutes;
     const route=routes.resolve(url,publishedRoutes);
     const legacy=/^\/(article|region|country)(?:\.html)?\/?$/.test(url.pathname);
