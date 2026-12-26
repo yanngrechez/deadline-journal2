@@ -12,7 +12,7 @@
   try{consent=localStorage.getItem(consentKey)}catch(error){}
   if(doNotTrack)consent='declined';
   let sdk=null,loading=false,started=false,stopReading=null,readingState=null;
-  let banner,settingsButton,previousFocus;
+  let banner,settingsButton;
   const allowedEvents=new Set(['$pageview','$pageleave','article_read_progress','article_engaged','article_read_time']);
 
   function cleanUrl(value,referrer=false){
@@ -182,16 +182,20 @@
       sdk?.opt_out_capturing();
       // Also clears persistence when consent is revoked from a different tab.
     }
+    hideChoices();
+  }
+
+  function hideChoices(){
+    if(banner.contains(document.activeElement))settingsButton.focus({preventScroll:true});
     banner.hidden=true;
     settingsButton.setAttribute('aria-expanded','false');
-    if(banner.contains(document.activeElement))(previousFocus||settingsButton).focus({preventScroll:true});
   }
 
   function showChoices(){
-    previousFocus=document.activeElement;
+    if(!banner.hidden)return hideChoices();
     banner.hidden=false;
     settingsButton.setAttribute('aria-expanded','true');
-    banner.querySelector('button').focus({preventScroll:true});
+    banner.querySelector('button').focus();
   }
 
   function init(){
@@ -206,15 +210,20 @@
     banner.id='analyticsConsent';banner.className='analytics-consent';
     banner.setAttribute('aria-label','Analytics preferences');
     banner.innerHTML='<svg class="analytics-consent-icon" width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 14h3v4H2zm5-5h3v9H7zm5-6h3v15h-3z"/></svg><p class="analytics-consent-copy"><span>We use analytics to better understand audience preferences and improve the Deadline Journal.</span><span class="analytics-consent-note">You can change this choice at any time in our footer.</span></p><div class="analytics-consent-actions"><button type="button" data-choice="declined">Decline</button><button type="button" data-choice="accepted">Allow analytics</button></div>';
-    document.body.appendChild(banner);
+    // Only show preferences when a reader explicitly opens them.
+    banner.hidden=true;
+    settingsButton.after(banner);
     banner.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.choice)));
     if(doNotTrack){
       banner.querySelector('p').textContent='Your browser requests that you are not tracked. Analytics stays off while this preference is enabled.';
       banner.querySelector('[data-choice="accepted"]').hidden=true;
       banner.querySelector('[data-choice="declined"]').textContent='Close';
     }
-    banner.hidden=consent==='accepted'||consent==='declined';
-    settingsButton.setAttribute('aria-expanded',String(!banner.hidden));
+    banner.addEventListener('keydown',event=>{
+      if(event.key==='Escape'){
+        hideChoices();
+      }
+    });
     if(consent==='accepted')enable();
     window.addEventListener('storage',event=>{
       if(event.key===consentKey||event.key===null){

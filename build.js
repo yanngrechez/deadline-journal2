@@ -116,17 +116,28 @@ for(const name of htmlFiles){
   html=html.replace('</body>','<script src="/article-sharing.js"></script></body>');
  }
  if(name==='index.html'||name==='edition.html')html=html.replace('</head>','<link rel="stylesheet" href="/editions.css"><script src="/edition-transition-boot.js"></script></head>');
+ if(name!=='article.html'){
+  const menuButton='<button class="menu-trigger" type="button" aria-label="Menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="journalMenu" hidden><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5.5h20M2 12h20M2 18.5h14"/></svg></button>';
+  const menu=`<dialog id="journalMenu" class="journal-menu" aria-label="Menu">
+    <div class="menu-head"><span translate="no">Deadline Journal</span>
+      <button type="button" class="menu-close" aria-label="Close" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </dialog>`;
+  html=html.replace('<header class="brand container">','<header class="brand container">'+menuButton).replace('</body>',menu+'</body>');
+ }
  if(name!=='index.html')html=html.replace('<h1 class="masthead">Deadline Journal</h1>','<div class="masthead">Deadline Journal</div>');
- html=html.replace('<body>','<body><a class="skip-link" href="#main-content">Skip to content</a>');
+ html=html.replace('<body>',(name==='article.html'?'<body class="reader-page">':'<body>')+'<a class="skip-link" href="#main-content">Skip to content</a>');
  if(!html.includes('<main id='))html=html.replace('<main','<main id="main-content" tabindex="-1"');
  else {const mainId=html.match(/<main id="([^"]+)"/)[1];html=html.replace('href="#main-content"',`href="#${mainId}"`).replace('<main id=', '<main tabindex="-1" id=');}
  html=html.replace('id="searchOverlay"','id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search Deadline Journal"')
   .replace('class="close-search"','class="close-search" aria-label="Close search"');
- // Defer enhancements in dependency order. Keep the tiny transition bootstrap
- // synchronous so an incoming transition cannot flash the underlying page.
+ // Only country and region pages need to restore a title before first paint.
+ // Other pages can render their content while the motion helpers download.
+ const restoreTitle=name==='region.html'||name==='country.html';
+ if(restoreTitle)html=html.replace('</head>','<link rel="preload" as="script" href="/transition-boot.js"></head>');
  let init=0;const deferred=[];
  html=html.replace(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi,(tag,attrs='',code)=>{
-  if(/type=["']application\/(?:ld\+)?json/.test(attrs)||/transition-boot/.test(attrs))return tag;
+  if(/type=["']application\/(?:ld\+)?json/.test(attrs)||/edition-transition-boot/.test(attrs)||(restoreTitle&&/transition-boot/.test(attrs)))return tag;
   const src=attrs.match(/src="([^"]+)"/);
   if(name==='index.html' && ['/cover.js','/front-cover.js'].includes(src?.[1]))return '';
   if(src)deferred.push(`<script defer src="${src[1]}"></script>`);
@@ -139,7 +150,7 @@ for(const name of htmlFiles){
  });
  deferred.push('<script defer src="/analytics.js"></script><script defer src="/journal-language.js"></script>');
  if(emailSignup.button)deferred.push('<script defer src="/newsletter.js"></script>');
- html=html.replace('</body>',deferred.join('')+'</body>');
+ html=html.replace('</head>',deferred.join('')+'</head>');
  templates[name]=html;
 }
 function fill(html,id,content){
@@ -154,7 +165,7 @@ function writeRoute(route,template,options){
  if(lead){
   const attr=name=>lead[0].match(new RegExp('\\b'+name+'="([^\"]*)"'))?.[1];
   const preload=`<link rel="preload" as="image" href="${attr('src')}"${attr('srcset')?` imagesrcset="${attr('srcset')}" imagesizes="${attr('sizes')}"`:''} fetchpriority="high">`;
-  template=template.replace('</head>',preload+'</head>');
+  template=template.replace('<link rel="stylesheet"',preload+'<link rel="stylesheet"');
  }
  const html=seo.decorate(template,{route,...options});
  const file=route==='/'?path.join(dist,'index.html'):path.join(dist,route.slice(1),'index.html');

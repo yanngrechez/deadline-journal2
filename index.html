@@ -20,7 +20,7 @@
   <div class="top-col" id="middleColumn"></div>
   <div class="top-col" id="railColumn"></div>
 </div></section>
-<section class="coverage-map-section" id="latest"><div class="container section"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div><div class="journal-stats-panel" role="region" aria-labelledby="journalStatsHeading"><div class="journal-stats-heading">
+<section class="coverage-map-section" id="latest"><div class="container section"><div class="map-toolbar"><div class="map-heading"><div class="kicker">DEADLINE JOURNAL AROUND THE WORLD</div><h2 id="mapTitle">Voices from 0 countries, and counting.</h2></div><div class="map-controls" hidden><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button><button type="button" data-map-zoom="reset">Full world</button><button type="button" data-map-zoom="in" aria-label="Zoom in"><span class="map-zoom-symbol" aria-hidden="true">+</span><svg class="map-zoom-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg><span class="map-zoom-label">Zoom in</span></button></div></div><div class="world-map-shell" id="worldMapShell"><svg class="world-map" id="worldMap" role="img" aria-labelledby="mapTitle mapDescription"></svg><p class="visually-hidden" id="mapDescription">An interactive world map. Select a country to see its Deadline Journal stories.</p><div class="map-tooltip" id="mapTooltip" role="status" aria-hidden="true"></div></div><div class="map-key"><span><i class="map-key-covered"></i>Published coverage</span><span><i class="map-key-open"></i>No stories yet</span><span class="map-key-note">Select any country to visit its page.</span></div><div class="journal-stats-panel" role="region" aria-labelledby="journalStatsHeading"><div class="journal-stats-heading">
   <svg class="journal-globe" viewBox="0 0 196 160" aria-hidden="true" focusable="false" fill="none">
     <image href="/assets/readership-globe.svg" x="27" y="9" width="142" height="142"/>
     <g transform="rotate(-27 98 80)" stroke="currentColor">
@@ -73,7 +73,7 @@ const map=window.DEADLINE_MAP;
 const mapSvg=document.getElementById('worldMap');
 const mapTooltip=document.getElementById('mapTooltip');
 const tooltipText=(country,count)=>`${country.name} — ${count} ${count===1?'article':'articles'}`;
-const mapLink=(country,count,shape)=>`<a class="map-country-link" href="${countryUrl(country)}" aria-label="${tooltipText(country,count)}" data-country="${country.code}" data-count="${count}" data-tooltip="${tooltipText(country,count)}">${shape}<title>${tooltipText(country,count)}</title></a>`;
+const mapLink=(country,count,shape)=>`<a class="map-country-link" href="${countryUrl(country)}" aria-label="${tooltipText(country,count)}" data-country="${country.code}" data-count="${count}" data-tooltip="${tooltipText(country,count)}">${shape}</a>`;
 if(map&&mapSvg){
  mapSvg.setAttribute('viewBox',map.viewBox);
  const pathMarkup=map.paths.map(item=>{
@@ -93,7 +93,21 @@ if(map&&mapSvg){
    const radius=Math.min(3,nearest*.42);
    return mapLink(country,count,`<circle class="map-marker ${count?'is-covered':''}" cx="${item.x}" cy="${item.y}" r="${radius}"></circle>`);
  }).join('');
- mapSvg.innerHTML=`<path class="map-sphere" d="${map.sphere}"></path><g>${pathMarkup}</g><g class="map-markers">${markerMarkup}</g>`;
+ // Subtle parallels and meridians sit behind the country hit areas.
+ const ocean=`<defs>
+   <linearGradient id="atlantic" x2="0" y2="1">
+     <stop stop-color="#b2dbef"/><stop offset="1" stop-color="#76b2d8"/>
+   </linearGradient>
+   <clipPath id="oceanClip"><path d="${map.sphere}"/></clipPath>
+ </defs>
+ <path class="map-sphere" d="${map.sphere}"></path>
+ <path class="map-grid" clip-path="url(#oceanClip)" aria-hidden="true"
+   d="M0 94H1200M0 198H1200M0 300H1200M0 402H1200M0 506H1200
+      M600 0V600M540 0C473 110 473 490 540 600M660 0C727 110 727 490 660 600
+      M480 0C346 110 346 490 480 600M720 0C854 110 854 490 720 600
+      M420 0C219 110 219 490 420 600M780 0C981 110 981 490 780 600
+      M360 0C92 110 92 490 360 600M840 0C1108 110 1108 490 840 600"/>`;
+ mapSvg.innerHTML=`${ocean}<g>${pathMarkup}</g><g class="map-markers">${markerMarkup}</g>`;
  const shell=document.getElementById('worldMapShell');
  const preview=document.createElement('div');preview.className='map-country-preview';preview.hidden=true;
  preview.setAttribute('role','region');preview.setAttribute('aria-label','View stories');
@@ -105,7 +119,10 @@ if(map&&mapSvg){
  const hidePreview=()=>{preview.hidden=true;mapSvg.querySelectorAll('[data-selected]').forEach(el=>el.removeAttribute('data-selected'));};
  dismiss.addEventListener('click',hidePreview);
  document.addEventListener('keydown',event=>{if(event.key==='Escape')hidePreview();});
- document.addEventListener('pointerdown',event=>{if(!shell.contains(event.target)&&!preview.contains(event.target))hidePreview();});
+ // Keep the tap target still until the click has been dispatched.
+ document.addEventListener('click',event=>{
+  if(!preview.hidden&&!shell.contains(event.target)&&!preview.contains(event.target)&&!event.target.closest('a[href]'))hidePreview();
+ });
  let pointerType='mouse';mapSvg.addEventListener('pointerdown',event=>{pointerType=event.pointerType;});
  mapSvg.addEventListener('click',event=>{
   const link=event.target.closest('.map-country-link');
@@ -117,7 +134,7 @@ if(map&&mapSvg){
   const text=count+' '+(count===1?'article':'articles');countLabel.textContent=window.journalTranslate?.(text)||text;
   visit.href=link.getAttribute('href');visit.textContent=window.journalTranslate?.('View stories')||'View stories';
   link.setAttribute('data-selected','true');preview.hidden=false;mapTooltip.setAttribute('aria-hidden','true');
-  preview.scrollIntoView({block:'nearest',behavior:'instant'});
+  preview.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  },true);
  initializeMapTooltips(mapSvg,mapTooltip,shell);
 

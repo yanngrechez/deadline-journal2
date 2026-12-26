@@ -50,22 +50,17 @@ const transitionPrefetches=new Set();
 function savePageTransition(transition){
   const value=JSON.stringify({kind:transition.kind,name:transition.name,path:transition.url.pathname+transition.url.search,flags:transition.flags||[],atlas:transition.atlas===true,time:Date.now()});
   try{sessionStorage.setItem(pageTransitionKey,value)}catch{}
-  return value;
 }
-function takePageTransition(){
-  let value=window.__DEADLINE_TRANSITION_BOOT?JSON.stringify(window.__DEADLINE_TRANSITION_BOOT):null;
-  delete window.__DEADLINE_TRANSITION_BOOT;
-  try{value=value||sessionStorage.getItem(pageTransitionKey);sessionStorage.removeItem(pageTransitionKey)}catch{}
-  const prefix='#deadline-transition=';
-  if(location.hash.startsWith(prefix)){
-    if(!value){try{value=decodeURIComponent(location.hash.slice(prefix.length))}catch{}}
-    history.replaceState(history.state,'',location.pathname+location.search);
-  }
-  try{return JSON.parse(value||'null')}catch{return null}
-}
-function transitionDestination(link){
-  const url=new URL(link.href,location.href);
+// SVG links expose an animated href object on the map. Read the actual URL.
+function localDestination(link){
+  const href=link.getAttribute('href'),target=link.getAttribute('target');
+  if(!href||href.startsWith('#')||link.hasAttribute('download')||(target&&target!=='_self'))return null;
+  let url;
+  try{url=new URL(href,location.href)}catch{return null}
   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return null;
+  return url;
+}
+function transitionDestination(url){
   const route=DeadlineRoutes.resolve(url,articles);
   if(route.kind==='region'){
     const name=route.name;
@@ -79,152 +74,133 @@ function transitionDestination(link){
   return null;
 }
 function preparePageTransition(link){
-  if(transitionMotion.matches||navigator.connection?.saveData||link.target==='_blank'||link.hasAttribute('download'))return;
-  const destination=transitionDestination(link);
-  if(!destination)return;
-  const href=destination.url.origin+destination.url.pathname+destination.url.search;
+  if(navigator.connection?.saveData||navigator.connection?.effectiveType?.includes('2g'))return;
+  const url=localDestination(link);
+  if(!url)return;
+  const route=DeadlineRoutes.resolve(url,articles);
+  if(!['region','country','article','edition'].includes(route.kind))return;
+  const href=url.origin+url.pathname+url.search;
   // Warm only an intended destination, not every country on the map.
   if(!transitionPrefetches.has(href)&&transitionPrefetches.size<12){
     transitionPrefetches.add(href);
     const hint=document.createElement('link');hint.rel='prefetch';hint.as='document';hint.href=href;
     document.head.appendChild(hint);
   }
-  if(destination.flags?.length)window.prepareDeadlineFlags?.();
+  if(!transitionMotion.matches&&route.kind==='region'&&route.name!=='Beyond Borders')window.prepareDeadlineFlags?.();
 }
+const motionCurve='cubic-bezier(.22,.72,.24,1)';
+const centeredTitle='translate(-50%,-50%)';
 function clearPageTransition(expected){
   if(expected&&activePageTransition!==expected)return;
   const active=activePageTransition;activePageTransition=null;
   if(active){clearTimeout(active.timer);active.animations.forEach(animation=>animation.cancel());}
   clearTimeout(window.__DEADLINE_TRANSITION_TIMER);
-  document.body.classList.remove('page-transition-outgoing','page-transition-arriving');
-  document.querySelectorAll('.page-transition-target').forEach(target=>target.classList.remove('page-transition-target'));
+  delete window.__DEADLINE_TRANSITION_BOOT;
+  document.body.classList.remove('page-transition-outgoing');
   document.querySelectorAll('.page-transition-layer').forEach(layer=>layer.remove());
 }
 function startPageTransition(event,link,transition){
-  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target&&link.target!=='_self'||link.hasAttribute('download'))return;
   if(transitionMotion.matches||!Element.prototype.animate)return;
   if(activePageTransition?.phase==='outgoing'){event.preventDefault();return;}
-  clearPageTransition();
+  if(activePageTransition||window.__DEADLINE_TRANSITION_BOOT)clearPageTransition();
   preparePageTransition(link);
   const source=link.closest('svg')&&event.clientX
     ? {left:event.clientX,top:event.clientY,width:1,height:1}
     : (link.querySelector('strong')||link).getBoundingClientRect();
-  // Only take over the link after an overlay is successfully constructed.
   let title;
-  try{title=window.createDeadlineTitle(transition.name,transition.kind==='region'?transition.flags:[],transition.atlas)}catch{clearPageTransition();return;}
+  try{title=window.createDeadlineTitle(transition.name,transition.flags,transition.atlas)}catch{clearPageTransition();return;}
   event.preventDefault();
-  const {layer,backdrop,word,flagFrame}=title;
-  const hero=word.getBoundingClientRect();
-  const scale=Math.min(.45,Math.max(.12,source.width/hero.width));
+  const {backdrop,word,flagFrame}=title;
+  const scale=Math.min(.52,Math.max(.24,source.width/word.offsetWidth));
   const x=source.left+source.width/2-innerWidth/2,y=source.top+source.height/2-innerHeight/2;
   const active=activePageTransition={phase:'outgoing',animations:[],timer:null};
   document.body.classList.add('page-transition-outgoing');
-  const navigationUrl=new URL(transition.url.href);
-  const navigate=()=>{
+  const navigate=active.navigate=()=>{
     if(activePageTransition!==active||active.navigated)return;
     active.navigated=true;
     clearTimeout(active.timer);
-    navigationUrl.hash=`deadline-transition=${encodeURIComponent(savePageTransition(transition))}`;
-    active.timer=setTimeout(()=>clearPageTransition(active),5000);
-    try{location.assign(navigationUrl.href)}catch{clearPageTransition(active)}
+    if(!transitionMotion.matches)savePageTransition(transition);
+    active.timer=setTimeout(()=>clearPageTransition(active),4000);
+    try{location.assign(transition.url.href)}catch{clearPageTransition(active)}
   };
-  const timing={duration:transition.atlas?700:440,easing:'cubic-bezier(.22,.7,.22,1)',fill:'forwards'};
+  const timing={duration:transition.atlas?430:320,easing:motionCurve,fill:'both'};
   try{
-    active.animations.push(backdrop.animate([{opacity:0},{opacity:1}],timing));
+    active.animations.push(backdrop.animate([{opacity:0},{opacity:1}],{...timing,duration:185}));
     const expand=word.animate([
-      {transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y}px)) scale(${scale})`,opacity:0},
-      {opacity:1,offset:.2},
-      {transform:'translate(-50%,-50%) scale(1)',opacity:1}
+      {transform:centeredTitle+' translate('+x+'px,'+y+'px) scale('+scale+')',opacity:0},
+      {opacity:1,offset:.36},
+      {transform:centeredTitle+' translate(0,0) scale(1)',opacity:1}
     ],timing);
     active.animations.push(expand);
-    if(flagFrame){
-      // Read frame geometry once, before starting any animation writes.
-      const width=flagFrame.offsetWidth,height=flagFrame.offsetHeight;
-      const flags=[...flagFrame.querySelectorAll('.page-transition-flag')];
-      flags.forEach((flag,index)=>{
-        const dx=(parseFloat(flag.style.left)/width-.5)*-20,dy=(parseFloat(flag.style.top)/height-.5)*-20;
-        active.animations.push(flag.animate([
-          {opacity:0,transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.8)`},
-          {opacity:1,transform:'translate(-50%,-50%) scale(1)'}
-        ],{duration:280,delay:35+index/Math.max(1,flags.length-1)*100,easing:'cubic-bezier(.22,.7,.22,1)',fill:'both'}));
-      });
-    }
-    expand.finished.then(navigate,()=>{});
-    // A cancelled or unavailable animation must never trap the reader.
-    active.timer=setTimeout(navigate,transition.atlas?1100:800);
+    const atlas=title.layer?.querySelector('.page-transition-atlas');
+    if(atlas)active.animations.push(atlas.animate([{opacity:0},{opacity:1}],{...timing,duration:180}));
+    // One composited frame for the whole region, independent of flag count.
+    if(flagFrame)active.animations.push(flagFrame.animate([
+      {opacity:0,transform:centeredTitle+' scale(.95)'},
+      {opacity:1,transform:centeredTitle+' scale(1)'}
+    ],{...timing,duration:265,delay:45}));
+    expand.finished.then(navigate,navigate);
+    active.timer=setTimeout(navigate,timing.duration+150);
   }catch{navigate();}
 }
+function textBounds(element){
+  const range=document.createRange();
+  range.selectNodeContents(element);
+  return range.getBoundingClientRect();
+}
 async function showArrivalTransition(){
-  const saved=takePageTransition();
-  if(transitionMotion.matches||!Element.prototype.animate){clearPageTransition();return;}
+  const saved=window.__DEADLINE_TRANSITION_BOOT;
+  if(!saved||activePageTransition)return;
+  delete window.__DEADLINE_TRANSITION_BOOT;
   const route=DeadlineRoutes.resolve(new URL(location.href),articles);
-  if(!window.validDeadlineTransition?.(saved)||route.kind!==saved.kind){clearPageTransition();return;}
-  const active=activePageTransition={phase:'waiting',animations:[],timer:null};
-  // Saved languages load on demand. Measure the final translated heading rather
-  // than the English placeholder, but never hold navigation behind a slow fetch.
-  if(window.journalLanguageReady){
-    let waiting;
-    await Promise.race([Promise.resolve(window.journalLanguageReady).catch(()=>{}),new Promise(resolve=>{waiting=setTimeout(resolve,750)})]);
-    clearTimeout(waiting);
-    if(activePageTransition!==active)return;
+  if(transitionMotion.matches||!Element.prototype.animate||!window.validDeadlineTransition?.(saved)||route.kind!==saved.kind){
+    clearPageTransition();return;
   }
-  const destinationName=saved.kind==='region'?route.name:countryByCode(route.code)?.name;
-  if((window.journalTranslate?.(destinationName)||destinationName)!==saved.name){clearPageTransition(active);return;}
-  const target=saved.kind==='region'?document.getElementById('regionName'):document.querySelector('.country-page-head h1');
-  if(!target){clearPageTransition(active);return;}
+  const active=activePageTransition={phase:'waiting',animations:[],timer:null};
+  // Give a saved locale a moment to settle without waiting for a slow network.
+  let waiting;
+  await Promise.race([Promise.resolve(window.journalLanguageReady).catch(()=>{}),new Promise(resolve=>{waiting=setTimeout(resolve,240)})]);
+  clearTimeout(waiting);
+  if(activePageTransition!==active)return;
+  const layer=document.querySelector('[data-transition-boot]');
+  if(!layer){clearPageTransition(active);return;}
   active.phase='arrival';
   clearTimeout(window.__DEADLINE_TRANSITION_TIMER);
-  active.timer=setTimeout(()=>clearPageTransition(active),1200);
+  active.timer=setTimeout(()=>clearPageTransition(active),650);
   try{
-    const layer=document.querySelector('[data-transition-boot]')||window.createDeadlineTitle(saved.name,saved.kind==='region'?saved.flags:[],saved.atlas).layer;
-    const word=layer.querySelector('.page-transition-word'),backdrop=layer.querySelector('.page-transition-backdrop'),frame=layer.querySelector('.page-transition-flag-frame');
-    const style=getComputedStyle(target),wordStyle=getComputedStyle(word);
-    const heroFont=parseFloat(wordStyle.fontSize),scale=parseFloat(style.fontSize)/heroFont;
-    const color=wordStyle.color;
-    const destinations=[],walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
-    let node;
-    while((node=walker.nextNode())){
-      let i=0;
-      for(const letter of node.textContent){
-        if(letter.trim()){
-          const range=document.createRange();range.setStart(node,i);range.setEnd(node,i+letter.length);
-          destinations.push(range.getBoundingClientRect());
-        }
-        i+=letter.length;
-      }
+    const target=saved.kind==='region'?document.getElementById('regionName'):document.querySelector('.country-page-head h1');
+    const word=layer.querySelector('.page-transition-word');
+    const backdrop=layer.querySelector('.page-transition-backdrop');
+    const decoration=layer.querySelector('.page-transition-flag-frame,.page-transition-atlas');
+    const timing={duration:350,easing:'cubic-bezier(.34,0,.18,1)',fill:'both'};
+    const start=textBounds(word),end=target&&textBounds(target);
+    // Move only the fixed, clipped title. Transforming the page's full-width
+    // heading can widen the document during arrival and shift the scrollbar.
+    const singleLine=(box,el)=>box.height<parseFloat(getComputedStyle(el).fontSize)*1.6;
+    if(start.width&&end?.width&&end.bottom>0&&end.top<innerHeight&&target.textContent.trim()===saved.name&&
+       singleLine(start,word)&&singleLine(end,target)){
+      const dx=end.left+end.width/2-start.left-start.width/2;
+      const dy=end.top+end.height/2-start.top-start.height/2;
+      const scale=end.width/start.width;
+      // These offsets follow eased progress. Fade only in the final 1% of
+      // travel so the real heading stays still and never stretches the page.
+      const landing=.99;
+      active.animations.push(word.animate([
+        {transform:centeredTitle+' translate(0,0) scale(1)',opacity:1},
+        {opacity:1,offset:landing},
+        {transform:centeredTitle+' translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}
+      ],timing));
+      active.animations.push(target.animate([{opacity:0},{opacity:0,offset:landing},{opacity:1}],timing));
+    }else{
+      active.animations.push(word.animate([{opacity:1},{opacity:0,transform:centeredTitle+' translateY(-10px)'}],{...timing,duration:190}));
     }
-    const glyphs=[...word.querySelectorAll('.page-transition-glyph')].filter(glyph=>glyph.textContent.trim());
-    if(glyphs.length!==destinations.length||!glyphs.length){clearPageTransition(active);return;}
-    const starts=glyphs.map(glyph=>glyph.getBoundingClientRect());
-    const fragment=document.createDocumentFragment();
-    const clones=glyphs.map((glyph,i)=>{
-      const clone=glyph.cloneNode(true),start=starts[i];
-      Object.assign(clone.style,{position:'fixed',left:`${start.left}px`,top:`${start.top}px`,fontFamily:style.fontFamily,fontWeight:style.fontWeight,fontSize:`${heroFont}px`,lineHeight:'normal',color,transformOrigin:'0 0',whiteSpace:'pre',willChange:'transform'});
-      fragment.appendChild(clone);return clone;
-    });
-    layer.appendChild(fragment);
-    // Batch reads and writes: one layout pass instead of one per character.
-    const offsets=clones.map(clone=>{
-      const range=document.createRange();range.selectNodeContents(clone);
-      const rect=range.getBoundingClientRect(),box=clone.getBoundingClientRect();
-      return {x:rect.left-box.left,y:rect.top-box.top};
-    });
-    clones.forEach((clone,i)=>{
-      clone.style.left=`${starts[i].left-offsets[i].x}px`;
-      clone.style.top=`${starts[i].top-offsets[i].y}px`;
-    });
-    target.classList.add('page-transition-target');
-    backdrop.style.opacity='1';word.style.visibility='hidden';
-    const timing={duration:500,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
-    clones.forEach((clone,i)=>{
-      const start=starts[i],end=destinations[i],offset=offsets[i];
-      active.animations.push(clone.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${end.left-start.left+offset.x*(1-scale)}px,${end.top-start.top+offset.y*(1-scale)}px) scale(${scale})`,color:style.color}],timing));
-    });
-    active.animations.push(backdrop.animate([{opacity:1},{opacity:0}],timing));
-    const atlas=layer.querySelector('.page-transition-atlas');
-    if(atlas)active.animations.push(atlas.animate([{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(.82)'}],{...timing,duration:440}));
-    if(frame)active.animations.push(frame.animate([{opacity:1},{opacity:0}],{...timing,duration:260}));
-    Promise.all(active.animations.map(animation=>animation.finished)).then(()=>clearPageTransition(active),()=>clearPageTransition(active));
+    // Keep photography quiet behind the moving title until it clears the grid.
+    active.animations.push(backdrop.animate([
+      {opacity:1},{opacity:.94,offset:.32},{opacity:0}
+    ],{...timing,easing:'ease-in-out',duration:320}));
+    if(decoration)active.animations.push(decoration.animate([{opacity:1},{opacity:0}],{...timing,duration:180}));
+    const done=()=>clearPageTransition(active);
+    Promise.all(active.animations.map(animation=>animation.finished)).then(done,done);
   }catch{clearPageTransition(active);}
 }
 let transitionIntent=null;
@@ -239,13 +215,39 @@ document.addEventListener('pointerout',event=>{
   const link=event.target.closest?.('a[href]');
   if(link&&!(event.relatedTarget instanceof Node&&link.contains(event.relatedTarget)))clearTimeout(transitionIntent);
 },{passive:true});
-for(const type of ['focusin','touchstart'])document.addEventListener(type,event=>{
+document.addEventListener('focusin',event=>{
   const link=event.target.closest?.('a[href]');
-  if(link&&(type==='focusin'||!link.closest('svg')))preparePageTransition(link);
-},{passive:true});
+  if(link&&link.matches(':focus-visible'))preparePageTransition(link);
+});
 // Geometry changes invalidate the measured destination; reveal the real heading.
 for(const type of ['resize','scroll','journal:languagechange'])window.addEventListener(type,()=>{if(activePageTransition?.phase==='arrival')clearPageTransition();},{passive:true});
-transitionMotion.addEventListener('change',()=>{if(activePageTransition?.phase==='arrival')clearPageTransition();});
+transitionMotion.addEventListener('change',()=>{
+  if(!transitionMotion.matches)return;
+  activePageTransition?.navigate?.();
+  clearPageTransition();
+});
+window.addEventListener('pagehide',()=>{
+  clearTimeout(transitionIntent);
+  clearPageTransition();
+});
+
+// Ordinary navigations stay native. A fine rule only appears for slower loads.
+window.navigation?.addEventListener('navigate',event=>{
+  if(event.hashChange||event.downloadRequest!=null||event.navigationType!=='push')return;
+  const url=new URL(event.destination.url);
+  if(url.origin!==location.origin||url.pathname===location.pathname)return;
+  const root=document.documentElement;
+  const timer=setTimeout(reset,4500);
+  function reset(){
+    clearTimeout(timer);
+    root.classList.remove('journal-loading');
+    window.removeEventListener('pagehide',reset);
+    event.signal.removeEventListener('abort',reset);
+  }
+  root.classList.add('journal-loading');
+  event.signal.addEventListener('abort',reset,{once:true});
+  window.addEventListener('pagehide',reset,{once:true});
+});
 
 function initializeReadingProgress(){
   const bar=document.getElementById('readingProgressBar');
@@ -355,14 +357,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(i)i.addEventListener('input',e=>renderSearch(e.target.value));
   initializeReadingProgress();
   initializeMobileNavigation();
-  requestAnimationFrame(showArrivalTransition);
+  initializeJournalMenu();
+  if(window.__DEADLINE_TRANSITION_BOOT)requestAnimationFrame(showArrivalTransition);
 });
 document.addEventListener('click',event=>{
   const link=event.target.closest?.('a[href]');
-  const transition=link&&transitionDestination(link);
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const url=localDestination(link);
+  const transition=url&&transitionDestination(url);
   if(transition)startPageTransition(event,link,transition);
 });
-window.addEventListener('pageshow',event=>{if(event.persisted){takePageTransition();clearPageTransition();}});
+window.addEventListener('pageshow',event=>{if(event.persisted)clearPageTransition();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});
 
 // Append ordered CMS sections inside the same reading/progress container.
@@ -429,6 +434,57 @@ function appendArticleSources(article, sources) {
 }
 
 
+// Move the existing controls so search, locale selection and subscriptions each
+// retain one set of event handlers, including across orientation changes.
+function initializeJournalMenu(){
+  const menu=document.getElementById('journalMenu');
+  const trigger=document.querySelector('.menu-trigger');
+  const links=document.querySelector('.utility-links');
+  if(!menu?.showModal||!trigger||!links)return;
+  const home=links.parentElement;
+  const phone=matchMedia('(max-width:700px)');
+  const bell=links.querySelector('.newsletter-bell');
+  if(bell){
+    const label=document.createElement('span');
+    label.className='menu-email-label';
+    label.textContent='Email updates';
+    bell.append(label);
+  }
+  function dismiss(){
+    if(menu.open){
+      menu.close();
+      if(phone.matches)trigger.focus({preventScroll:true});
+    }
+    trigger.setAttribute('aria-expanded','false');
+    const panel=menu.querySelector('.language-panel');
+    if(panel){
+      panel.hidden=true;
+      menu.querySelector('.language-toggle').setAttribute('aria-expanded','false');
+    }
+    menu.scrollTop=0;
+  }
+  function placeLinks(){
+    dismiss();
+    const parent=phone.matches?menu:home;
+    if(links.parentElement!==parent)parent.append(links);
+    trigger.hidden=!phone.matches;
+  }
+  trigger.addEventListener('click',()=>{
+    menu.showModal();
+    trigger.setAttribute('aria-expanded','true');
+  });
+  menu.querySelector('.menu-close').addEventListener('click',dismiss);
+  menu.addEventListener('cancel',event=>{event.preventDefault();dismiss()});
+  menu.addEventListener('click',event=>{
+    // Return focus to the trigger before another dialog stores its opener.
+    if(event.target.closest('a,.newsletter-bell'))dismiss();
+    if(event.target===menu&&event.clientX>=menu.getBoundingClientRect().right)dismiss();
+  },true);
+  window.addEventListener('pagehide',dismiss);
+  phone.addEventListener('change',placeLinks);
+  placeLinks();
+}
+
 // Retain the same crawlable region links in a compact disclosure on phones.
 function initializeMobileNavigation(){
   const wrap=document.querySelector('.nav-wrap'),nav=wrap?.querySelector('.nav');
@@ -441,35 +497,37 @@ function initializeMobileNavigation(){
   const close=()=>{wrap.classList.remove('is-open');button.setAttribute('aria-expanded','false')};
   button.addEventListener('click',()=>{const open=wrap.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open))});
   wrap.addEventListener('keydown',event=>{if(event.key==='Escape'){close();button.focus()}});
-  nav.addEventListener('click',event=>{if(event.target.closest('a'))requestAnimationFrame(close)});
+  nav.addEventListener('click',event=>{
+    if(event.target.closest('a'))requestAnimationFrame(()=>{if(!event.defaultPrevented)close()});
+  });
+  window.addEventListener('pagehide',close);
   document.addEventListener('click',event=>{if(!wrap.contains(event.target))close()});
   wrap.addEventListener('focusout',event=>{if(event.relatedTarget&&!wrap.contains(event.relatedTarget))close()});
   matchMedia('(max-width:700px)').addEventListener('change',close);
 }
 
-// Wheel and touch scrolling belong to the page; panning requires a deliberate drag.
+// Deferred scripts already have the complete header, before the locale and
+// analytics enhancements run. DOMContentLoaded remains the parser-time fallback.
+if(document.readyState!=='loading')initializeMobileNavigation();
+
+// A zoomed map gets native touch panning. A mouse can drag without trapping wheel scrolling.
 function initializeMapZoom(){
   const shell=document.getElementById('worldMapShell'),svg=document.getElementById('worldMap');
   const controls=document.querySelector('.map-controls');
   if(!shell||!svg||!controls)return;
   controls.hidden=false;
   const mobile=matchMedia('(max-width:700px)');
-  const touchControls=matchMedia('(hover: none), (pointer: coarse)');
-  let zoom=1,panMode=false,drag=null,suppressClick=false,dragFrame=null;
+  const touch=matchMedia('(hover: none), (any-pointer: coarse)');
+  let zoom=1,drag=null,suppressClick=false,dragFrame=null;
+  const updatePanning=()=>shell.classList.toggle('is-pan-enabled',zoom>1&&touch.matches);
+  touch.addEventListener('change',updatePanning);
   const tooltip=document.getElementById('mapTooltip');
+  const reduceZoom=matchMedia('(prefers-reduced-motion: reduce)');
+  let zoomAnimation;
+  const stopZoom=()=>{zoomAnimation?.cancel();zoomAnimation=null;};
+  reduceZoom.addEventListener('change',stopZoom);
   const hideTooltip=()=>{if(tooltip?.getAttribute('aria-hidden')!=='true')tooltip?.setAttribute('aria-hidden','true')};
-  const panButton=document.createElement('button');
-  panButton.type='button';panButton.dataset.mapPan='';panButton.textContent='Enable map dragging';
-  panButton.setAttribute('aria-pressed','false');panButton.setAttribute('aria-controls','worldMapShell');
-  controls.append(panButton);
-  const updateNote=()=>{
-    const note=document.querySelector('.map-key-note');
-    if(note)note.textContent=panMode?'Drag to move the map. Choose Done to scroll the page.':zoom>1?(touchControls.matches?'Choose Enable map dragging to explore.':'Drag to explore.'):'Zoom in to explore, or select a country.';
-  };
-  const setPanMode=active=>{
-    panMode=active&&zoom>1;shell.classList.toggle('is-pan-enabled',panMode);
-    panButton.textContent=panMode?'Done':'Enable map dragging';panButton.setAttribute('aria-pressed',String(panMode));updateNote();
-  };
+  const note=document.querySelector('.map-key-note');
   // Touch panning is native: the browser owns momentum, coalescing and scrolling.
   // Only mouse dragging needs JS, with at most one scroll write per frame.
   const paintDrag=()=>{
@@ -482,10 +540,10 @@ function initializeMapZoom(){
     if(previous&&shell.hasPointerCapture(previous.id))shell.releasePointerCapture(previous.id);
     shell.classList.remove('is-dragging');
   };
-  panButton.addEventListener('click',()=>{endDrag();setPanMode(!panMode)});
   shell.addEventListener('pointerdown',event=>{
     suppressClick=false;
-    if(!event.isPrimary||zoom===1||event.button!==0||(event.pointerType!=='mouse'&&!panMode))return;
+    stopZoom();
+    if(!event.isPrimary||zoom===1||event.button!==0)return;
     drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:shell.scrollLeft,top:shell.scrollTop,dx:0,dy:0,moved:false,touch:event.pointerType!=='mouse'};
   },{passive:true});
   shell.addEventListener('pointermove',event=>{
@@ -510,36 +568,45 @@ function initializeMapZoom(){
     if(suppressClick&&event.detail!==0){suppressClick=false;event.preventDefault();event.stopImmediatePropagation()}
   },true);
   shell.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){endDrag();setPanMode(false);(panButton.hidden?shell:panButton).focus();return;}
+    if(event.key==='Escape'&&zoom>1){setZoom(1);controls.querySelector('[data-map-zoom="in"]').focus();return;}
     if(event.target!==shell||zoom===1)return;
     const steps={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]};
     const step=steps[event.key];if(!step)return;
     event.preventDefault();shell.scrollLeft+=step[0];shell.scrollTop+=step[1];
   });
-  document.addEventListener('pointerdown',event=>{
-    if(!shell.contains(event.target)&&!controls.contains(event.target)){endDrag();setPanMode(false)}
-  });
-  window.addEventListener('blur',()=>{endDrag();setPanMode(false)});
+  window.addEventListener('blur',endDrag);
   const setZoom=next=>{
     endDrag();
+    const animate=next!==zoom&&!reduceZoom.matches&&typeof svg.animate==='function';
+    // Sample an in-flight zoom before cancelling so rapid clicks stay continuous.
+    const before=animate&&svg.getBoundingClientRect();
+    stopZoom();
     const x=(shell.scrollLeft+shell.clientWidth/2)/(shell.clientWidth*zoom);
     const y=(shell.scrollTop+shell.clientHeight/2)/(shell.clientHeight*zoom);
     zoom=Math.max(1,Math.min(4,next));
     svg.style.width=zoom===1?'':`${zoom*100}%`;
     shell.classList.toggle('is-zoomed',zoom>1);
+    updatePanning();
     shell.scrollLeft=x*shell.clientWidth*zoom-shell.clientWidth/2;
     shell.scrollTop=y*shell.clientHeight*zoom-shell.clientHeight/2;
     controls.querySelector('[data-map-zoom="out"]').disabled=zoom===1;
-    controls.querySelector('[data-map-zoom="reset"]').hidden=zoom===1;
+    controls.querySelector('[data-map-zoom="reset"]').disabled=zoom===1;
     controls.querySelector('[data-map-zoom="in"]').disabled=zoom===4;
-    setPanMode(false);panButton.hidden=zoom===1||!touchControls.matches;
+    if(note)note.textContent=zoom>1?'Drag to explore.':'Zoom in to explore, or select a country.';
     shell.tabIndex=zoom>1?0:-1;
     hideTooltip();
+    if(before?.width){
+      // Change layout once. Only the transform interpolates between the two views.
+      const after=svg.getBoundingClientRect();
+      if(after.width){
+        const transform='translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px) scale('+before.width/after.width+')';
+        zoomAnimation=svg.animate([{transform},{transform:'none'}],{duration:225,easing:motionCurve});
+      }
+    }
   };
   controls.addEventListener('click',event=>{const button=event.target.closest('[data-map-zoom]');if(!button)return;setZoom(button.dataset.mapZoom==='reset'?1:zoom+(button.dataset.mapZoom==='in'?1:-1))});
   shell.addEventListener('scroll',hideTooltip,{passive:true});
   mobile.addEventListener('change',()=>setZoom(1));
-  touchControls.addEventListener('change',()=>{endDrag();setPanMode(false);panButton.hidden=zoom===1||!touchControls.matches;});
   setZoom(1);
 }
 
@@ -547,16 +614,22 @@ function initializeMapZoom(){
 // One delegated tooltip and one animation-frame update replace hundreds of
 // per-country handlers. Text changes only when the hovered country changes.
 function initializeMapTooltips(svg,tooltip,shell){
- let active=null,point=null,frame=null;
+ let active=null,point=null,frame=null,measured=null,width=0,height=0;
  const hide=()=>{active=null;point=null;if(frame!==null)cancelAnimationFrame(frame);frame=null;if(tooltip.getAttribute('aria-hidden')!=='true')tooltip.setAttribute('aria-hidden','true');};
  const update=()=>{
   frame=null;if(!active||!point||shell.classList.contains('is-dragging'))return;
   const bounds=shell.getBoundingClientRect();
-  const label=window.journalTranslate?.(active.dataset.tooltip)||active.dataset.tooltip;
-  if(tooltip.textContent!==label)tooltip.textContent=label;
-  tooltip.style.left=`${shell.scrollLeft+Math.max(8,Math.min(bounds.width-tooltip.offsetWidth-8,point.x-bounds.left+12))}px`;
-  tooltip.style.top=`${shell.scrollTop+Math.max(8,point.y-bounds.top-38)}px`;
-  tooltip.setAttribute('aria-hidden','false');
+  if(measured!==active||tooltip.getAttribute('aria-hidden')==='true'){
+   measured=active;
+   const label=window.journalTranslate?.(active.dataset.tooltip)||active.dataset.tooltip;
+   if(tooltip.textContent!==label)tooltip.textContent=label;
+   tooltip.setAttribute('aria-hidden','false');
+   width=tooltip.offsetWidth;height=tooltip.offsetHeight;
+  }
+  const left=Math.max(8,Math.min(bounds.width-width-8,point.x-bounds.left+12));
+  const y=point.y-bounds.top;
+  const top=y<height+20?y+14:y-height-12;
+  tooltip.style.transform='translate('+(shell.scrollLeft+left)+'px,'+(shell.scrollTop+top)+'px)';
  };
  const show=(link,x,y)=>{active=link;point={x,y};if(frame===null)frame=requestAnimationFrame(update);};
  svg.addEventListener('pointermove',event=>{
@@ -564,6 +637,8 @@ function initializeMapTooltips(svg,tooltip,shell){
   const link=event.target.closest('.map-country-link');if(link)show(link,event.clientX,event.clientY);else hide();
  });
  svg.addEventListener('pointerleave',hide);
+ window.addEventListener('journal:languagechange',hide);
+ window.addEventListener('resize',hide,{passive:true});
  svg.addEventListener('focusin',event=>{
   const link=event.target.closest('.map-country-link');if(!link)return;
   const bounds=link.getBoundingClientRect();show(link,bounds.left+bounds.width/2,bounds.top);

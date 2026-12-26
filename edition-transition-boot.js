@@ -6,12 +6,39 @@
  const editionPath=path=>/^\/editions\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(path);
  const path=value=>{try{return new URL(value,location.href).pathname}catch{return ''}};
  const isPair=(from,to)=>(from==='/'&&editionPath(to))||(editionPath(from)&&to==='/');
+ // Only the chosen issue becomes a separate snapshot. Leave neighbouring
+ // covers attached to the shelf, including on return from a later issue.
+ function animatePair(event,from,to,returning=false){
+  const transition=event.viewTransition;
+  if(reduced()||!isPair(from,to)){transition.skipTransition();return;}
+  const root=document.documentElement;
+  const shelf=document.querySelector('.editions-gallery');
+  let chosen;
+  if(shelf){
+   const issue=from==='/'?to:from;
+   chosen=[...shelf.querySelectorAll('a.edition-card')].find(card=>path(card.href)===issue);
+   if(!chosen){transition.skipTransition();return;}
+   const viewport=shelf.getBoundingClientRect(),card=chosen.getBoundingClientRect();
+   if(returning&&location.hash==='#editions'){
+    if(card.left<viewport.left||card.right>viewport.right){
+     shelf.scrollBy({left:card.left-viewport.left,behavior:'instant'});
+    }
+   }else if(card.bottom<=0||card.top>=innerHeight||card.right<=viewport.left||card.left>=viewport.right){
+    transition.skipTransition();return;
+   }
+   chosen.classList.add('edition-transition-match');
+  }
+  root.classList.add('edition-native-transition');
+  const cleanup=()=>{
+   window.removeEventListener('pageshow',cleanup);
+   chosen?.classList.remove('edition-transition-match');
+   root.classList.remove('edition-native-transition');
+  };
+  transition.finished.then(cleanup,cleanup);
+  if(!returning)window.addEventListener('pageshow',cleanup,{once:true});
+ }
  addEventListener('pageswap',event=>{
-  if(!event.viewTransition)return;
-  const to=path(event.activation?.entry?.url||'');
-  if(reduced()||!isPair(location.pathname,to)){event.viewTransition.skipTransition();return;}
-  document.documentElement.classList.add('edition-native-transition');
-  event.viewTransition.finished.finally(()=>document.documentElement.classList.remove('edition-native-transition'));
+  if(event.viewTransition)animatePair(event,location.pathname,path(event.activation?.entry?.url||''));
  });
  addEventListener('pagereveal',event=>{
   if(!event.viewTransition){
@@ -19,17 +46,8 @@
    return;
   }
   const from=path(window.navigation?.activation?.from?.url||document.referrer);
-  if(reduced()||!isPair(from,location.pathname)){event.viewTransition.skipTransition();return;}
-  document.documentElement.classList.add('edition-native-transition');
-  event.viewTransition.finished.finally(()=>document.documentElement.classList.remove('edition-native-transition'));
+  animatePair(event,from,location.pathname,true);
  });
  // Older browsers keep navigation intact and reveal the destination gently.
  if(!('onpagereveal' in window)&&editionPath(location.pathname)&&!reduced())document.documentElement.classList.add('edition-fallback-arrival');
- const prefetched=new Set();
- document.addEventListener('pointerover',event=>{
-  const link=event.target.closest?.('a.edition-card');
-  if(!link||prefetched.has(link.href)||navigator.connection?.saveData)return;
-  prefetched.add(link.href);
-  const hint=document.createElement('link');hint.rel='prefetch';hint.href=link.href;document.head.append(hint);
- },{passive:true});
 })();

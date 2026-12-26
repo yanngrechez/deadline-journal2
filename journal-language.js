@@ -5,7 +5,12 @@ const languages=['en','es','fr','de','nl','hu','pt-BR','cs','ko','uk','sr','bg',
 const availableLanguages=languages;
 const key='deadline-language';let language='en',preferredLanguage='en';try{const saved=localStorage.getItem(key);if(availableLanguages.includes(saved))preferredLanguage=saved}catch{}
 let resources=null;try{const manifest=document.getElementById('journal-language-resources');if(manifest)resources=JSON.parse(manifest.textContent)}catch{}
-const decode=document.createElement('textarea');const plain=html=>{decode.innerHTML=String(html).replace(/<[^>]*>/g,'');return decode.value};
+const decode=document.createElement('textarea');
+const plain=html=>{
+ const text=String(html).replace(/<[^>]*>/g,'');
+ if(!text.includes('&'))return text;
+ decode.innerHTML=text;return decode.value;
+};
 const norm=s=>plain(s).replace(/\s+/g,' ').trim();
 const catalog=new Map((window.JOURNAL_LANGUAGE_CATALOG||[]).map(row=>[norm(row[0]).toLowerCase(),row]));
 const countryNames=new Map((window.DEADLINE_COUNTRIES||[]).map(c=>[c.name.toLowerCase(),c.code]));
@@ -181,7 +186,7 @@ const missingTranslation={'zh-CN':'本文尚无此语言的译文，现显示英
 let articleNotice;
 if(article){articleNotice=document.createElement('p');articleNotice.className='translation-availability';articleNotice.dataset.noTranslate='true';article.before(articleNotice);}
 let observer;const pendingRoots=new Set();let mutationFrame=null;
-const observe=()=>{if(observer&&document.body)observer.observe(document.body,{childList:true,subtree:true,characterData:true})};
+const observe=()=>{if(language!=='en'&&observer&&document.body)observer.observe(document.body,{childList:true,subtree:true,characterData:true})};
 // Preserve map/grid coordinates while giving translated prose its own direction.
 const readingSelector='p,h1,h2,h3,h4,h5,h6,.dek,.article-dek,.footer-note,.edition-description,.kicker,.meta,.country-label,.region-label,.map-key-note,.map-tooltip,.country-stories-head,.form label,.form textarea,.form input[placeholder]:not([type="email"])';
 function setReadingDirection(root){
@@ -202,17 +207,23 @@ function translateRoot(root){
 }
 function flushTranslations(){
  mutationFrame=null;observer?.disconnect();
- try{for(const root of pendingRoots)if(![...pendingRoots].some(other=>other!==root&&other.contains?.(root)))translateRoot(root)}
+ try{
+  for(const root of pendingRoots){
+   let ancestor=root.parentNode;
+   while(ancestor&&!pendingRoots.has(ancestor))ancestor=ancestor.parentNode;
+   if(!ancestor)translateRoot(root);
+  }
+ }
  finally{pendingRoots.clear();observe()}
 }
 
-function apply(announce=false){
+function apply(announce=false,initial=false){
  observer?.disconnect();pendingRoots.clear();if(mutationFrame!==null){cancelAnimationFrame(mutationFrame);mutationFrame=null}document.documentElement.lang=language==='nl'?'nl-NL':language;
  if(article){article.lang=articleTranslationAvailable(language)?(language==='nl'?'nl-NL':language):'en';article.dir=['fa','fa-AF','ar'].includes(article.lang)?'rtl':'ltr';}
  if(articleNotice){articleNotice.hidden=articleTranslationAvailable(language);articleNotice.textContent=missingTranslation[language]||'';}
- visit(document.body);
+ // The server already rendered English. Capture originals on the first change.
+ if(!initial){visit(document.body);setReadingDirection(document.body);}
  document.querySelectorAll('.article-sources-content').forEach(el=>{el.setAttribute('translate','no')});
- setReadingDirection(document.body);
  const selectedName={en:'English',es:'Español',fr:'Français',de:'Deutsch',nl:'Nederlands',hu:'Magyar','pt-BR':'Português',cs:'Čeština',ko:'한국어',uk:'Українська',sr:'Српски',bg:'Български',tr:'Türkçe','zh-CN':'简体中文',fa:'فارسی','fa-AF':'دری',ar:'العربية'}[language];
  chooser.querySelector('.language-toggle-label').textContent=selectedName;
  trigger.setAttribute('aria-label',labels[language].Languages+': '+selectedName);
@@ -262,8 +273,23 @@ function sortCountries(){
  observer?.disconnect();list.append(...sorted);observe();
 }
 // Match translated headlines in search without changing canonical content or routes.
-window.renderSearch=function(q){const t=(q||'').trim().toLocaleLowerCase(language),out=document.getElementById('searchResults');if(!out)return;const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));out.innerHTML=(t?(window.DEADLINE_ARTICLES||[]).filter(a=>[a.title,a.country,a.author,a.region,a.dek,...(a.topics||[])].flatMap(x=>[x,translate(String(x||''))]).join(' ').toLocaleLowerCase(language).includes(t)):(window.getSearchSuggestions?.()||[])).map(a=>`<a class="search-result" href="${articleUrl(a)}"><div><span>${escape(a.country)}</span> · <span>${escape(a.region)}</span></div><h3>${escape(a.title)}</h3><p>${escape(a.dek)}</p></a>`).join('');if(!out.children.length){const empty=document.createElement('p');empty.className='search-empty';empty.setAttribute('role','status');empty.textContent=translate('No articles found. Try another search.');out.append(empty);}observer?.disconnect();translateRoot(out);observe()};
-apply();sortCountries();
+let searchLocale,searchIndex;
+function matchingArticles(query){
+ if(searchLocale!==language){
+  searchLocale=language;
+  searchIndex=(window.DEADLINE_ARTICLES||[]).map(article=>{
+   const fields=[article.title,article.country,article.author,article.region,article.dek,...(article.topics||[])];
+   const text=fields.flatMap(x=>[x,translate(String(x||''))]).join(' ').toLocaleLowerCase(language);
+   return {article,text};
+  });
+ }
+ return searchIndex.filter(row=>row.text.includes(query)).map(row=>row.article);
+}
+window.renderSearch=function(q){
+ const t=(q||'').trim().toLocaleLowerCase(language),out=document.getElementById('searchResults');if(!out)return;const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ out.innerHTML=(t?matchingArticles(t):(window.getSearchSuggestions?.()||[])).map(a=>`<a class="search-result" href="${articleUrl(a)}"><div><span>${escape(a.country)}</span> · <span>${escape(a.region)}</span></div><h3>${escape(a.title)}</h3><p>${escape(a.dek)}</p></a>`).join('');if(!out.children.length){const empty=document.createElement('p');empty.className='search-empty';empty.setAttribute('role','status');empty.textContent=translate('No articles found. Try another search.');out.append(empty);}if(language!=='en'){observer?.disconnect();translateRoot(out);observe()}
+};
+apply(false,true);sortCountries();
 observer=new MutationObserver(records=>{
  for(const record of records){
   const target=record.target.nodeType===Node.ELEMENT_NODE?record.target:record.target.parentElement;
@@ -277,5 +303,5 @@ observer=new MutationObserver(records=>{
  }
  if(pendingRoots.size&&mutationFrame===null)mutationFrame=requestAnimationFrame(flushTranslations);
 });observe();
-window.journalLanguageReady=selectLanguage(preferredLanguage,{announce:false,persist:false});
+window.journalLanguageReady=preferredLanguage==='en'?Promise.resolve(true):selectLanguage(preferredLanguage,{announce:false,persist:false});
 })();

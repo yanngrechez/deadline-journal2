@@ -35,3 +35,75 @@ test('the cached flag sheet contains the correct high-resolution country tiles',
   assert.deepEqual(actual,expected,code);
  }
 });
+
+const vm=require('node:vm');
+const fs=require('node:fs');
+const path=require('node:path');
+const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+
+test('only country and region pages block first paint for the title handoff',()=>{
+ for(const route of ['europe','spain','beyond-borders','about','write','editions/nuance']){
+  const html=read('dist/'+route+'/index.html');
+  const restore=['europe','spain','beyond-borders'].includes(route);
+  const scripts=html.match(/<script[^>]+src="\/static\/transition-boot\.[^"]+\.js">/g);
+  assert.equal(scripts?.length,1,route);
+  assert.equal(scripts[0].includes('defer'),!restore,route);
+  if(restore)assert(html.includes('<link rel="preload" as="script" href="'+scripts[0].split('"')[1]+'">'));
+ }
+});
+
+test('the first frame consumes a matching handoff once and never replays on history or reduced motion',()=>{
+ const source=read('transition-boot.js');
+ function boot({type='navigate',reduced=false,blocked=false}={}){
+  const key='deadline-page-transition';
+  const storage=new Map([[key,JSON.stringify({...state,time:Date.now(),flags:[]})]]);
+  const frames=[];
+  const context={
+   innerWidth:375,innerHeight:790,addEventListener(){},matchMedia:()=>({matches:reduced}),
+   location:{pathname:'/europe',search:'',hash:''},
+   sessionStorage:{getItem:k=>{if(blocked)throw Error('disabled');return storage.get(k)},removeItem:k=>storage.delete(k)},
+   performance:{getEntriesByType:()=>[{type}]},
+   document:{
+    body:{appendChild:layer=>frames.push(layer)},
+    createElement:()=>({firstElementChild:{style:{}},style:{},dataset:{},setAttribute(){},appendChild(){},remove(){frames.pop()}})
+   },
+   window:{setTimeout:cb=>{context.expire=cb}}
+  };
+  const run=()=>vm.runInNewContext(source,context);
+  run();
+  return {run,storage,frames,context};
+ }
+ const {frames,run,context,storage}=boot();
+ assert.equal(frames.length,1);assert.equal(storage.size,0);
+ assert.equal(frames[0].firstElementChild.style.opacity,'1');
+ context.expire();assert.equal(frames.length,0);run();assert.equal(frames.length,0);
+ for(const options of [{type:'back_forward'},{type:'reload'},{reduced:true},{blocked:true}])assert.equal(boot(options).frames.length,0);
+});
+
+test('SVG links resolve normally, and double taps commit just one clean navigation',async()=>{
+ const source=read('script.js');
+ const assigned=[],animations=[],hints=[],saved=[];
+ const context={
+  URL,location:{href:'https://deadlinejournal.org/',origin:'https://deadlinejournal.org',pathname:'/',search:'',assign:url=>assigned.push(url)},
+  sessionStorage:{setItem:(key,raw)=>saved.push(JSON.parse(raw))},
+  document:{createElement:()=>({}),head:{appendChild:hint=>hints.push(hint)},body:{classList:{add(){}}}},
+  matchMedia:()=>({matches:false}),Element:{prototype:{animate(){}}},
+  navigator:{connection:{saveData:false}},innerWidth:1280,innerHeight:740,
+  DeadlineRoutes:require('../routes.js'),articles:[],countries,clearTimeout(){},setTimeout(){}
+ };
+ const part={offsetWidth:640,animate(){
+  const animation={finished:Promise.resolve(),cancel(){}};
+  animations.push(animation);return animation;
+ }};
+ context.window={createDeadlineTitle:()=>({word:part,backdrop:part,flagFrame:part})};
+ vm.runInNewContext(source.slice(source.indexOf('const pageTransitionKey='),source.indexOf('function textBounds(')),context);
+ const link={href:{baseVal:'/europe'},getAttribute:key=>key==='href'?'/europe':null,hasAttribute:()=>false,closest:()=>true};
+ const url=context.localDestination(link);
+ const route=context.transitionDestination(url);
+ assert.equal(route.name,'Europe');
+ for(let i=0;i<2;i++)context.startPageTransition({clientX:200,clientY:120,preventDefault(){}},link,route);
+ await Promise.resolve();
+ assert.equal(animations.length,3);
+ assert.deepEqual(assigned,['https://deadlinejournal.org/europe']);
+ assert.equal(hints.length,1);assert.equal(saved[0].flags.length,countries.filter(c=>c.region==='Europe').length);
+});

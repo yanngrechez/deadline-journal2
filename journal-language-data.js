@@ -1,4 +1,6 @@
 window.JOURNAL_LANGUAGE_CATALOG=[
+  ["Menu","Menú","Menu","Menü","Menu","Menü","Menu","Menu","메뉴","Меню","Мени","Меню","Menü","菜单","منو","فهرست","القائمة"],
+  ["Back to Latest","Volver a lo último","Retour à la une","Zurück zu den neuesten Artikeln","Terug naar het laatste nieuws","Vissza a legfrissebb cikkekhez","Voltar às últimas notícias","Zpět na nejnovější články","최신 기사로 돌아가기","Назад до останніх статей","Назад на најновије чланке","Назад към последните статии","Son yazılara dön","返回最新文章","بازگشت به تازه‌ترین مطالب","بازگشت به تازه‌ترین مطالب","العودة إلى أحدث المقالات"],
   [
     "Psychology",
     "Psicología",
@@ -2774,7 +2776,7 @@ window.JOURNAL_LANGUAGE_CATALOG=[
     "نادرًا ما يكون التكيّف خيارًا حرًّا. إنه ثمن الحفاظ على الأهمية والتأثير، وأحيانًا ثمن البقاء على قيد الحياة."
   ],
   [
-    "In this edition, we explore the individuals, nations, and ideas who have adapted to a changing world, and those who's turn it is to do the same today.",
+    "In this edition, we explore the individuals, nations, and ideas who have adapted to a changing world, and those whose turn it is to do the same today.",
     "En esta edición, exploramos a las personas, las naciones y las ideas que se han adaptado a un mundo cambiante, y a aquellas a las que hoy les toca hacer lo mismo.",
     "Dans cette édition, nous explorons les individus, les nations et les idées qui se sont adaptés à un monde en mutation, ainsi que ceux dont c’est aujourd’hui le tour.",
     "In dieser Ausgabe befassen wir uns mit den Menschen, Nationen und Ideen, die sich an eine Welt im Wandel angepasst haben, und mit jenen, die heute vor derselben Aufgabe stehen.",

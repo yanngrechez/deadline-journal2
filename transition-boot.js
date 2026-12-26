@@ -32,7 +32,7 @@
     }
     return flagReady;
   };
-  const warmFlags=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData)window.prepareDeadlineFlags();};
+  const warmFlags=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData&&!navigator.connection?.effectiveType?.includes('2g'))window.prepareDeadlineFlags();};
   addEventListener('load',()=>{if('requestIdleCallback' in window)requestIdleCallback(warmFlags,{timeout:1500});else setTimeout(warmFlags,500);},{once:true});
 
   // Shared geometry keeps the outgoing and first destination frame identical.
@@ -47,21 +47,16 @@
     const localizedBreaks={'Oriente Medio y Norte de África':'Oriente Medio y\nNorte de África','Moyen-Orient et Afrique du Nord':'Moyen-Orient et\nAfrique du Nord','África subsahariana':'África\nsubsahariana','Afrique subsaharienne':'Afrique\nsubsaharienne'};
     Object.assign(localizedBreaks,{"Naher Osten und Nordafrika": "Naher Osten und\nNordafrika", "Midden-Oosten en Noord-Afrika": "Midden-Oosten en\nNoord-Afrika", "Közel-Kelet és Észak-Afrika": "Közel-Kelet és\nÉszak-Afrika", "Noord- en Zuid-Amerika": "Noord- en\nZuid-Amerika", "Ázsia és a csendes-óceáni térség": "Ázsia és a\ncsendes-óceáni térség"});
     const display=localizedBreaks[name]|| (name==='Middle East & North Africa'?'Middle East &\nNorth Africa':name==='Sub-Saharan Africa'?'Sub-Saharan\nAfrica':name);
-    display.split('\n').forEach((line,index)=>{
-      if(index)word.appendChild(document.createElement('br'));
-      const row=document.createElement('span');
-      row.className='page-transition-line';
-      Array.from(line).forEach(letter=>{
-        const glyph=document.createElement('span');
-        glyph.className='page-transition-glyph';
-        glyph.textContent=letter;
-        row.appendChild(glyph);
-      });
-      word.appendChild(row);
-    });
-    const available=Math.min(660,innerWidth-96);
+    // Keep contextual letter forms, kerning and right-to-left shaping intact.
+    word.dir='auto';
+    word.textContent=display;
+    const available=atlas?Math.min(440,innerWidth*.78,innerHeight*.78)*.8:Math.min(660,innerWidth-96);
     const longest=Math.max(...display.split('\n').map(line=>line.length));
-    word.style.fontSize=`${Math.min(90,Math.max(28,innerWidth*.07),available/(longest*.62))}px`;
+    const maxHeight=Math.min(220,innerHeight*.36)-38;
+    const lines=display.includes('\n')||(!atlas&&longest>19)?2:1;
+    const lineLength=display.includes('\n')?longest:Math.ceil(longest/lines);
+    const maxSize=atlas?48:90;
+    word.style.fontSize=Math.max(16,Math.min(maxSize,Math.max(28,innerWidth*.07),available/(lineLength*.59),maxHeight/(lines*1.12)))+'px';
     layer.appendChild(word);
     if(atlas){
       const globe=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -73,43 +68,58 @@
     }
     document.body.appendChild(layer);
     let frame=null;
-    if(flags.length){
+    if(flags.length&&!atlas){
       frame=document.createElement('span');
       frame.className='page-transition-flag-frame is-visible';
       layer.appendChild(frame);
       const {width,height}=frame.getBoundingClientRect();
       const {positions,gap}=flagLayout(flags.length,width,height);
+      const widthLimit=innerWidth<=700?19:28;
+      const size=Math.min(widthLimit,gap*.58),tileHeight=size/1.4;
+      frame.style.setProperty('--flag-sprite','url("'+flagSprite+'")');
+      frame.style.setProperty('--flag-width',size+'px');
+      frame.style.setProperty('--flag-height',tileHeight+'px');
+      frame.style.setProperty('--flag-sheet',size*26+'px '+tileHeight*26+'px');
       flags.forEach((flag,index)=>{
         const image=document.createElement('span');
         image.className='page-transition-flag';image.dataset.flag=flag;
         const code=flag.match(/\/([a-z]{2})\.svg$/)?.[1];
         if(!code)return;
         const [x,y]=positions[index];
-        const size=Math.min(innerWidth<=700?19:28,gap*.58),height=size/1.4;
-        image.style.left=`${x}px`;image.style.top=`${y}px`;
-        image.style.width=`${size}px`;image.style.height=`${height}px`;
-        image.style.backgroundImage=`url("${flagSprite}")`;
-        image.style.backgroundSize=`${size*26}px ${height*26}px`;
-        image.style.backgroundPosition=`${-(code.charCodeAt(0)-97)*size}px ${-(code.charCodeAt(1)-97)*height}px`;
+        image.style.left=x+'px';image.style.top=y+'px';
+        image.style.backgroundPosition=-(code.charCodeAt(0)-97)*size+'px '+-(code.charCodeAt(1)-97)*tileHeight+'px';
         frame.appendChild(image);
       });
-      // Reveal a complete decoded frame instead of flags popping in one by one.
-      frame.style.visibility='hidden';
-      window.prepareDeadlineFlags().then(()=>{
-        if(frame.isConnected){frame.style.visibility='';frame.dataset.flagsReady='true';}
-      });
+      // The entire border uses one image, so each tile paints together. Never
+      // hide a cached sheet while a second decode promise settles on arrival.
+      window.prepareDeadlineFlags();
     }
     return {layer,word,backdrop:layer.firstElementChild,flagFrame:frame};
   };
+  // Consume the hand-off once, before the first paint. Reloads and history
+  // restores should always show their real page and saved scroll position.
+  const key='deadline-page-transition';
   const prefix='#deadline-transition=';
-  if(!location.hash.startsWith(prefix)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let raw;
+  try{raw=sessionStorage.getItem(key);if(raw)sessionStorage.removeItem(key)}catch{}
+  // Accept links from an older tab during a rolling deployment.
+  if(location.hash.startsWith(prefix)){
+    try{raw=decodeURIComponent(location.hash.slice(prefix.length))}catch{}
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+  }
+  if(!raw||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const navigationType=performance.getEntriesByType?.('navigation')[0]?.type;
+  if(navigationType&&navigationType!=='navigate')return;
   let state;
-  try{state=JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)))}catch(error){return}
+  try{state=JSON.parse(raw)}catch{return}
   if(!window.validDeadlineTransition(state))return;
   window.__DEADLINE_TRANSITION_BOOT=state;
   const {layer,backdrop}=window.createDeadlineTitle(state.name,state.kind==='region'?state.flags:[],state.atlas===true);
   layer.dataset.transitionBoot='true';
   backdrop.style.opacity='1';
   // Recover if a destination script fails to load.
-  window.__DEADLINE_TRANSITION_TIMER=window.setTimeout(()=>{layer.remove();document.querySelectorAll('.page-transition-target').forEach(el=>el.classList.remove('page-transition-target'))},4000);
+  window.__DEADLINE_TRANSITION_TIMER=window.setTimeout(()=>{
+    delete window.__DEADLINE_TRANSITION_BOOT;
+    layer.remove();
+  },2000);
 })();

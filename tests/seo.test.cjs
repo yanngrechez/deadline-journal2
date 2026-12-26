@@ -75,8 +75,10 @@ test('lead image preload matches responsive markup and enhancements do not block
   assert.equal(attr(preload,'imagesrcset'),attr(lead,'srcset'));
   assert.equal(attr(preload,'imagesizes'),attr(lead,'sizes'));
   const scripts=[...source.matchAll(/<script\b([^>]*)>/g)].map(m=>m[1]).filter(a=>/\ssrc=/.test(a));
-  assert.equal(scripts.filter(s=>!s.includes('defer')).length,route==='/'?2:1);
-  assert(scripts.find(s=>!s.includes('defer')).includes('transition-boot.'));
+  const blocking=scripts.filter(s=>!s.includes('defer'));
+  assert.equal(blocking.length,route==='/'?1:0,route);
+  if(route==='/')assert.match(blocking[0],/edition-transition-boot\./);
+  assert(scripts.some(s=>s.includes('defer')&&s.includes('/transition-boot.')));
   assert(scripts.findIndex(s=>s.includes('/data.'))<scripts.findIndex(s=>s.includes('/script.')));
   assert(scripts.findIndex(s=>s.includes('/script.'))<scripts.findIndex(s=>s.includes('/journal-language.')));
  }
