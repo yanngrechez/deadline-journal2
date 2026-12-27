@@ -3,11 +3,15 @@ const {selectRelated}=require('../related-articles.cjs');
 const read=d=>fs.readdirSync(d).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(d+'/'+f)));
 // Compare against the same normalized country/region metadata used by the build.
 const articles=JSON.parse(fs.readFileSync('dist/data.js','utf8').replace(/^window\.DEADLINE_ARTICLES=/,'').replace(/;\s*$/,'')),editions=read('content/editions');
-test('all current recommendations are three unique cross-edition published stories above signup',()=>{
+test('all current recommendations are three unique cross-edition published stories followed by a linked journal signoff',()=>{
  for(const a of articles.filter(a=>a.status==='published')){
  const picks=selectRelated(a,articles,editions);assert.equal(picks.length,3);assert.equal(new Set(picks.map(x=>x.slug)).size,3);
  for(const p of picks){assert.notEqual(p.edition,a.edition);assert(!p.is_placeholder);assert.equal(p.status,'published');}
- const html=fs.readFileSync('dist/'+a.slug+'/index.html','utf8');assert(html.indexOf('class="continue-reading"')>html.indexOf('id="articleUpdates"'));assert(html.indexOf('class="continue-reading"')<html.indexOf('id="articleNewsletterTitle"'));
+ const html=fs.readFileSync('dist/'+a.slug+'/index.html','utf8');
+ const recommendations=html.indexOf('class="continue-reading"');
+ assert(recommendations>html.indexOf('id="articleUpdates"'));
+ assert(html.indexOf('class="reader-signoff" href="/"')>recommendations);
+ assert(!/class="archive-links"|class="article-newsletter"|id="articleNewsletterTitle"/.test(html));
  for(const p of picks)assert(html.includes('class="reading-card" href="/'+p.slug+'"'));
  }
 });

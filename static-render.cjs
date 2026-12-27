@@ -124,12 +124,6 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
     // attribute; duplicate attributes made the browser discard one of them.
     return markup.includes('style="')?markup.replace('style="',`style="view-transition-name:edition-cover-${e.slug};`):markup.replace('<img ',`<img style="view-transition-name:edition-cover-${e.slug}" `);
   }
-  function editionLinks(issues, label) {
-    const links = issues.filter(Boolean).map(issue =>
-      `<a href="${routes.editionUrl(issue)}"><span>Edition</span> ${escapeHtml(issue.number)} · <span translate="no">${escapeHtml(issue.title)}</span></a>`
-    );
-    return links.length ? `<div class="archive-links">${label ? `<span>${label}</span>` : ''}${links.join('')}<a href="/#editions">All editions</a></div>` : '';
-  }
   function editionGallery(){
     return editions.filter(e=>e.status!=='draft').map(e=>{
       const published=e.status==='published',openable=hasEditionPage(e);
@@ -146,12 +140,11 @@ function createRenderer({articles = [], countries = [], routes, image = defaultI
   }
   function continueReading(current){
     const stories=require('./related-articles.cjs').selectRelated(current,articles,editions);
-    const issueLinks=editionLinks([editions.find(e=>e.slug===current.edition&&e.status==='published')], 'In this edition');
-    if(!stories.length)return issueLinks;
+    if(!stories.length)return '';
     return `<section class="continue-reading" aria-labelledby="continueReadingTitle"><div class="continue-reading-head"><h2 id="continueReadingTitle">Continue reading</h2><p>From other editions</p></div><div class="continue-reading-grid">${stories.map(a=>{
       const issue=editions.find(e=>e.slug===a.edition);
       return `<a class="reading-card" href="${articleUrl(a)}">${heroImage(a,{sizes:'(max-width:389px) 96px, (max-width:700px) 112px, 220px',lazy:true})}<div class="reading-card-copy"><div class="reading-card-edition"><span>Edition</span> ${escapeHtml(issue.number)} · <span translate="no">${escapeHtml(issue.title)}</span></div><div class="kicker">${articleMeta(a)}</div><h3>${escapeHtml(a.title)}</h3><p class="reading-card-author">${escapeHtml(a.author)}</p></div></a>`;
-    }).join('')}</div>${issueLinks}</section>`;
+    }).join('')}</div></section>`;
   }
   return {home, article, region, country, edition, continueReading};
 }

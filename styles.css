@@ -586,22 +586,6 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
   .article-page[dir="rtl"] .body p { text-align: start; }
 }
 
-.archive-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 12px;
-  border-top: 1px solid var(--rule);
-}
-.archive-links > span { align-self: center; font: 13px Georgia, serif; }
-.archive-links a {
-  display: inline-block;
-  padding-block: 14px;
-  color: var(--purple);
-  font: 600 13px/1.35 Arial, sans-serif;
-}
-.archive-links a:hover { text-decoration: underline; }
-
 .page-transition-atlas{position:fixed;left:50%;top:50%;width:min(78vmin,440px);height:min(78vmin,440px);transform:translate(-50%,-50%);color:var(--purple);fill:none;stroke:currentColor;stroke-width:1;pointer-events:none}
 /* Leave a clear band for the title without cutting the globe's outline. */
 .page-transition-atlas{
@@ -726,7 +710,7 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
 }
 
 /* Compact masthead. The same utility links live in the left drawer on phones. */
-.menu-trigger,.menu-email-label,.reader-home,.reader-signoff,.journal-menu:not([open]){display:none}
+.menu-trigger,.menu-email-label,.reader-home,.journal-menu:not([open]){display:none}
 @media(max-width:700px){
   body>.utility,.brand .slogan{display:none}
   header.brand.container{
@@ -793,9 +777,17 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
 @keyframes open-drawer{from{transform:translateX(-100%)}}
 @keyframes dim-page{from{opacity:0}}
 
+.reader-page .footer{
+  max-width:680px;text-align:center;border-top:1px solid var(--rule);
+  padding:22px 0 max(24px,env(safe-area-inset-bottom));
+}
+.reader-signoff{display:inline-flex;align-items:center;gap:11px;font:700 23px/1 Georgia,serif;letter-spacing:-.045em}
+.reader-signoff img{width:39px;height:39px;border-radius:50%}
+.reader-page .footer .analytics-settings{margin:8px auto 0}
+
 /* The article starts with a single exit next to its section label. */
 @media(max-width:700px){
-  .reader-page header.brand.container,.reader-page :is(.nav-wrap,.article-newsletter,.archive-links,.reading-card-edition,.footer-top,.analytics-settings,.analytics-consent),
+  .reader-page header.brand.container,.reader-page :is(.nav-wrap,.reading-card-edition,.analytics-settings,.analytics-consent),
   .reader-page .continue-reading-head>p{display:none}
   .article-reader{position:relative;display:flow-root;padding-top:7px}
   .reader-home{position:absolute;left:-9px;top:7px;color:var(--purple)}
@@ -804,9 +796,6 @@ html.search-is-open,html.newsletter-is-open{overflow:hidden}
   .reader-page .translation-availability:not([hidden]){padding-left:42px;margin-top:0}
   .reader-page .article-engagement,.reader-page .continue-reading{margin-bottom:0}
   .reader-page .reading-card .kicker{margin-top:0}
-  .reader-page .footer{text-align:center;padding:22px 0 max(24px,env(safe-area-inset-bottom))}
-  .reader-signoff{display:inline-flex;align-items:center;gap:11px;font:700 23px/1 Georgia,serif;letter-spacing:-.045em}
-  .reader-signoff img{width:39px;height:39px;border-radius:50%}
 }
 
 /* Keep the unzoomed atlas fine-lined at phone scale. */
