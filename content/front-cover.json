@@ -1,11 +1,12 @@
 {
-  "main-story": "spain-elections",
+  "main-story": "eu-foreign-policy",
   "bottom-story": "iran-sanctions",
-  "side-story-up": "ukraine-land-swap",
-  "side-story-down": "south-korea-nuclear-weapons",
-  "side-story-right": "syria-refugees",
-  "column-story-1": "afghanistan-hazara",
-  "column-story-2": "china-west",
-  "column-story-3": "human-rights",
-  "column-story-4": "hungary-roma"
+  "side-story-up": "argentina-malvinas",
+  "side-story-down": "italy-meloni",
+  "side-story-right": "japan-taiwan",
+  "column-story-1": "mexico-journalism",
+  "column-story-2": "ukraine-land-swap",
+  "column-story-3": "syria-refugees",
+  "column-story-4": "spain-elections",
+  "column-story-5": "iran-sanctions"
 }
