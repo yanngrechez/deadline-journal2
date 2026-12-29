@@ -1,12 +1,12 @@
 {
   "main-story": "eu-foreign-policy",
-  "bottom-story": "mexico-journalism",
+  "bottom-story": "italy-meloni",
   "side-story-up": "argentina-malvinas",
-  "side-story-down": "italy-meloni",
+  "side-story-down": "france-elections-europe",
   "side-story-right": "japan-taiwan",
-  "column-story-1": "romania-housing",
-  "column-story-2": "ukraine-land-swap",
-  "column-story-3": "syria-refugees",
-  "column-story-4": "spain-elections",
-  "column-story-5": "iran-sanctions"
+  "column-story-1": "mexico-journalism",
+  "column-story-2": "romania-housing",
+  "column-story-3": "ukraine-land-swap",
+  "column-story-4": "syria-refugees",
+  "column-story-5": "spain-elections"
 }
